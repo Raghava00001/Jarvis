@@ -57,14 +57,14 @@ class NewsHandler:
     def _load_cache(self):
         if self.cache_file.exists():
             try:
-                with open(self.cache_file, "r") as f:
+                with open(self.cache_file, "r", encoding="utf-8") as f:
                     return json.load(f)
             except Exception:
                 return {}
         return {}
 
     def _save_cache(self, cache):
-        with open(self.cache_file, "w") as f:
+        with open(self.cache_file, "w", encoding="utf-8") as f:
             json.dump(cache, f, indent=2)
 
     def _get_cached_news(self, category):
@@ -77,7 +77,7 @@ class NewsHandler:
 
     def get_headlines(self, count=5, category="general"):
         cached = self._get_cached_news(category)
-        if cached:
+        if cached and len(cached) >= count:   # 3 cached, 8 asked for: fetch again
             self._speak_headlines(cached[:count], category)
             return True
 
@@ -215,7 +215,7 @@ class NewsHandler:
     def get_news(self, category="general", count=5):
         """Unified method for getting news - returns data dict"""
         cached = self._get_cached_news(category)
-        if cached:
+        if cached and len(cached) >= count:
             return {"items": [h['title'] for h in cached[:count]]}
         
         # Fetch fresh

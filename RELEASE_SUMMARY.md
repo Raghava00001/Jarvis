@@ -1,6 +1,9 @@
 # JARVIS — Release Summary
 
-> Stable release snapshot as of May 2026.
+> Stable release snapshot as of May 2026. **Historical:** file sizes and counts below are from then
+> (websocket_server.py has since been split into jarvis/gui/server/, the text model is
+> `gemini-flash-latest`, and voice tools run through the shared dispatcher). For the current
+> state see README.md, docs/ARCHITECTURE.md and the GitHub release notes.
 
 ---
 

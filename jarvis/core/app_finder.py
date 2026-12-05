@@ -9,6 +9,7 @@ App Finder - Production Grade
 
 import logging
 _log = logging.getLogger(__name__)
+from jarvis.core.safe_exec import launch
 from jarvis.core.safe_exec import open_path
 from jarvis.core.paths import user_file
 
@@ -561,7 +562,7 @@ class AppLauncher:
         if app.path.startswith("ms-"):
             open_path(app.path)
         else:
-            subprocess.Popen(app.path, shell=True)
+            launch(app.path)
         self._speak(f"Opening {app.name}, {title}.")
         return True
         
@@ -576,7 +577,7 @@ class AppLauncher:
         if app.path.endswith(".lnk"):
             open_path(app.path)
         else:
-            subprocess.Popen([app.path], shell=True)
+            launch(app.path)
         self._speak(f"Opening {app.name}, {title}.")
         return True
         

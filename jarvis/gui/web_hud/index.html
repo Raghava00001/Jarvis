@@ -1294,12 +1294,12 @@
                     <!-- NEWS TAB -->
                     <div class="hub-content" id="hubNews">
                         <div class="news-cats" id="hubNewsCats">
-                            <span class="news-cat active" onclick="switchNewsCategory('general')">General</span>
-                            <span class="news-cat" onclick="switchNewsCategory('technology')">Tech</span>
-                            <span class="news-cat" onclick="switchNewsCategory('sports')">Sports</span>
-                            <span class="news-cat" onclick="switchNewsCategory('business')">Business</span>
-                            <span class="news-cat" onclick="switchNewsCategory('politics')">Politics</span>
-                            <span class="news-cat" onclick="switchNewsCategory('economics')">Economy</span>
+                            <span class="news-cat active" data-cat="general" onclick="switchNewsCategory('general', this)">General</span>
+                            <span class="news-cat" data-cat="technology" onclick="switchNewsCategory('technology', this)">Tech</span>
+                            <span class="news-cat" data-cat="sports" onclick="switchNewsCategory('sports', this)">Sports</span>
+                            <span class="news-cat" data-cat="business" onclick="switchNewsCategory('business', this)">Business</span>
+                            <span class="news-cat" data-cat="politics" onclick="switchNewsCategory('politics', this)">Politics</span>
+                            <span class="news-cat" data-cat="economics" onclick="switchNewsCategory('economics', this)">Economy</span>
                         </div>
                         <div class="hub-news-header">
                             <div class="hub-news-live"><div class="hub-news-live-dot"></div>LIVE FEED</div>
@@ -2467,10 +2467,11 @@
             }).join('');
         }
 
-        function switchNewsCategory(cat) {
+        function switchNewsCategory(cat, el) {
             currentNewsCategory = cat;
             document.querySelectorAll('.news-cat').forEach(c => c.classList.remove('active'));
-            event.target.classList.add('active');
+            // the implicit window.event is missing in Firefox
+            (el || document.querySelector(`.news-cat[data-cat="${cat}"]`))?.classList.add('active');
             // Request from backend
             if (ws && ws.readyState === WebSocket.OPEN) {
                 ws.send(JSON.stringify({ type: 'get_news', category: cat }));

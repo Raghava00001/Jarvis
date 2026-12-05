@@ -9,10 +9,14 @@ from jarvis.core.paths import user_file
 
 import json
 import sqlite3
+import threading
+from contextlib import contextmanager
 from datetime import datetime
 from typing import Optional, List
 from dataclasses import dataclass
 import re
+
+_DB_LOCK = threading.RLock()
 
 
 @dataclass
@@ -66,36 +70,46 @@ class SmartNotes:
         else:
             _log.info(f"[NOTES] {text}")
     
+    @contextmanager
+    def _db(self):
+        """One connection per call, always closed (an error used to leak it),
+        one writer at a time across the HUD and voice threads."""
+        with _DB_LOCK:
+            conn = sqlite3.connect(self.db_path, timeout=10)
+            try:
+                yield conn
+            finally:
+                conn.close()
+
     def _init_db(self):
         """Initialize database"""
-        conn = sqlite3.connect(self.db_path)
-        cursor = conn.cursor()
+        with self._db() as conn:
+            cursor = conn.cursor()
         
-        cursor.execute('''
-            CREATE TABLE IF NOT EXISTS notes (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                content TEXT NOT NULL,
-                tags TEXT,
-                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-                importance INTEGER DEFAULT 3,
-                context TEXT,
-                recalled_count INTEGER DEFAULT 0
-            )
-        ''')
+            cursor.execute('''
+                CREATE TABLE IF NOT EXISTS notes (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    content TEXT NOT NULL,
+                    tags TEXT,
+                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    importance INTEGER DEFAULT 3,
+                    context TEXT,
+                    recalled_count INTEGER DEFAULT 0
+                )
+            ''')
         
-        cursor.execute('''
-            CREATE TABLE IF NOT EXISTS memories (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                key TEXT UNIQUE NOT NULL,
-                value TEXT NOT NULL,
-                category TEXT,
-                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-                updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-            )
-        ''')
+            cursor.execute('''
+                CREATE TABLE IF NOT EXISTS memories (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    key TEXT UNIQUE NOT NULL,
+                    value TEXT NOT NULL,
+                    category TEXT,
+                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                )
+            ''')
         
-        conn.commit()
-        conn.close()
+            conn.commit()
     
     def _auto_tag(self, content: str) -> List[str]:
         """Automatically detect tags from content"""
@@ -135,17 +149,16 @@ class SmartNotes:
         importance = self._detect_importance(content)
         timestamp = datetime.now().isoformat()
         
-        conn = sqlite3.connect(self.db_path)
-        cursor = conn.cursor()
+        with self._db() as conn:
+            cursor = conn.cursor()
         
-        cursor.execute('''
-            INSERT INTO notes (content, tags, created_at, importance)
-            VALUES (?, ?, ?, ?)
-        ''', (content, json.dumps(tags), timestamp, importance))
+            cursor.execute('''
+                INSERT INTO notes (content, tags, created_at, importance)
+                VALUES (?, ?, ?, ?)
+            ''', (content, json.dumps(tags), timestamp, importance))
         
-        note_id = cursor.lastrowid
-        conn.commit()
-        conn.close()
+            note_id = cursor.lastrowid
+            conn.commit()
         
         self._speak(f"I'll remember that, {title}.")
         return note_id
@@ -154,16 +167,15 @@ class SmartNotes:
         """Remember a key-value pair"""
         title = self._get_title()
         
-        conn = sqlite3.connect(self.db_path)
-        cursor = conn.cursor()
+        with self._db() as conn:
+            cursor = conn.cursor()
         
-        cursor.execute('''
-            INSERT OR REPLACE INTO memories (key, value, category, updated_at)
-            VALUES (?, ?, ?, ?)
-        ''', (key.lower(), value, category, datetime.now().isoformat()))
+            cursor.execute('''
+                INSERT OR REPLACE INTO memories (key, value, category, updated_at)
+                VALUES (?, ?, ?, ?)
+            ''', (key.lower(), value, category, datetime.now().isoformat()))
         
-        conn.commit()
-        conn.close()
+            conn.commit()
         
         self._speak(f"I'll remember that {key} is {value}, {title}.")
     
@@ -171,12 +183,11 @@ class SmartNotes:
         """Recall a remembered value"""
         title = self._get_title()
         
-        conn = sqlite3.connect(self.db_path)
-        cursor = conn.cursor()
+        with self._db() as conn:
+            cursor = conn.cursor()
         
-        cursor.execute('SELECT value FROM memories WHERE key LIKE ?', (f'%{key.lower()}%',))
-        result = cursor.fetchone()
-        conn.close()
+            cursor.execute('SELECT value FROM memories WHERE key LIKE ?', (f'%{key.lower()}%',))
+            result = cursor.fetchone()
         
         if result:
             self._speak(f"{key} is {result[0]}, {title}.")
@@ -189,19 +200,18 @@ class SmartNotes:
         """Search notes by content or tags"""
         title = self._get_title()
         
-        conn = sqlite3.connect(self.db_path)
-        cursor = conn.cursor()
+        with self._db() as conn:
+            cursor = conn.cursor()
         
-        cursor.execute('''
-            SELECT id, content, tags, created_at, importance
-            FROM notes
-            WHERE content LIKE ? OR tags LIKE ?
-            ORDER BY importance DESC, created_at DESC
-            LIMIT 10
-        ''', (f'%{query}%', f'%{query}%'))
+            cursor.execute('''
+                SELECT id, content, tags, created_at, importance
+                FROM notes
+                WHERE content LIKE ? OR tags LIKE ?
+                ORDER BY importance DESC, created_at DESC
+                LIMIT 10
+            ''', (f'%{query}%', f'%{query}%'))
         
-        results = cursor.fetchall()
-        conn.close()
+            results = cursor.fetchall()
         
         notes = []
         for row in results:
@@ -222,18 +232,17 @@ class SmartNotes:
     
     def get_by_tag(self, tag: str) -> List[Note]:
         """Get notes by tag"""
-        conn = sqlite3.connect(self.db_path)
-        cursor = conn.cursor()
+        with self._db() as conn:
+            cursor = conn.cursor()
         
-        cursor.execute('''
-            SELECT id, content, tags, created_at, importance
-            FROM notes
-            WHERE tags LIKE ?
-            ORDER BY importance DESC, created_at DESC
-        ''', (f'%"{tag}"%',))
+            cursor.execute('''
+                SELECT id, content, tags, created_at, importance
+                FROM notes
+                WHERE tags LIKE ?
+                ORDER BY importance DESC, created_at DESC
+            ''', (f'%"{tag}"%',))
         
-        results = cursor.fetchall()
-        conn.close()
+            results = cursor.fetchall()
         
         notes = []
         for row in results:
@@ -249,18 +258,17 @@ class SmartNotes:
     
     def get_recent_notes(self, count: int = 5) -> List[Note]:
         """Get recent notes"""
-        conn = sqlite3.connect(self.db_path)
-        cursor = conn.cursor()
+        with self._db() as conn:
+            cursor = conn.cursor()
         
-        cursor.execute('''
-            SELECT id, content, tags, created_at, importance
-            FROM notes
-            ORDER BY created_at DESC
-            LIMIT ?
-        ''', (count,))
+            cursor.execute('''
+                SELECT id, content, tags, created_at, importance
+                FROM notes
+                ORDER BY created_at DESC
+                LIMIT ?
+            ''', (count,))
         
-        results = cursor.fetchall()
-        conn.close()
+            results = cursor.fetchall()
         
         notes = []
         for row in results:
@@ -291,14 +299,13 @@ class SmartNotes:
     
     def delete_note(self, note_id: int) -> bool:
         """Delete a note by ID"""
-        conn = sqlite3.connect(self.db_path)
-        cursor = conn.cursor()
+        with self._db() as conn:
+            cursor = conn.cursor()
         
-        cursor.execute('DELETE FROM notes WHERE id = ?', (note_id,))
-        deleted = cursor.rowcount > 0
+            cursor.execute('DELETE FROM notes WHERE id = ?', (note_id,))
+            deleted = cursor.rowcount > 0
         
-        conn.commit()
-        conn.close()
+            conn.commit()
         
         if deleted:
             self._speak("Note deleted.")

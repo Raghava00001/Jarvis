@@ -11,7 +11,7 @@ Sound Effects Library - Production Grade
 import logging
 _log = logging.getLogger(__name__)
 
-import os
+import subprocess
 import threading
 import time
 from pathlib import Path
@@ -208,10 +208,10 @@ class FallbackBackend(AudioBackend):
                 winsound.PlaySound(path, winsound.SND_FILENAME | winsound.SND_ASYNC)
                 return True
             elif self.platform == "Darwin":
-                os.system(f'afplay "{path}" &')
+                subprocess.Popen(['afplay', str(path)])
                 return True
             else:
-                os.system(f'paplay "{path}" &')
+                subprocess.Popen(['paplay', str(path)])
                 return True
         except Exception:
             _log.warning(f"[SOUND] Fallback play failed: {path}")

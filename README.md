@@ -120,8 +120,8 @@ GROQ_API_KEY=                             # optional: knowledge Q&A
 JARVIS_LOCAL_LLM=                         # optional: offline model via Ollama, e.g. llama3.2:3b
 OPENWEATHER_API_KEY=                      # optional: weather
 NEWS_API_KEY=                             # optional: news
-SMTP_EMAIL=                               # optional: Gmail
-SMTP_PASSWORD=
+SMTP_EMAIL=                               # optional: Gmail address to send from
+SMTP_PASSWORD=                            # its app password (JARVIS_EMAIL / JARVIS_EMAIL_PASSWORD also work)
 ```
 
 ### Offline conversation (optional)
@@ -347,7 +347,7 @@ pip install -r requirements-dev.txt
 python -m pytest tests/ -q
 ```
 
-**728 tests pass:**
+**741 tests pass:**
 - smoke tests: boot, Gemini Live dedup and echo gate, BrainAdapter, persona switching
 - NLP and router unit tests
 - 67 security and regression tests

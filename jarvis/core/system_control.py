@@ -6,10 +6,10 @@ JARVIS takes direct control - no manual suggestions
 
 import logging
 _log = logging.getLogger(__name__)
+from jarvis.core.safe_exec import open_path, power_command
 
 import platform
 import subprocess
-import os
 import time
 
 VOLUME_AVAILABLE = False
@@ -336,12 +336,12 @@ class SystemControl:
             else:
                 _log.warning(f"[SYSTEM] Bluetooth PS error: {result.stderr.decode(errors='ignore')}")
                 self.perception.speak(f"Bluetooth may not have turned on, {title}. Opening settings.")
-                subprocess.Popen("ms-settings:bluetooth", shell=True)
+                open_path("ms-settings:bluetooth")
             return True
         except Exception as e:
             _log.warning(f"[SYSTEM] Bluetooth on error: {e}")
             # Fallback: open settings
-            subprocess.Popen("ms-settings:bluetooth", shell=True)
+            open_path("ms-settings:bluetooth")
             self.perception.speak(f"Opening Bluetooth settings, {title}.")
             return True
 
@@ -367,15 +367,16 @@ class SystemControl:
             result = subprocess.run(['powershell', '-Command', ps_cmd], capture_output=True, timeout=15)
             # BUG FIX: Check returncode before claiming success
             if result.returncode == 0:
+                self._is_bt_on = False   # the toggle read a stale "on" and never turned it back on
                 self.perception.speak(f"Bluetooth turned off, {title}.")
             else:
                 _log.warning(f"[SYSTEM] Bluetooth PS error: {result.stderr.decode(errors='ignore')}")
                 self.perception.speak(f"Bluetooth may not have turned off, {title}. Opening settings.")
-                subprocess.Popen("ms-settings:bluetooth", shell=True)
+                open_path("ms-settings:bluetooth")
             return True
         except Exception as e:
             _log.warning(f"[SYSTEM] Bluetooth off error: {e}")
-            subprocess.Popen("ms-settings:bluetooth", shell=True)
+            open_path("ms-settings:bluetooth")
             self.perception.speak(f"Opening Bluetooth settings, {title}.")
             return True
 
@@ -419,7 +420,7 @@ class SystemControl:
 
         try:
             self.perception.speak(f"Putting system to sleep now, {title}.")
-            os.system("rundll32.exe powrprof.dll,SetSuspendState 0,1,0")
+            subprocess.Popen(power_command("sleep"))
             return True
         except Exception as e:
             _log.warning(f"[SYSTEM] Sleep error: {e}")
@@ -436,7 +437,7 @@ class SystemControl:
         
         try:
             self.perception.speak(f"Shutting down in 5 seconds, {title}.")
-            os.system("shutdown /s /t 5")
+            subprocess.Popen(power_command("shutdown"))
             return True
         except Exception:
             self.perception.speak(f"Failed to shutdown, {title}.")
@@ -452,7 +453,7 @@ class SystemControl:
         
         try:
             self.perception.speak(f"Restarting in 5 seconds, {title}.")
-            os.system("shutdown /r /t 5")
+            subprocess.Popen(power_command("restart"))
             return True
         except Exception:
             self.perception.speak(f"Failed to restart, {title}.")

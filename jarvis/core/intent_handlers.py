@@ -128,8 +128,14 @@ def handle_identity(cmd: str, entities: Dict, context: Any) -> HandlerResult:
         )
     return HandlerResult(
         success=True,
-        response=f"I am {name} - Just A Rather Very Intelligent System. Your personal AI assistant, created by Raghava."
+        response=f"I am {name} - Just A Rather Very Intelligent System. Your personal AI assistant, created by {_creator()}."
     )
+
+
+def _creator() -> str:
+    """The author credit from user_profile.json / JARVIS_CREATOR_NAME."""
+    from jarvis.core.user_profile import get_profile
+    return get_profile().get("creator_name") or "my developer"
 
 
 def handle_creator(cmd: str, entities: Dict, context: Any) -> HandlerResult:
@@ -137,7 +143,7 @@ def handle_creator(cmd: str, entities: Dict, context: Any) -> HandlerResult:
     title = context.get('title', 'sir') if context else 'sir'
     return HandlerResult(
         success=True,
-        response=f"I was created by Raghava, {title}. A brilliant engineer who envisioned the ultimate digital assistant."
+        response=f"I was created by {_creator()}, {title}. A brilliant engineer who envisioned the ultimate digital assistant."
     )
 
 
@@ -359,7 +365,6 @@ def topic_briefing_prompt(topic: str, articles: list) -> str:
 def handle_open_app(cmd: str, entities: Dict, context: Any) -> HandlerResult:
     """Handle opening applications"""
     import os
-    import subprocess
     
     app = entities.get('app', '').lower()
     if not app:
@@ -393,7 +398,8 @@ def handle_open_app(cmd: str, entities: Dict, context: Any) -> HandlerResult:
             if target.startswith('http') or target.endswith(':') or target.endswith('.lnk'):
                 open_path(target)
             else:
-                subprocess.Popen(target, shell=True)
+                from jarvis.core.safe_exec import launch
+                launch(target)
         else:
             # Try to open directly — Windows will find it if it's in PATH or Start Menu
             from jarvis.core.safe_exec import start_app, is_safe_app_name
@@ -470,7 +476,8 @@ def handle_ai_search(cmd: str, entities: Dict, context: Any) -> HandlerResult:
         
         # Fallback to web browser
         import webbrowser
-        webbrowser.open(f"https://www.google.com/search?q={query}")
+        from urllib.parse import quote_plus
+        webbrowser.open(f"https://www.google.com/search?q={quote_plus(query)}")
         return HandlerResult(success=True, response=f"Researching {query}, {title}.")
     except Exception as e:
         _log.warning(f"[HANDLERS] AI search error: {e}")
@@ -730,10 +737,7 @@ def _get_entertainment(context):
     global _entertainment
     if _entertainment is None:
         try:
-            try:
-                from jarvis.core.entertainment import JARVISEntertainment
-            except ImportError:
-                from jarvis.core.entertainment import JARVISEntertainment
+            from jarvis.core.entertainment import JARVISEntertainment
             perception = context.get('perception') if context else None
             knowledge = context.get('knowledge') if context else None
             _entertainment = shared(JARVISEntertainment, lambda: JARVISEntertainment(perception, knowledge))
@@ -1386,10 +1390,9 @@ def handle_list_alarms(cmd: str, entities: Dict, context: Any) -> HandlerResult:
 def handle_read_clipboard(cmd: str, entities: Dict, context: Any) -> HandlerResult:
     """'read my clipboard' (this was a step only the HUD router had)."""
     title = context.get('title', 'sir') if context else 'sir'
-    import subprocess
     try:
-        text = subprocess.run(['powershell', '-NoProfile', '-command', 'Get-Clipboard'],
-                              capture_output=True, text=True, timeout=5).stdout.strip()
+        import pyperclip   # cross-platform (Get-Clipboard was Windows-only)
+        text = (pyperclip.paste() or "").strip()
     except Exception as e:
         return HandlerResult(success=True, response=f"I couldn't read the clipboard, {title}: {e}")
     if not text:

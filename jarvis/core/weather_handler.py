@@ -8,6 +8,7 @@ _log = logging.getLogger(__name__)
 
 import os
 import requests
+from urllib.parse import quote
 from typing import Optional, Dict
 from datetime import datetime
 
@@ -147,12 +148,12 @@ class WeatherHandler:
     def _get_weather_free(self, city: str) -> Optional[Dict]:
         """Get weather using free wttr.in API"""
         try:
-            url = f"https://wttr.in/{city}?format=j1"
+            url = f"https://wttr.in/{quote(city)}?format=j1"
             response = requests.get(url, timeout=10)
             
             if response.status_code == 200:
                 data = response.json()
-                current = data.get("current_condition", [{}])[0]
+                current = (data.get("current_condition") or [{}])[0]   # [] raised IndexError
                 
                 return {
                     "city": city,
@@ -162,7 +163,7 @@ class WeatherHandler:
                     "humidity": int(current.get("humidity", 0)),
                     "wind_speed_kmh": int(current.get("windspeedKmph", 0)),
                     "wind_dir": current.get("winddir16Point", ""),
-                    "description": current.get("weatherDesc", [{}])[0].get("value", ""),
+                    "description": (current.get("weatherDesc") or [{}])[0].get("value", ""),
                     "visibility": current.get("visibility", ""),
                     "uv_index": current.get("uvIndex", ""),
                     "source": "wttr.in"
@@ -178,7 +179,7 @@ class WeatherHandler:
             return None
         
         try:
-            url = f"http://api.openweathermap.org/data/2.5/weather?q={city}&appid={self.api_key}&units=metric"
+            url = f"https://api.openweathermap.org/data/2.5/weather?q={quote(city)}&appid={self.api_key}&units=metric"
             response = requests.get(url, timeout=10)
             
             if response.status_code == 200:

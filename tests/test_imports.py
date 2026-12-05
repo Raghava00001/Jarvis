@@ -107,7 +107,7 @@ def test_step_order_is_kept():
 def test_open_app_uses_the_direct_map():
     from unittest.mock import patch
     srv = _cmd_server()
-    with patch("subprocess.Popen") as popen:
+    with patch("jarvis.core.safe_exec.launch") as launch:
         assert srv._cmd_open_app("open notepad", "open notepad", "sir") == "Opening notepad, sir."
-    popen.assert_called_once_with("notepad", shell=True)
+    launch.assert_called_once_with("notepad")   # no shell=True any more
     assert srv._cmd_open_app("what is notepad", "", "sir") is None

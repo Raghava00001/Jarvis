@@ -82,7 +82,21 @@ class CommandsMixin:
 
     def _try_fast_path(self, text: str):
         """Instant execution for common commands (see fast_path.py)."""
-        return self._blocked_reply(text) or try_fast_path(self, text)
+        blocked = self._blocked_reply(text)
+        if blocked:
+            return blocked
+        reply = try_fast_path(self, text)
+        if reply:
+            self._record_local(text, reply, "hud fast path")
+        return reply
+
+    def _record_local(self, text: str, reply, source: str):
+        """The fast path and local commands act before the router: record
+        what they did in the activity log like any other action."""
+        from jarvis.core.intent_classifier import classify_intent
+        from jarvis.core.permissions import record
+        intent = classify_intent(normalize_command(text.lower().strip()))[0]
+        record(intent, text, source, reply if isinstance(reply, str) else "")
 
     def _blocked_reply(self, text: str):
         """The fast path and local commands run before the router: a feature
@@ -132,6 +146,7 @@ class CommandsMixin:
             return reply
         reply = await self._run_blocking(self._local_command, cmd, command, title)
         if reply is not None:
+            self._record_local(cmd, reply, "hud")
             return reply
 
         return await self._cmd_route_and_answer(cmd, command, title, websocket)
@@ -239,7 +254,7 @@ class CommandsMixin:
             return f"Bluetooth is now {word}{maybe_title(title)}."
         except Exception as e:
             recovered("WebSocket", e)
-            subprocess.Popen(['start', 'ms-settings:bluetooth'], shell=True)
+            open_path('ms-settings:bluetooth')
             return f"Opening Bluetooth settings{maybe_title(title)}. Please toggle it manually."
 
 
@@ -319,7 +334,8 @@ class CommandsMixin:
                 if target.startswith('http') or target.startswith('ms-') or target.endswith(':'):
                     open_path(target)
                 else:
-                    subprocess.Popen(target, shell=True)
+                    from jarvis.core.safe_exec import launch
+                    launch(target)
                 return f"Opening {app_name}, {title}."
             except Exception as e:
                 return f"Error opening {app_name}: {e}"
@@ -337,7 +353,11 @@ class CommandsMixin:
                 recovered("WebSocket", e)
 
         try:
-            open_path(app_lower)
+            # user text: only a plain app name, never a path or URL
+            from jarvis.core.safe_exec import is_safe_app_name, start_app
+            if not is_safe_app_name(app_lower):
+                raise ValueError(app_lower)
+            start_app(app_lower)
             return f"Opening {app_name}, {title}."
         except Exception:
             try:  # search the Start menu
