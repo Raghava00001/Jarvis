@@ -36,10 +36,11 @@
 ## What it does
 
 - **Talks and listens at the same time.** Gemini Live (`gemini-2.5-flash-native-audio`) streams audio both ways, with echo suppression and barge-in.
-- **Only listens when you mean it.** The mic is always on, but JARVIS acts only after you say "Jarvis" or "Friday" (or type in the HUD), then stays awake for a 20-second follow-up window. Background chatter and videos can't trigger it.
-- **Actually does things.** "Open Chrome" calls a real tool that opens Chrome. Gemini Live has 14 tools: apps, YouTube, web search, news, weather, screen control, workflows and more.
+- **Only listens when you mean it.** The mic is always on, but JARVIS acts only after you say "Jarvis" or "Friday" (or type in the HUD), then the conversation stays open until 5 minutes of silence ("go to sleep" ends it). Background chatter and videos can't trigger it.
+- **Actually does things.** "Open Chrome" calls a real tool that opens Chrome. Gemini Live has 36 tools: apps, YouTube, web search, news, weather, screen control, timers, notes, messages, workflows and more.
 - **Answers simple commands instantly.** A keyword fast path handles common commands (open/close apps, volume, brightness, time) in milliseconds without calling an LLM.
-- **Asks before risky actions.** PC shutdown and restart always need a spoken or typed "confirm".
+- **Asks before risky actions, and keeps a record.** Every feature has a risk level (low, medium, high, critical). Shutdown, restart and sleep always need a spoken or typed "confirm"; WhatsApp only sends on a spoken "send". Every action of medium risk or higher is written to `jarvis_data/activity.log`; ask "what have you done?" to hear it. Any feature can be switched off (`JARVIS_BLOCKED_ACTIONS=send_message,email` or `=critical`).
+- **Never acts on a negation.** "Don't open Chrome", "what if I shut down the PC" and "I was just thinking about Spotify" are conversation, not commands (measured below).
 
 ---
 
@@ -49,7 +50,7 @@
  Voice / HUD text
         │
         ▼
- websocket_server.py ── Gemini Live session active? ──► Gemini Live (voice + 14 tools)
+ websocket_server.py ── Gemini Live session active? ──► Gemini Live (voice + 36 tools)
         │ no                       (power commands and confirmations stay local)
         ▼
  Fast path            open / close app, volume, brightness, screenshot, time …
@@ -127,7 +128,7 @@ SMTP_PASSWORD=
 
 ## Voice commands
 
-Start with "Jarvis" (or "Friday"); follow-ups within 20 seconds don't need the name.
+Start with "Jarvis" (or "Friday"); follow-ups don't need the name until 5 minutes of silence.
 
 ```
 "Jarvis, open YouTube" / "close Chrome"  → app control
@@ -160,6 +161,25 @@ JARVIS can run commands on your PC, so I audited it and fixed these issues in v2
 | **Silent ML failure** | If the embedding model failed to load, classification quietly returned `(None, 0.0)`. | `IntentModelUnavailable` is raised. BrainAdapter logs an error and labels its keyword fallback `DEGRADED`. |
 
 Every fix has a regression test in `tests/test_security_regressions.py`.
+
+---
+
+## What's new in v2.11: safety you can check
+
+Two outside reviews asked for proof rather than claims. v2.11 answers each point:
+
+| Concern | Now |
+|---|---|
+| "Don't open Chrome" might open Chrome | Negations and hypotheticals ("don't …", "what if I …", "should I …", "I was just thinking about …") are conversation. Checked by the keyword rules, the shared dispatcher and the power rules; 24 benchmark cases, 0 false actions. |
+| No granular permissions | Every feature has a risk level. Any feature, or a whole level, can be switched off with `JARVIS_BLOCKED_ACTIONS` or `jarvis_data/permissions.json`; it is refused on every path (HUD fast path, router, console, voice tools, power confirmation). |
+| No record of what it did | Every action of medium risk or higher goes to `jarvis_data/activity.log`; "what have you done?" reads it back. |
+| Data split across two folders, two task formats | All user data is in `jarvis_data/` (`core/paths.py`); old files are copied over on first run. `tasks.json` has one format, older entries are converted on load. |
+| No measured NLP accuracy | `benchmarks/intent_benchmark.py`: 116 labelled commands, including 15 held out from tuning (table below). |
+| Console mode was a separate implementation | Console, HUD and HUD fallback share one dispatcher and one handler per feature. |
+| Sleep wasn't supported | "Put the computer to sleep" / "hibernate the laptop", typed or spoken, asks for "confirm" like shutdown and restart. |
+| Docs disagreed (14 vs 36 tools, 20 s vs 5 min, test counts) | Fixed; the numbers below are measured. |
+
+Tests never touch your data: `tests/conftest.py` points `JARVIS_USER_DATA` at a temporary folder.
 
 ---
 
@@ -315,7 +335,7 @@ pip install -r requirements-dev.txt
 python -m pytest tests/ -q
 ```
 
-**667 tests pass:**
+**702 tests pass:**
 - smoke tests: boot, Gemini Live dedup and echo gate, BrainAdapter, persona switching
 - NLP and router unit tests
 - 67 security and regression tests
@@ -328,8 +348,24 @@ python -m pytest tests/ -q
 - v2.8: one voice per reply, WebSocket backpressure and task cleanup, whole-word understanding, topic news, screen vision, tabs, timers, stories; every `self.method()` call must exist
 - v2.9: gesture recogniser and server wiring, WhatsApp drafts, mood, the real Gemini Live voice-tool code with only the speaker, screen and keyboard faked
 - code-quality rules: no `print()`, no silent `except`, function-length ratchet, the server stays split
+- v2.11: negations never act, risk levels, switching features off, the activity log, PC sleep with confirmation, one user-data folder, one task format, the intent benchmark
 
 CI runs the same suite on `windows-latest`.
+
+### Intent benchmark
+
+```powershell
+python benchmarks/intent_benchmark.py --brain -v
+```
+
+116 labelled commands (`benchmarks/intent_eval.json`): everyday requests, typos, and 24 cases that must never act (negations, hypotheticals, questions, small talk). 15 of them were added after the routing fixes and never tuned for ("held out"). It measures the routing decision only; nothing is executed.
+
+| Mode | Accuracy (116) | Held out (15) | False actions (of 24) | Latency, median / p95 |
+|------|----------------|---------------|-----------------------|-----------------------|
+| ML brain + keyword rules (as the HUD runs) | 100% | 100% | 0 | 10 ms / 14 ms |
+| Keyword rules only (no model) | 99.1% | 93.3% | 0 | 0.1 ms / 0.3 ms |
+
+Measured on a laptop CPU, December 2026. The first run (101 commands, before these fixes) scored 95.0% / 89.1%; the misses it found (sleep, email, "what does X mean", calendar, RAM, "where did I park", short whole commands) were fixed, so the full-set score is optimistic and the held-out column is the fairer number. 116 commands is a small set: treat it as a regression guard, not a general accuracy claim. `-v` lists misses. `tests/test_benchmark.py` fails if the keyword accuracy drops below 95% or any no-action case would act. Voice is not measured here: speech recognition is done by Gemini Live.
 
 Working on JARVIS: [docs/DEVELOPING.md](docs/DEVELOPING.md) (setup, console logging, the rules the tests enforce, and how to test with real commands without touching your data). Design: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
@@ -345,8 +381,10 @@ jarvis/
 │   │            #   web_hud_launcher,
 │   │            #   state_controller, mood_engine, command_processor, fallback_processor
 │   └── web_hud/index.html   # the HUD (single-file app)
-├── data/        # intent embedding cache, small runtime JSON (databases are gitignored)
+├── data/        # what ships with JARVIS: models, intent embedding cache, dictionary
 └── utils/
+jarvis_data/     # everything about you (gitignored): history, reminders, tasks, notes, settings, activity.log
+benchmarks/      # intent benchmark and its labelled commands
 tests/           # smoke, NLP, router and security regression tests
 docs/            # architecture notes, screenshots, demo recorder
 ```
@@ -355,10 +393,11 @@ docs/            # architecture notes, screenshots, demo recorder
 
 ## Known limitations / future work
 
-- **Some features are still implemented in more than one path** (`fallback_processor`, Gemini tools, `HANDLER_MAP`). The server is split by responsibility (`jarvis/gui/server/`), and long rule chains are named steps; the next step is having every path call the `HANDLER_MAP` handler.
-- **Runtime data lives in two folders,** `jarvis/data/` and `jarvis_data/`, and the two `tasks.json` files use different formats (`task` vs `description`).
+- **Two front doors remain:** Gemini Live voice tools and the text pipeline. The HUD, the HUD fallback and console mode now share one dispatcher (`jarvis/core/dispatch.py`) and one implementation per feature (`HANDLER_MAP`); the voice tools call the same subsystems but have their own argument parsing.
+- **Experimental parts** (`jarvis/experimental/`) are built but not wired in; the diagrams above show only what runs.
+- **Permissions are per feature, not per person:** anyone who can talk to JARVIS has the same rights (voice-owner check aside).
 - **Windows only:** system control uses Windows APIs.
-- **Gemini API key required:** no offline LLM fallback.
+- **Gemini API key required for conversation:** offline, the keyword rules and local features (apps, volume, timers, alarms, notes, reminders) still work, and voice falls back to pyttsx3, but there is no offline LLM.
 - **Single user:** designed as a personal assistant.
 
 ---

@@ -140,7 +140,7 @@ TOOL_DECLARATIONS = [
         "name": "computer_settings",
         "description": (
             "Controls the computer: volume, brightness, mute, unmute, screenshot, "
-            "lock screen, restart, shutdown, close app, minimize, maximize, fullscreen, "
+            "lock screen, restart, shutdown, sleep, close app, minimize, maximize, fullscreen, "
             "scrolling, tab management, zoom, keyboard shortcuts, typing text on screen."
         ),
         "parameters": {
@@ -875,7 +875,13 @@ class GeminiLiveEngine:
 
             # One method per tool, looked up by name (see _tools)
             tool = self._tools().get(name)
-            result = tool(args, context, result) if tool else f"Tool {name} is not implemented yet."
+            from jarvis.core.permissions import blocked_message, is_blocked, record
+            sub_action = str(args.get("action") or "").lower().replace(" ", "_")
+            if is_blocked(name, sub_action):
+                result = blocked_message(sub_action if is_blocked(sub_action) else name)
+            else:
+                result = tool(args, context, result) if tool else f"Tool {name} is not implemented yet."
+            record(name, str(args), "voice", str(result))
 
         except Exception as e:
             _log.warning(f"[LIVE] Tool execution failed: {name} - {e}")
@@ -1155,6 +1161,8 @@ class GeminiLiveEngine:
             # call while one is pending (i.e. after JARVIS asked and the user
             # answered) counts as the confirmation.
             result = self._tool_restart_reboot(result)
+        elif action in ("sleep", "suspend", "hibernate", "sleep_pc", "sleep_computer"):
+            result = self._tool_restart_reboot(result, 'sleep')
         elif action in ("lock", "lock_screen"):
             from jarvis.core.safe_exec import lock_workstation
             lock_workstation()
@@ -1185,17 +1193,17 @@ class GeminiLiveEngine:
         threading.Thread(target=_delayed_exit, daemon=True).start()
         return result
 
-    def _tool_restart_reboot(self, result):
-        """Step of _tool_computer_settings(): Restart reboot."""
+    def _tool_restart_reboot(self, result, action='restart'):
+        """Step of _tool_computer_settings(): restart or sleep, always confirmed first."""
         if self.server and hasattr(self.server, 'request_power_action'):
-            if self.server._get_pending_power_action() == 'restart':
+            if self.server._get_pending_power_action() == action:
                 self.server._pending_power_action = None
-                result = self.server._execute_power_action('restart', '')
+                result = self.server._execute_power_action(action, '')
             else:
-                result = self.server.request_power_action('restart')
-                result += " (Ask the user to confirm; only call restart again if they say yes.)"
+                result = self.server.request_power_action(action)
+                result += f" (Ask the user to confirm; only call {action} again if they say yes.)"
         else:
-            result = "Restart needs manual confirmation; it is disabled here."
+            result = f"{action.capitalize()} needs manual confirmation; it is disabled here."
         return result
 
     def _tool_screenshot(self, context, result):

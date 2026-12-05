@@ -5,9 +5,9 @@ Handles all user settings and preferences
 
 import logging
 _log = logging.getLogger(__name__)
+from jarvis.core.paths import user_file
 
 import json
-from pathlib import Path
 from typing import Dict, Any
 from dataclasses import dataclass, asdict
 
@@ -67,7 +67,7 @@ class SettingsManager:
         self.perception = perception
         
         # Settings file path
-        self.settings_path = Path(__file__).parent.parent / "data" / "settings.json"
+        self.settings_path = user_file("settings.json")
         self.settings_path.parent.mkdir(parents=True, exist_ok=True)
         
         # Load or create settings

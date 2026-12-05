@@ -14,12 +14,12 @@ Spotify Setup: https://developer.spotify.com/dashboard
 
 import logging
 _log = logging.getLogger(__name__)
+from jarvis.core.paths import user_file
 
 from jarvis.core.services import shared
 import os
 import webbrowser
 import json
-from pathlib import Path
 from typing import Optional, Dict, Tuple
 from dataclasses import dataclass, field
 from enum import Enum
@@ -107,7 +107,7 @@ class SpotifyController:
                 client_secret=client_secret,
                 redirect_uri=redirect_uri,
                 scope=scope,
-                cache_path=str(Path(__file__).parent.parent / "data" / ".spotify_cache")
+                cache_path=str(user_file(".spotify_cache"))
             ))
             
             self.available = True
@@ -300,7 +300,7 @@ class MusicHandler:
         
         # State tracking
         self.state = MusicState()
-        self.state_path = Path(__file__).parent.parent / "data" / "music_state.json"
+        self.state_path = user_file("music_state.json")
         self._load_state()
         
         _log.info("[MUSIC] Music Handler Ready")

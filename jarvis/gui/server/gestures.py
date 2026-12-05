@@ -7,12 +7,12 @@ import logging
 import os
 import threading
 import time
-from pathlib import Path
 
 from jarvis.gui.data_providers import maybe_title
 from jarvis.gui.server.features import GESTURE_AVAILABLE
 
 _log = logging.getLogger(__name__)
+from jarvis.core.paths import user_file
 
 
 class GestureMixin:
@@ -32,7 +32,7 @@ class GestureMixin:
     # so GESTURE_AVAILABLE was always False and gestures never ran.
     # ═══════════════════════════════════════════════════════════════
 
-    GESTURE_PREFS = Path(__file__).resolve().parents[3] / "jarvis_data" / "feature_prefs.json"
+    GESTURE_PREFS = user_file("feature_prefs.json")
 
 
     def _load_gesture_pref(self) -> bool:

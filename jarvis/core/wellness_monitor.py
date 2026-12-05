@@ -5,10 +5,10 @@ JARVIS cares about your health
 
 import logging
 _log = logging.getLogger(__name__)
+from jarvis.core.paths import user_file
 
 import datetime
 import json
-from pathlib import Path
 from typing import Optional
 
 
@@ -37,7 +37,7 @@ class WellnessMonitor:
         self.last_activity = datetime.datetime.now()
         
         # Load preferences
-        self.data_path = Path(__file__).parent.parent / "data" / "wellness_data.json"
+        self.data_path = user_file("wellness_data.json")
         self.preferences = self._load_preferences()
         
         _log.info("[WELLNESS] Wellness Monitor Ready")

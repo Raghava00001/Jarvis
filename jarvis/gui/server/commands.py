@@ -81,7 +81,17 @@ class CommandsMixin:
 
     def _try_fast_path(self, text: str):
         """Instant execution for common commands (see fast_path.py)."""
-        return try_fast_path(self, text)
+        return self._blocked_reply(text) or try_fast_path(self, text)
+
+    def _blocked_reply(self, text: str):
+        """The fast path and local commands run before the router: a feature
+        switched off in the settings must be refused there too."""
+        from jarvis.core.permissions import blocked, blocked_message, is_blocked
+        if not blocked():
+            return None
+        from jarvis.core.intent_classifier import classify_intent
+        intent = classify_intent(normalize_command(text.lower().strip()))[0]
+        return blocked_message(intent) if is_blocked(intent) else None
 
 
     def _split_compound_command(self, text: str) -> list:
@@ -116,6 +126,9 @@ class CommandsMixin:
             if reply is not None:
                 return reply
 
+        reply = self._blocked_reply(cmd)
+        if reply is not None:
+            return reply
         reply = await self._run_blocking(self._local_command, cmd, command, title)
         if reply is not None:
             return reply

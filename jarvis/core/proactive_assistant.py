@@ -7,6 +7,7 @@ Not just time-based, but behavior-based.
 
 import logging
 _log = logging.getLogger(__name__)
+from jarvis.core.paths import user_data_dir
 
 import json
 from datetime import datetime
@@ -155,7 +156,7 @@ class ProactiveAssistant:
         self.state = state_manager
         
         # Pattern learner
-        data_path = Path(__file__).parent.parent / "data"
+        data_path = user_data_dir()
         self.patterns = PatternLearner(data_path)
         
         # Suggestion tracking

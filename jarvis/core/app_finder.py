@@ -9,6 +9,7 @@ App Finder - Production Grade
 
 import logging
 _log = logging.getLogger(__name__)
+from jarvis.core.paths import user_file
 
 from jarvis.core.services import shared
 import os
@@ -186,7 +187,7 @@ class AppFinder:
         self.resolver = ShortcutResolver()
         
         # Cache setup
-        self.cache_path = Path(__file__).parent.parent / "data" / "app_cache.json"
+        self.cache_path = user_file("app_cache.json")
         self.app_cache: Dict[str, AppInfo] = {}
         self._load_cache()
         

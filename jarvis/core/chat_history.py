@@ -10,6 +10,7 @@ Chat History - Production Grade
 
 import logging
 _log = logging.getLogger(__name__)
+from jarvis.core.paths import user_file
 
 from jarvis.core.services import shared
 import json
@@ -44,7 +45,7 @@ class ChatHistory:
         self.perception = perception
         
         # Database — M-04: add lock for thread safety
-        self.db_path = Path(__file__).parent.parent / "data" / "chat_history.db"
+        self.db_path = user_file("chat_history.db")
         self.db_path.parent.mkdir(parents=True, exist_ok=True)
         self.conn: Optional[sqlite3.Connection] = None
         self._db_lock = __import__('threading').Lock()

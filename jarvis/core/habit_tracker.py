@@ -5,11 +5,11 @@ Tracks and reminds daily habits
 
 import logging
 _log = logging.getLogger(__name__)
+from jarvis.core.paths import user_data_dir
 
 import json
 import datetime
 import uuid
-from pathlib import Path
 
 
 class HabitTracker:
@@ -19,7 +19,7 @@ class HabitTracker:
         _log.info("[HABITS] Initializing Habit Tracker...")
         self.perception = perception
         
-        self.data_dir = Path(__file__).parent.parent.parent / "jarvis_data"
+        self.data_dir = user_data_dir()
         self.data_dir.mkdir(exist_ok=True)
         
         self.habits_file = self.data_dir / "habits.json"

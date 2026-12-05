@@ -17,8 +17,9 @@ from pathlib import Path
 from typing import List, Optional
 
 _log = logging.getLogger(__name__)
+from jarvis.core.paths import user_file
 
-MEMORY_FILE = Path(__file__).resolve().parents[2] / "jarvis_data" / "memory.json"
+MEMORY_FILE = user_file("memory.json")
 
 _STOP = {"what", "whats", "what's", "is", "are", "was", "my", "the", "a", "an", "do", "you", "remember",
          "that", "i", "me", "about", "tell", "did", "know", "of", "to", "it", "your", "please", "jarvis",

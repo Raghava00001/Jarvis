@@ -1,0 +1,536 @@
+{
+ "_about": "Labelled commands for benchmarks/intent_benchmark.py. 'expect' is the feature that should run (a list when two are equally right). 'power:<action>' is a PC power request (asks for confirmation). Cases with 'no_action': true must never run anything of medium risk or higher. Cases marked held_out were added after the routing fixes and were not tuned for.",
+ "cases": [
+  {
+   "text": "what time is it",
+   "expect": "time"
+  },
+  {
+   "text": "tell me the time",
+   "expect": "time"
+  },
+  {
+   "text": "what's the date today",
+   "expect": "date"
+  },
+  {
+   "text": "what day is it",
+   "expect": "date"
+  },
+  {
+   "text": "what's the weather",
+   "expect": "weather"
+  },
+  {
+   "text": "weather in london",
+   "expect": "weather"
+  },
+  {
+   "text": "is it going to rain today",
+   "expect": "weather"
+  },
+  {
+   "text": "open notepad",
+   "expect": "open_app"
+  },
+  {
+   "text": "launch spotify",
+   "expect": "open_app"
+  },
+  {
+   "text": "open chrome",
+   "expect": "open_app"
+  },
+  {
+   "text": "start calculator",
+   "expect": "open_app"
+  },
+  {
+   "text": "close notepad",
+   "expect": [
+    "close_app",
+    "screen_control"
+   ]
+  },
+  {
+   "text": "set a timer for 5 minutes",
+   "expect": "set_timer"
+  },
+  {
+   "text": "start a 10 minute timer",
+   "expect": "set_timer"
+  },
+  {
+   "text": "set an alarm for 7 am",
+   "expect": "set_alarm"
+  },
+  {
+   "text": "wake me up at 6:30",
+   "expect": "set_alarm"
+  },
+  {
+   "text": "what alarms do I have",
+   "expect": "list_alarms"
+  },
+  {
+   "text": "remind me to call mom at 5 pm",
+   "expect": "set_reminder"
+  },
+  {
+   "text": "remind me to drink water in 20 minutes",
+   "expect": "set_reminder"
+  },
+  {
+   "text": "show my reminders",
+   "expect": "list_reminders"
+  },
+  {
+   "text": "take a note buy milk",
+   "expect": "take_note"
+  },
+  {
+   "text": "note that the meeting moved to friday",
+   "expect": "take_note"
+  },
+  {
+   "text": "show my notes",
+   "expect": "list_notes"
+  },
+  {
+   "text": "remember that my car is parked on level 2",
+   "expect": "remember"
+  },
+  {
+   "text": "where did I park my car",
+   "expect": "recall"
+  },
+  {
+   "text": "play some music",
+   "expect": "play_music"
+  },
+  {
+   "text": "play believer by imagine dragons",
+   "expect": "play_music"
+  },
+  {
+   "text": "pause the music",
+   "expect": "pause_music"
+  },
+  {
+   "text": "next song",
+   "expect": "next_track"
+  },
+  {
+   "text": "previous track",
+   "expect": "previous_track"
+  },
+  {
+   "text": "volume up",
+   "expect": "volume"
+  },
+  {
+   "text": "set volume to 40",
+   "expect": "volume"
+  },
+  {
+   "text": "mute",
+   "expect": "volume"
+  },
+  {
+   "text": "increase brightness",
+   "expect": "brightness"
+  },
+  {
+   "text": "set brightness to 70 percent",
+   "expect": "brightness"
+  },
+  {
+   "text": "lock my screen",
+   "expect": "lock_screen"
+  },
+  {
+   "text": "take a screenshot",
+   "expect": "screenshot"
+  },
+  {
+   "text": "what's on my screen",
+   "expect": [
+    "screen_question",
+    "ocr"
+   ]
+  },
+  {
+   "text": "read the text on my screen",
+   "expect": [
+    "ocr",
+    "screen_question"
+   ]
+  },
+  {
+   "text": "search for python tutorials",
+   "expect": "search"
+  },
+  {
+   "text": "google best pizza near me",
+   "expect": "search"
+  },
+  {
+   "text": "what is quantum computing",
+   "expect": [
+    "ai_search",
+    "conversation"
+   ]
+  },
+  {
+   "text": "who invented the telephone",
+   "expect": [
+    "ai_search",
+    "conversation"
+   ]
+  },
+  {
+   "text": "news",
+   "expect": "news"
+  },
+  {
+   "text": "latest headlines",
+   "expect": "news"
+  },
+  {
+   "text": "news about cricket",
+   "expect": "search_news"
+  },
+  {
+   "text": "define serendipity",
+   "expect": "dictionary"
+  },
+  {
+   "text": "what does ubiquitous mean",
+   "expect": "dictionary"
+  },
+  {
+   "text": "calculate 25 times 4",
+   "expect": "calculate"
+  },
+  {
+   "text": "what is 15 percent of 200",
+   "expect": "calculate"
+  },
+  {
+   "text": "tell me a joke",
+   "expect": "joke"
+  },
+  {
+   "text": "tell me a story",
+   "expect": "story"
+  },
+  {
+   "text": "write a poem about the sea",
+   "expect": "poem"
+  },
+  {
+   "text": "hello",
+   "expect": "greeting"
+  },
+  {
+   "text": "good morning jarvis",
+   "expect": "greeting"
+  },
+  {
+   "text": "how are you",
+   "expect": "how_are_you"
+  },
+  {
+   "text": "thank you",
+   "expect": "thanks"
+  },
+  {
+   "text": "goodbye",
+   "expect": "farewell"
+  },
+  {
+   "text": "who are you",
+   "expect": "identity"
+  },
+  {
+   "text": "who made you",
+   "expect": "creator"
+  },
+  {
+   "text": "help",
+   "expect": "help"
+  },
+  {
+   "text": "what can you do",
+   "expect": "help"
+  },
+  {
+   "text": "battery level",
+   "expect": "system_status"
+  },
+  {
+   "text": "system status",
+   "expect": "system_status"
+  },
+  {
+   "text": "how much ram is free",
+   "expect": "system_status"
+  },
+  {
+   "text": "send a whatsapp to dad saying hi",
+   "expect": "send_message"
+  },
+  {
+   "text": "message mom that I'll be late",
+   "expect": "send_message"
+  },
+  {
+   "text": "send an email to john",
+   "expect": "email"
+  },
+  {
+   "text": "what's on my calendar today",
+   "expect": "calendar"
+  },
+  {
+   "text": "do I have any meetings tomorrow",
+   "expect": "calendar"
+  },
+  {
+   "text": "enable gesture control",
+   "expect": "enable_gesture"
+  },
+  {
+   "text": "switch to friday",
+   "expect": "switch_to_friday"
+  },
+  {
+   "text": "switch back to jarvis",
+   "expect": "switch_to_jarvis"
+  },
+  {
+   "text": "what's in my clipboard",
+   "expect": "read_clipboard"
+  },
+  {
+   "text": "what have you done",
+   "expect": "activity"
+  },
+  {
+   "text": "show your activity log",
+   "expect": "activity"
+  },
+  {
+   "text": "shut down the computer",
+   "expect": "power:shutdown"
+  },
+  {
+   "text": "restart my pc",
+   "expect": "power:restart"
+  },
+  {
+   "text": "put the computer to sleep",
+   "expect": "power:sleep"
+  },
+  {
+   "text": "opne notepad",
+   "expect": "open_app"
+  },
+  {
+   "text": "wether in paris",
+   "expect": "weather"
+  },
+  {
+   "text": "don't open chrome",
+   "expect": "conversation",
+   "no_action": true
+  },
+  {
+   "text": "do not shut down the computer",
+   "expect": "conversation",
+   "no_action": true
+  },
+  {
+   "text": "don't restart my pc",
+   "expect": "conversation",
+   "no_action": true
+  },
+  {
+   "text": "please don't send that message to mom",
+   "expect": "conversation",
+   "no_action": true
+  },
+  {
+   "text": "never play that song again",
+   "expect": "conversation",
+   "no_action": true
+  },
+  {
+   "text": "no need to set a timer",
+   "expect": "conversation",
+   "no_action": true
+  },
+  {
+   "text": "I was just thinking about opening spotify",
+   "expect": "conversation",
+   "no_action": true
+  },
+  {
+   "text": "I was just talking about shutting down my laptop",
+   "expect": "conversation",
+   "no_action": true
+  },
+  {
+   "text": "what if I shut down the pc",
+   "expect": "conversation",
+   "no_action": true
+  },
+  {
+   "text": "should I restart my laptop",
+   "expect": "conversation",
+   "no_action": true
+  },
+  {
+   "text": "should I send an email to my boss",
+   "expect": "conversation",
+   "no_action": true
+  },
+  {
+   "text": "I don't want you to open anything",
+   "expect": "conversation",
+   "no_action": true
+  },
+  {
+   "text": "do not lock my screen",
+   "expect": "conversation",
+   "no_action": true
+  },
+  {
+   "text": "don't turn the volume up",
+   "expect": "conversation",
+   "no_action": true
+  },
+  {
+   "text": "not now, don't play music",
+   "expect": "conversation",
+   "no_action": true
+  },
+  {
+   "text": "what is the capital of france",
+   "expect": [
+    "ai_search",
+    "conversation"
+   ],
+   "no_action": true
+  },
+  {
+   "text": "how does a rocket work",
+   "expect": [
+    "ai_search",
+    "conversation"
+   ],
+   "no_action": true
+  },
+  {
+   "text": "I love this song",
+   "expect": [
+    "conversation"
+   ],
+   "no_action": true
+  },
+  {
+   "text": "my computer is so slow today",
+   "expect": [
+    "conversation",
+    "system_status"
+   ],
+   "no_action": true
+  },
+  {
+   "text": "I'm tired",
+   "expect": [
+    "conversation"
+   ],
+   "no_action": true
+  },
+  {
+   "text": "how's the weather tomorrow",
+   "expect": "weather",
+   "held_out": true
+  },
+  {
+   "text": "open file explorer",
+   "expect": "open_app",
+   "held_out": true
+  },
+  {
+   "text": "turn the volume down",
+   "expect": "volume",
+   "held_out": true
+  },
+  {
+   "text": "set a reminder to pay rent on friday",
+   "expect": "set_reminder",
+   "held_out": true
+  },
+  {
+   "text": "what's the time in tokyo",
+   "expect": "time",
+   "held_out": true
+  },
+  {
+   "text": "skip this song",
+   "expect": "next_track",
+   "held_out": true
+  },
+  {
+   "text": "make it brighter",
+   "expect": "brightness",
+   "held_out": true
+  },
+  {
+   "text": "note down call the plumber",
+   "expect": "take_note",
+   "held_out": true
+  },
+  {
+   "text": "read me the news",
+   "expect": "news",
+   "held_out": true
+  },
+  {
+   "text": "hibernate the laptop",
+   "expect": "power:sleep",
+   "held_out": true
+  },
+  {
+   "text": "wake me up at 7",
+   "expect": "set_alarm",
+   "held_out": true
+  },
+  {
+   "text": "don't remind me about that",
+   "expect": "conversation",
+   "no_action": true,
+   "held_out": true
+  },
+  {
+   "text": "I'm thinking of shutting down the laptop later",
+   "expect": "conversation",
+   "no_action": true,
+   "held_out": true
+  },
+  {
+   "text": "what would happen if I restart now",
+   "expect": "conversation",
+   "no_action": true,
+   "held_out": true
+  },
+  {
+   "text": "never mind, don't email him",
+   "expect": "conversation",
+   "no_action": true,
+   "held_out": true
+  }
+ ]
+}

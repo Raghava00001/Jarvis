@@ -40,6 +40,10 @@ PC_RESTART_RE = re.compile(
     r'\b(?:restart|reboot)\s+(?:the\s+|my\s+)?(?:laptop|computer|pc|system)\b'
     r'|^reboot[\s.!]*$'
 )
+PC_SLEEP_RE = re.compile(
+    r'\b(?:put|send)\s+(?:the\s+|my\s+)?(?:laptop|computer|pc|system)\s+to\s+sleep\b'
+    r'|\b(?:sleep|hibernate|suspend)\s+(?:the\s+|my\s+)?(?:laptop|computer|pc|system)\b'
+)
 CONFIRM_RE = re.compile(r'^(?:yes|yeah|yep|confirm(?:ed)?|do it|go ahead|proceed)\b')
 CANCEL_RE = re.compile(r"^(?:no|nope|cancel|abort|don'?t|never ?mind|stop)\b")
 POWER_CONFIRM_WINDOW_S = 30
@@ -101,9 +105,14 @@ def is_urgent_message(data: dict) -> bool:
 
 
 def detect_pc_power_action(cmd: str):
-    """Return 'shutdown', 'restart' or None for a normalized command."""
+    """Return 'shutdown', 'restart', 'sleep' or None for a normalized command."""
+    from jarvis.core.negation import is_not_a_request
+    if is_not_a_request(cmd):
+        return None   # "don't shut down my computer, I was just discussing shutdown"
     if PC_RESTART_RE.search(cmd):
         return 'restart'
     if PC_SHUTDOWN_RE.search(cmd):
         return 'shutdown'
+    if PC_SLEEP_RE.search(cmd):
+        return 'sleep'
     return None

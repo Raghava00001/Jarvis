@@ -42,7 +42,7 @@ is no `print()`. Set `JARVIS_LOG_LEVEL` in `.env`:
 python -m pytest tests -q
 ```
 
-About 670 tests, 2-3 minutes. CI runs the same suite on Windows for every pull request.
+702 tests, about 2-3 minutes. CI runs the same suite on Windows for every pull request.
 
 Some tests boot the real server in a subprocess (`test_architecture.py`,
 `test_routing_corpus.py`) and send real commands through it, with every side
@@ -78,12 +78,20 @@ unless you stop it. Stub, at least:
   `screen_vision.capture_screen_png` / `ask_about_screen`
 - audio: `hud_perception.voice_out`; media keys: `MediaKeyController`
 - your data: alarms, reminders, tasks, notes (`SmartNotes.add_note`), chat history,
-  habit learning (`PatternLearner._save`, `jarvis/data/patterns.json`), habits
-  (`HabitTracker`, `jarvis_data/habits.json`), the learning engine
-  (`jarvis_data/learning.json`), memory (`memory_store.MEMORY_FILE`), gesture
-  preference (`GESTURE_PREFS`), saved screenshots (`jarvis_data/screenshots`), workflows
+  habit learning (`PatternLearner._save`, `patterns.json`), habits
+  (`HabitTracker`, `habits.json`), the learning engine
+  (`learning.json`), memory (`memory_store.MEMORY_FILE`), gesture
+  preference (`GESTURE_PREFS`), saved screenshots (`screenshots/`), workflows
 
-And back up `jarvis/data` and `jarvis_data` first, then compare afterwards.
+All user data lives in one folder, `jarvis_data/` (`jarvis/core/paths.py`). `tests/conftest.py` points `JARVIS_USER_DATA` and `JARVIS_ACTIVITY_LOG` at a temporary folder, and subprocess harnesses inherit it, so the suite never touches your data. A harness you run by hand should set `JARVIS_USER_DATA` the same way.
+
+## Data, risk levels and the activity log
+
+- `jarvis/core/paths.py`: `user_file(name)` is the only way to build a user-data path. Files an older version left in `jarvis/data/` are copied (not moved) on first use.
+- `jarvis/core/permissions.py`: add every new action to `RISK` (and a voice tool that duplicates a HUD feature to `SAME_FEATURE`, so switching one off switches off both). Medium and above are written to the activity log by the router, the shared dispatcher and the Gemini tool dispatch; critical actions must ask for "confirm".
+- `jarvis/core/negation.py`: "don't …", "what if I …", "should I …" never act. The keyword classifier, the shared dispatcher and the power rules all check it.
+- `tasks.json` has one format (`id`, `description`, `created`, `completed`); `task_manager.load_task_data` converts older entries when loading.
+- Add a labelled case to `benchmarks/intent_eval.json` for every routing fix.
 `tests/test_routing_corpus.py` shows a complete harness.
 
 ## Adding a feature

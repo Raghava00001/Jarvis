@@ -214,6 +214,32 @@ def split_commands(command: str) -> List[str]:
     return [cmd]
 
 
+# Short everyday commands, matched as a whole, that the section rules below
+# missed (found by benchmarks/intent_benchmark.py without the ML model)
+_WHOLE_PHRASES = (
+    (re.compile(r"(?:please )?lock (?:my |the )?(?:screen|computer|pc|laptop)"), 'lock_screen'),
+    (re.compile(r"(?:what|which|show|list|any) (?:my )?alarms?(?: do i have| are set)?|do i have any alarms"), 'list_alarms'),
+    (re.compile(r"(?:my |the )?battery(?: level| status| percentage)?|how much battery(?: is left| do i have)?"), 'system_status'),
+    (re.compile(r"(?:switch|go|change) back to jarvis"), 'switch_to_jarvis'),
+    (re.compile(r"(?:is it|will it) (?:going to )?(?:rain|snow)(?: today| tomorrow)?"), 'weather'),
+)
+
+
+def _rule_whole_phrases(cmd):
+    """Step of classify_intent(): short whole-command phrases."""
+    text = cmd.strip(" ?.!")
+    for pattern, intent in _WHOLE_PHRASES:
+        if pattern.fullmatch(text):
+            return intent, {}
+    # "start calculator", "launch vs code": one or two plain words, not a feature
+    m = re.fullmatch(r"(?:start|launch) ([a-z]+(?: [a-z]+)?)", text)
+    if m and not set(m.group(1).split()) & {"a", "an", "the", "my", "timer", "alarm", "music", "song",
+                                             "recording", "workflow", "gesture", "gestures", "over",
+                                             "again", "playing", "listening", "dictation", "mode"}:
+        return 'open_app', {'app': m.group(1)}
+    return _NEXT
+
+
 def classify_intent(command: str, context: ClassificationContext = None) -> Tuple[str, Dict[str, Any]]:
     """
     Classify a command into an intent + extracted entities.
@@ -228,6 +254,15 @@ def classify_intent(command: str, context: ClassificationContext = None) -> Tupl
     cmd = command.lower().strip()
     entities = {}
 
+    if re.search(r"\b(?:what (?:have|did) you (?:done|do)|activity log|your (?:recent )?activity|what actions)\b", cmd):
+        return 'activity', {}
+    # "don't open chrome", "I was thinking about opening chrome": talk, never act
+    from jarvis.core.negation import is_not_a_request
+    if is_not_a_request(cmd):
+        return 'conversation', {}
+    whole = _rule_whole_phrases(cmd)
+    if whole is not _NEXT:
+        return whole
     first = _rule_calculation_or_screen(cmd)
     if first is not _NEXT:
         return first
@@ -297,14 +332,16 @@ def classify_intent(command: str, context: ClassificationContext = None) -> Tupl
     # P2-02: EMAIL
     # ═══════════════════════════════════════════════════════════
     if has(cmd, *['send email', 'check email', 'read email', 'compose email',
-                                         'write email', 'inbox', 'new email']):
+                                         'write email', 'inbox', 'new email']) \
+            or re.search(r"\b(?:send|write|compose) (?:an |a )?e-?mail\b", cmd):
         return 'email', {}
     
     # ═══════════════════════════════════════════════════════════
     # P2-02: CALENDAR
     # ═══════════════════════════════════════════════════════════
     if has(cmd, *['calendar', 'events today', 'my schedule', 'today\'s schedule',
-                                         'upcoming events', 'what\'s on my calendar']):
+                                         'upcoming events', 'what\'s on my calendar']) \
+            or re.search(r"\bdo i have (?:any )?(?:meetings?|events?|appointments?)\b", cmd):
         return 'calendar', {}
     
     # ═══════════════════════════════════════════════════════════
@@ -517,7 +554,9 @@ def _rule_system_status(cmd, entities):
     # ═══════════════════════════════════════════════════════════
     # SYSTEM & STATUS
     # ═══════════════════════════════════════════════════════════
-    if has(cmd, 'system status') or has(cmd, 'system report'):
+    if has(cmd, 'system status') or has(cmd, 'system report') \
+            or re.search(r"\b(?:how much|free|available|used) (?:ram|memory|disk|storage)\b"
+                         r"|\b(?:ram|memory|cpu|disk) (?:usage|free|left)\b", cmd):
         return 'system_status', {}
     
     if cmd == 'help' or has(cmd, 'what can you do') or has(cmd, 'capabilities'):
@@ -576,6 +615,10 @@ def _rule_dictionary(cmd, entities):
     if has(cmd, 'define ') or has(cmd, 'meaning of ') or has(cmd, 'definition of '):
         word = cmd.replace('define ', '').replace('meaning of ', '').replace('definition of ', '').strip()
         entities['word'] = word
+        return 'dictionary', entities
+    m = re.fullmatch(r"what does (?:the word )?([a-z-]+) mean", cmd.strip(" ?"))
+    if m:
+        entities['word'] = m.group(1)
         return 'dictionary', entities
     
     if has(cmd, 'synonym'):
@@ -695,6 +738,8 @@ def _rule_music_control(_r, cmd, entities):
         return 'previous_track', {}
     
     # Play (must be after pause/next/prev checks)
+    if re.fullmatch(r"(?:open|launch|start) spotify", cmd.strip()):
+        return 'open_app', {'app': 'spotify'}
     if has(cmd, *['play music', 'play songs', 'play some music', 'spotify']):
         return 'play_music', {}
     
@@ -934,7 +979,8 @@ def _rule_recall_memory(cmd, entities):
     # Recall facts from memory — MUST be before 'remember' block
     # so "do you remember my X" goes to recall, not remember
     if has(cmd, *['recall ', 'what did i tell you about', 'do you remember',
-                                         "what's my ", "whats my ", "what is my ", "do you know my"]):
+                                         "what's my ", "whats my ", "what is my ", "do you know my"]) \
+            or re.match(r"where (?:did i (?:put|leave|park)|is my|are my) ", cmd):
         query = cmd
         for strip in ['recall ', 'what did i tell you about', 'do you remember',
                       "what's my ", "whats my ", "what is my ", "do you know my "]:

@@ -5,11 +5,11 @@ Voice-optimized RSS news delivery
 
 import logging
 _log = logging.getLogger(__name__)
+from jarvis.core.paths import user_data_dir
 
 import requests
 from jarvis.core.rss import parse_rss_items, google_news_search_url
 import json
-from pathlib import Path
 from datetime import datetime, timedelta
 
 
@@ -25,7 +25,7 @@ class NewsHandler:
         _log.info("[NEWS] Initializing Enhanced News Handler...")
         self.perception = perception
 
-        self.data_dir = Path(__file__).parent.parent.parent / "jarvis_data"
+        self.data_dir = user_data_dir()
         self.data_dir.mkdir(exist_ok=True)
 
         self.cache_file = self.data_dir / "news_cache.json"

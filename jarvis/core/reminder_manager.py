@@ -5,11 +5,11 @@ Manages reminders, schedules, and recurring tasks
 
 import logging
 _log = logging.getLogger(__name__)
+from jarvis.core.paths import user_file
 
 import sqlite3
 import threading
 import time
-from pathlib import Path
 from datetime import datetime, timedelta
 from typing import Optional, List
 from dataclasses import dataclass
@@ -44,7 +44,7 @@ class ReminderManager:
         self.perception = perception
         
         # Database — C-02: single persistent connection + lock
-        self.db_path = Path(__file__).parent.parent / "data" / "reminders.db"
+        self.db_path = user_file("reminders.db")
         self.db_path.parent.mkdir(parents=True, exist_ok=True)
         self._db_lock = threading.Lock()
         self._conn = sqlite3.connect(str(self.db_path), check_same_thread=False)

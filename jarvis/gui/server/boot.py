@@ -5,7 +5,6 @@ Startup: the core JARVIS instance, the fallback processor, and loading every sub
 import logging
 import os
 import threading
-from pathlib import Path
 
 from jarvis.core.errors import recovered
 from jarvis.core.services import shared
@@ -77,6 +76,7 @@ from jarvis.gui.server.features import YouTubeDownloader
 from jarvis.gui.server.features import get_brain_adapter
 
 _log = logging.getLogger(__name__)
+from jarvis.core.paths import user_file
 
 
 class BootMixin:
@@ -248,7 +248,7 @@ class BootMixin:
                     # C-06: Force identity from voice_prefs.json after Phase 2
                     # Prevents FRIDAY from persisting when prefs say 'jarvis'
                     try:
-                        _prefs_path = Path(__file__).parent.parent.parent / "data" / "voice_prefs.json"
+                        _prefs_path = user_file("voice_prefs.json")
                         if _prefs_path.exists():
                             import json as _jl
                             with open(_prefs_path) as _f:
