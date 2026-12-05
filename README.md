@@ -65,7 +65,8 @@
  IntentRouter / HUD handlers / FallbackProcessor
         │
         ▼
- Gemini 2.0 Flash (text) for open-ended questions
+ Text model for open-ended questions: Gemini (gemini-flash-latest, with fallbacks),
+ then a local Ollama model if configured (core/llm.py)
 ```
 
 ### Key modules
@@ -346,7 +347,7 @@ pip install -r requirements-dev.txt
 python -m pytest tests/ -q
 ```
 
-**724 tests pass:**
+**728 tests pass:**
 - smoke tests: boot, Gemini Live dedup and echo gate, BrainAdapter, persona switching
 - NLP and router unit tests
 - 67 security and regression tests
@@ -420,7 +421,7 @@ docs/            # architecture notes, screenshots, demo recorder
 | Layer | Technology |
 |-------|-----------|
 | Voice AI | Gemini Live (`gemini-2.5-flash-native-audio`), Edge TTS |
-| Text AI | Gemini 2.0 Flash, Groq (Llama 3.3 70B) for knowledge Q&A |
+| Text AI | Gemini (`gemini-flash-latest`, fallback chain in `core/llm.py`), Groq (Llama 3.3 70B) for knowledge Q&A, optional local Ollama model |
 | NLP | sentence-transformers (`all-MiniLM-L6-v2`), custom intent/entity pipeline |
 | Vision | MediaPipe, OpenCV, optional facenet/deepface |
 | UI | Vanilla HTML/CSS/JS HUD over WebSocket, customtkinter/pygame desktop |

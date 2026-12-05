@@ -42,7 +42,7 @@ is no `print()`. Set `JARVIS_LOG_LEVEL` in `.env`:
 python -m pytest tests -q
 ```
 
-713 tests, about 2-3 minutes. CI runs the same suite on Windows for every pull request.
+728 tests, about 2-3 minutes. CI runs the same suite on Windows for every pull request.
 
 Some tests boot the real server in a subprocess (`test_architecture.py`,
 `test_routing_corpus.py`) and send real commands through it, with every side

@@ -103,7 +103,7 @@ def test_server_stays_split():
                            "put new code in the part it belongs to, or add a part:\n" + "\n".join(too_big))
     import jarvis.gui.websocket_server as ws
     parts = [c.__name__ for c in ws.JARVISWebSocketServer.__mro__[1:] if c.__module__.startswith("jarvis.gui.server.")]
-    assert len(parts) == 10, parts
+    assert len(parts) == 11, parts   # ten parts + mood.py (split out of messages.py in v2.13.1)
 
 
 # Remaining pyflakes warnings (unused imports inside "is this library

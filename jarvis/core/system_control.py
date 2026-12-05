@@ -21,7 +21,7 @@ if platform.system() == "Windows":
         from comtypes import CLSCTX_ALL, CoInitialize
         from pycaw.pycaw import AudioUtilities, IAudioEndpointVolume
         VOLUME_AVAILABLE = True
-    except ImportError as e:
+    except Exception as e:   # not installed, or COM refused (restricted/sandboxed process)
         _log.warning(f"[SYSTEM] pycaw not available: {e}")
 
     try:
@@ -29,6 +29,11 @@ if platform.system() == "Windows":
         BRIGHTNESS_AVAILABLE = True
     except ImportError:
         _log.info("[SYSTEM] screen-brightness-control not installed")
+    except Exception as e:
+        # It loads WMI at import; without COM access (a restricted or sandboxed
+        # process) that raises pywintypes.com_error "Access is denied", which
+        # used to crash every module importing system_control
+        _log.warning(f"[SYSTEM] Brightness control unavailable: {e}")
 
 
 import re

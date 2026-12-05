@@ -1,5 +1,5 @@
 """
-Incoming HUD messages: one entry point (process_message) for typed, spoken and button input, plus mood tracking.
+Incoming HUD messages: one entry point (process_message) for typed, spoken and button input, (mood tracking is in mood.py).
 """
 
 import asyncio
@@ -15,9 +15,7 @@ from jarvis.gui.command_rules import detect_pc_power_action
 from jarvis.gui.command_rules import is_jarvis_exit_command
 from jarvis.gui.command_rules import normalize_command
 from jarvis.gui.hud_types import command_turn
-from jarvis.gui.mood_engine import MoodTracker
 from jarvis.gui.mood_engine import adapt_response_to_mood as _adapt_response_to_mood
-from jarvis.gui.mood_engine import detect_mood_from_text as _detect_mood_from_text
 from jarvis.gui.mood_engine import infer_action_from_text as _infer_action_from_text
 from jarvis.gui.mood_engine import reduce_sir_usage as _reduce_sir_usage
 from jarvis.gui.server.features import jlog
@@ -33,7 +31,7 @@ _NEXT = object()
 
 
 class MessageMixin:
-    """Incoming HUD messages: one entry point (process_message) for typed, spoken and button input, plus mood tracking.
+    """Incoming HUD messages: one entry point (process_message) for typed, spoken and button input, (mood tracking is in mood.py).
 
     Part of JARVISWebSocketServer (see jarvis/gui/websocket_server.py).
     """
@@ -491,42 +489,6 @@ class MessageMixin:
 
 
     # ── Mood (emotion-aware replies) ─────────────────────────────────────
-    def _update_mood(self, text: str) -> str:
-        """Track the user's mood and hand it to the AI's personality prompt.
-
-        The mood used to be detected but never reached the AI (nothing set
-        perception.current_mood, which the knowledge layer reads), so replies
-        never adapted. The Emotion switch off means no mood at all.
-        """
-        tracker = getattr(self, '_mood_tracker', None)
-        if tracker is None:
-            tracker = self._mood_tracker = MoodTracker()
-        if getattr(self, 'emotion_enabled', True):
-            detected = _detect_mood_from_text(text, emotion_enabled=True,
-                                              emotion_detector=self.emotion_detector)
-            mood = tracker.observe(detected)
-        else:
-            mood = tracker.observe('neutral', now=float('inf'))
-        previous = getattr(self, 'current_emotion', None) or 'neutral'
-        self.current_emotion = mood
-        if mood != previous:
-            _log.info(f"[MOOD] {previous} -> {mood}")
-            sm = getattr(self, 'state_manager', None)
-            if sm is not None:
-                sm.update_mood(mood, 0.7)
-        targets = [getattr(self, 'hud_perception', None)]
-        try:
-            from jarvis.core.services import peek
-            from jarvis.core.knowledge import KnowledgeLayer
-            kl = peek(KnowledgeLayer)
-            targets.append(getattr(kl, 'perception', None) if kl else None)
-        except Exception:
-            _log.debug("Ignored error", exc_info=True)
-        for p in targets:
-            if p is not None:
-                p.current_mood = None if mood == 'neutral' else mood
-        return mood
-
         # SILENT actions do nothing
 
     # ── C-05: Hotkey callback handler ──
