@@ -270,10 +270,10 @@ class IntentModel:
             # kNN: find similarity to each example
             example_scores = []
             for ex_emb in examples:
-                score = np.dot(query_vec, ex_emb) / (
-                    np.linalg.norm(query_vec) * np.linalg.norm(ex_emb)
-                )
-                example_scores.append(score)
+                denom = np.linalg.norm(query_vec) * np.linalg.norm(ex_emb)
+                # a zero vector (empty text) divided to NaN; rounding gave 1.0000001
+                score = float(np.dot(query_vec, ex_emb) / denom) if denom else 0.0
+                example_scores.append(max(-1.0, min(1.0, score)))
                 
             # Take mean of top-k examples (k=3)
             example_scores.sort(reverse=True)

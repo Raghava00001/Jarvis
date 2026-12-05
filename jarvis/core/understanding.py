@@ -164,6 +164,11 @@ class UnderstandingLayer:
         self.intents = {intent: list(phrases) for intent, phrases in EXAMPLE_PHRASES.items()}
 
         self.intent_embeddings = {}
+        if self.model is None:
+            # The model failed to load (offline first run, broken download):
+            # degrade like the no-library case instead of crashing on .encode
+            _log.warning("[UNDERSTANDING] Embedding model unavailable — classification disabled")
+            return
         for intent, examples in self.intents.items():
             vectors = self.model.encode(examples, normalize_embeddings=True)
             self.intent_embeddings[intent] = np.mean(vectors, axis=0)
@@ -172,6 +177,8 @@ class UnderstandingLayer:
 
     def classify(self, command: str):
         """Return (intent, confidence)"""
+        if self.model is None or not self.intent_embeddings:
+            return "uncertain", 0.0   # no model: the caller falls back to keyword rules
 
         command_vec = self.model.encode(
             [command], normalize_embeddings=True

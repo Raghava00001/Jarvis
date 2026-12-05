@@ -26,12 +26,32 @@ def _fast_path_applies(cmd: str, text: str) -> bool:
     return not (is_tab_command(cmd) or len(split_compound_command(text)) > 1)
 
 
+_QUESTION_RE = re.compile(
+    r"^(?:how|why|what|what's|whats|when|where|which|who|is|are|does|do|did|was|were)\b"
+    r"|\?\s*$")   # "can/could you open chrome" stays a request
+
+
+def _asks_or_declines(cmd: str) -> bool:
+    from jarvis.core.negation import is_not_a_request
+    return bool(_QUESTION_RE.search(cmd)) or is_not_a_request(cmd)
+
+
 def try_fast_path(server, text: str):
     """Instant execution for common commands — no routing chain."""
     cmd = text.lower().strip()
     if not _fast_path_applies(cmd, text):
         return None
     title = getattr(getattr(server, 'hud_perception', None), 'user_title', 'sir')
+
+    # A question or a "don't …" never acts: "how do I take a screenshot?" took
+    # one, "what's the volume?" was a volume command. Only read-only answers
+    # (time, date) are given here; everything else goes to the router.
+    if _asks_or_declines(cmd):
+        for step in (_fast_time_instant, _fast_date_instant):
+            _r = step(cmd, title)
+            if _r is not _NEXT:
+                return _r
+        return None
 
     # ── CLOSE APP (instant via taskkill) ──
     close_match = re.match(r'^close\s+(.+)', cmd)
@@ -76,15 +96,11 @@ def try_fast_path(server, text: str):
     if open_match:
         app = open_match.group(1).strip()
         try:
-            # Try AppSwitcher first, then fallback to os.startfile
-            switcher = getattr(server, 'app_switcher', None)
-            if switcher and hasattr(switcher, 'open_app'):
-                switcher.open_app(app)
-            else:
-                from jarvis.core.safe_exec import start_app, is_safe_app_name
-                if not is_safe_app_name(app):
-                    return f"I can't open '{app}', {title}. That isn't a valid app name."
-                start_app(app)
+            # (an AppSwitcher.open_app branch was here; AppSwitcher has no open_app)
+            from jarvis.core.safe_exec import start_app, is_safe_app_name
+            if not is_safe_app_name(app):
+                return f"I can't open '{app}', {title}. That isn't a valid app name."
+            start_app(app)
             _log.info(f"[FAST] Opened {app}")
             return f"Opening {app}, {title}."
         except Exception:

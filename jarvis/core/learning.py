@@ -31,7 +31,7 @@ class LearningLayer:
         """Load learning data from file"""
         if self.learning_file.exists():
             try:
-                with open(self.learning_file, 'r') as f:
+                with open(self.learning_file, 'r', encoding='utf-8') as f:
                     self.data = json.load(f)
             except Exception:
                 self.data = {
@@ -57,7 +57,7 @@ class LearningLayer:
     def _save_data(self):
         """Save learning data to file"""
         try:
-            with open(self.learning_file, 'w') as f:
+            with open(self.learning_file, 'w', encoding='utf-8') as f:
                 json.dump(self.data, f, indent=2)
         except Exception as e:
             _log.warning(f"ERROR: Save error: {e}")
@@ -91,7 +91,11 @@ class LearningLayer:
         if intent not in self.data["preferences"]:
             self.data["preferences"][intent] = {"count": 0, "success_rate": 0.0}
         
-        self.data["preferences"][intent]["count"] += 1
+        pref = self.data["preferences"][intent]
+        pref["count"] += 1
+        # running mean (success_rate stayed 0.0 forever)
+        pref["success_rate"] = pref.get("success_rate", 0.0) + (
+            (1.0 if success else 0.0) - pref.get("success_rate", 0.0)) / pref["count"]
         
         self._save_data()
 

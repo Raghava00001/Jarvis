@@ -40,7 +40,7 @@ Current personal computing requires constant manual interaction — typing, clic
 | Component | Technology | Purpose |
 |-----------|-----------|---------|
 | LLM (Voice) | Gemini Live API, `gemini-2.5-flash-native-audio` | Full-duplex real-time voice conversation with tool calls |
-| LLM (Text) | Google Gemini 2.0 Flash | Open-ended typed questions when Live mode is off |
+| LLM (Text) | Google Gemini Flash (`gemini-flash-latest`), local Ollama model offline | Open-ended typed questions when Live mode is off |
 | Knowledge Q&A | Groq, Llama 3.3 70B (OpenRouter fallback) | Answers, stories, poems, definitions |
 | Intent Classification | SentenceTransformer (MiniLM) | Classify user commands into intents (open app, set alarm, etc.) |
 | Emotion Detection | DeepFace or FER (optional install) + text cues | Detect user mood from the face; text-based mood works without them |
@@ -158,7 +158,7 @@ Legacy Pattern Handler (fallback keyword matching)
     ├── "volume up/down" → pycaw adjustment
     │
     ▼
-AI Knowledge Layer (Groq Llama 3.3 70B; Gemini 2.0 Flash for typed questions)
+AI Knowledge Layer (Groq Llama 3.3 70B; Gemini Flash for typed questions; Ollama offline)
     └── General conversation with Iron Man JARVIS personality
 ```
 
@@ -214,7 +214,7 @@ Quiet Mode:
 Registration:
     Capture 5 webcam frames → Detect face with MTCNN
     → Extract 512-dim embedding with InceptionResnetV1
-    → Store embeddings + UserProfile in pickle file
+    → Store embeddings + UserProfile in a JSON file (face_encodings.json; old pickle files are migrated)
 
 Verification:
     Capture frame → Enhance low-light (CLAHE on LAB)
@@ -235,7 +235,7 @@ Verification:
 - Created basic intent classification with keyword matching
 
 ### Phase 2: AI Integration
-- Integrated Google Gemini 2.0 Flash for intelligent conversation
+- Integrated Google Gemini Flash for intelligent conversation (the 2.0 model was later retired; `gemini-flash-latest` now)
 - Added Gemini Live API (`gemini-2.5-flash-native-audio`) for full-duplex real-time voice
 - Engineered Iron Man JARVIS personality prompt (dry wit, probability framing, loyal obedience)
 
@@ -286,7 +286,7 @@ pipeline and live sessions. ⚠️ = works, with a dependency or a part not veri
 | Feature | Status |
 |---------|--------|
 | Gemini Live voice (two-way) | ✅ Working |
-| Wake word ("Jarvis"/"Friday", 20 s follow-ups) | ✅ Working, verified against the Live API; ⚠️ not yet tested with a real microphone |
+| Wake word ("Jarvis"/"Friday", then a 5-minute follow-up window, JARVIS_AWAKE_WINDOW) | ✅ Working, verified against the Live API; ⚠️ not yet tested with a real microphone |
 | Typed commands in the HUD | ✅ Working |
 | AI conversation, translation, definitions (Groq/Gemini) | ✅ Working |
 | Iron Man JARVIS personality, JARVIS ↔ FRIDAY | ✅ Working |
@@ -327,4 +327,4 @@ pipeline and live sessions. ⚠️ = works, with a dependency or a part not veri
 
 ---
 
-*Last updated: November 2026 (v2.10). Current setup and architecture: README.md and docs/ARCHITECTURE.md.*
+*Last updated: November 2026 (v2.10); model, face-data and wake-window lines refreshed for v2.13. Current setup and architecture: README.md and docs/ARCHITECTURE.md.*

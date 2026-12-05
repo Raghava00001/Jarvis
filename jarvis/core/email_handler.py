@@ -9,9 +9,13 @@ from jarvis.core.paths import user_data_dir
 
 import os
 import smtplib
+import threading
 from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
 from datetime import datetime
+
+_SMTP_LOCK = threading.Lock()
+SMTP_TIMEOUT_S = 20
 
 # Gmail imports
 GMAIL_AVAILABLE = False
@@ -39,16 +43,19 @@ class EmailHandler:
         self.available = GMAIL_AVAILABLE
         self._authenticated = False  # Lazy auth flag
         
-        # SMTP config for sending emails
-        self.smtp_email = os.getenv("JARVIS_EMAIL", "jarvisaif0009@gmail.com")
-        self.smtp_password = os.getenv("JARVIS_EMAIL_PASSWORD", "")
+        # SMTP config for sending emails. .env.example and the README said
+        # SMTP_EMAIL / SMTP_PASSWORD while this read only JARVIS_EMAIL* (with a
+        # hard-coded sender address): both names work now, and there is no
+        # built-in address.
+        self.smtp_email = os.getenv("JARVIS_EMAIL") or os.getenv("SMTP_EMAIL") or ""
+        self.smtp_password = os.getenv("JARVIS_EMAIL_PASSWORD") or os.getenv("SMTP_PASSWORD") or ""
         self.user_email = os.getenv("USER_EMAIL", "")
-        self.smtp_available = bool(self.smtp_password)
-        
+        self.smtp_available = bool(self.smtp_email and self.smtp_password)
+
         if self.smtp_available:
-            _log.info(f"[EMAIL] SMTP sending enabled via {self.smtp_email}")
+            _log.info("[EMAIL] SMTP sending enabled")
         else:
-            _log.info("[EMAIL] SMTP sending disabled (set JARVIS_EMAIL_PASSWORD in .env)")
+            _log.info("[EMAIL] SMTP sending disabled (set SMTP_EMAIL and SMTP_PASSWORD in .env)")
         
         _log.info("[EMAIL] Handler Ready (auth deferred)")
     
@@ -93,7 +100,6 @@ class EmailHandler:
                             self.available = False
                         finally:
                             self._oauth_running = False
-                    import threading
                     threading.Thread(target=_run_oauth, daemon=True).start()
                     # Return immediately without blocking
                     return
@@ -225,34 +231,38 @@ class EmailHandler:
     # SEND EMAIL via SMTP
     # ═══════════════════════════════════════════════════════════════
     
+    def _smtp_connect(self):
+        conn = smtplib.SMTP('smtp.gmail.com', 587, timeout=SMTP_TIMEOUT_S)
+        conn.starttls()
+        conn.login(self.smtp_email, self.smtp_password)
+        return conn
+
     def send_email(self, to_email: str, subject: str, body: str) -> str:
         """Send an email via SMTP (Gmail)"""
         title = getattr(self.perception, 'user_title', 'sir')
         
         if not self.smtp_available:
-            return f"Email sending is not configured, {title}. Set JARVIS_EMAIL_PASSWORD in .env."
-        
+            return f"Email sending is not configured, {title}. Set SMTP_EMAIL and SMTP_PASSWORD in .env."
+
         try:
             msg = MIMEMultipart()
             msg['From'] = f"JARVIS <{self.smtp_email}>"
             msg['To'] = to_email
             msg['Subject'] = subject
-            
+
             msg.attach(MIMEText(body, 'plain'))
-            
-            if not getattr(self, "_smtp_conn", None):
-                self._smtp_conn = smtplib.SMTP('smtp.gmail.com', 587)
-                self._smtp_conn.starttls()
-                self._smtp_conn.login(self.smtp_email, self.smtp_password)
-            try:
-                self._smtp_conn.send_message(msg)
-            except Exception:
-                # Connection dropped? Reconnect.
-                self._smtp_conn = smtplib.SMTP('smtp.gmail.com', 587)
-                self._smtp_conn.starttls()
-                self._smtp_conn.login(self.smtp_email, self.smtp_password)
-                self._smtp_conn.send_message(msg)
-            
+
+            # One shared connection: a lock so two sends (HUD and voice) never
+            # interleave on it, and a timeout so a dead server can't hang a turn
+            with _SMTP_LOCK:
+                if not getattr(self, "_smtp_conn", None):
+                    self._smtp_conn = self._smtp_connect()
+                try:
+                    self._smtp_conn.send_message(msg)
+                except (smtplib.SMTPException, OSError):
+                    self._smtp_conn = self._smtp_connect()   # connection dropped: reconnect once
+                    self._smtp_conn.send_message(msg)
+
             _log.info(f"[EMAIL] Sent email to {to_email}: {subject}")
             return f"Email sent to {to_email}, {title}."
             

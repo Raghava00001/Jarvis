@@ -74,7 +74,8 @@ class IntentRouter:
         self.state = state_manager
         self.handlers = handlers
         self.personality = personality
-        self.speak = speak_func or print
+        # no speaker: log it (print wrote to a console the HUD build doesn't have)
+        self.speak = speak_func or (lambda text: _log.info("[ROUTER] %s", text))
         _log.info("[ROUTER] Intent Router Ready")
         
     def route(self, intent: str, entities: Dict[str, Any]) -> str:

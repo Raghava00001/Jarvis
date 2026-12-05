@@ -17,7 +17,8 @@ EXCLUDE_PATTERNS = [
 # Top-level items to ship (directories recursively).
 INCLUDES = [
     "jarvis", "tests", ".github", "docs",
-    "requirements.txt", "README.md", "LICENSE", "RELEASE_SUMMARY.md",
+    "benchmarks", "requirements.txt", "requirements-dev.txt", "requirements-optional.txt",
+    "README.md", "LICENSE", "RELEASE_SUMMARY.md",
     "START_HERE.md", "start_jarvis.bat", "COMPLETE_PROJECT_JOURNEY.md",
     "JARVIS_Project_Documentation.md", ".env.example", ".gitignore",
 ]

@@ -5,6 +5,7 @@ Handles: Opening apps, time/date, jokes, web search, browser control, YouTube
 
 import logging
 _log = logging.getLogger(__name__)
+from jarvis.core.safe_exec import launch
 from jarvis.core.safe_exec import open_path
 
 import os
@@ -229,7 +230,7 @@ class ActionLayer:
                 # For simple system commands like calc.exe, notepad.exe - try directly first
                 if path.endswith(".exe") and not os.path.sep in path:
                     try:
-                        subprocess.Popen(path, shell=True)
+                        launch(path)
                         self.perception.speak(f"Opening {app_name}, {title}.")
                         return True
                     except Exception as e:
@@ -237,7 +238,7 @@ class ActionLayer:
                 
                 # Check if full path file exists
                 if os.path.exists(path):
-                    subprocess.Popen(path, shell=True)
+                    launch(path)
                     self.perception.speak(f"Opening {app_name}, {title}.")
                     return True
             

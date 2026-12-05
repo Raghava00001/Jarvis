@@ -159,7 +159,8 @@ TOOL_DECLARATIONS = [
         "name": "computer_settings",
         "description": (
             "Controls the computer: volume, brightness, mute, unmute, screenshot, "
-            "lock screen, restart, shutdown, sleep, close app, minimize, maximize, fullscreen, "
+            "lock screen, restart / shutdown / sleep the PC (always asks to confirm), "
+            "exit_jarvis (quit JARVIS itself), close app, minimize, maximize, fullscreen, "
             "scrolling, tab management, zoom, keyboard shortcuts, typing text on screen."
         ),
         "parameters": {
@@ -657,6 +658,7 @@ class GeminiLiveEngine:
             self._sleep_after_reply = True   # say goodbye first, then sleep
             return True
         if WAKE_WORD_RE.search(text or ""):
+            self._sleep_after_reply = False   # addressed (e.g. during the startup greeting): keep listening
             self.wake("wake word")
             return True
         if self.is_awake():
@@ -804,7 +806,8 @@ class GeminiLiveEngine:
             "- read_screen → captures and analyzes what is on the screen (you CAN see the screen)\n"
             "- send_message → sends a WhatsApp message\n"
             "- youtube_video or play_music → plays music/videos\n"
-            "- computer_settings → volume, brightness, screenshot, lock, restart, shutdown\n"
+            "- computer_settings → volume, brightness, screenshot, lock, restart / shutdown / sleep "
+            "the PC (always confirmed first), exit_jarvis to quit JARVIS itself\n"
             "- recall_conversation → search past conversations ('what did we discuss about X')\n"
             "- remember_this / recall_memory → long-term memory storage and retrieval\n"
             "- run_workflow → execute multi-step commands ('open chrome and search for AI', 'morning routine', 'focus mode')\n"
@@ -1154,8 +1157,12 @@ class GeminiLiveEngine:
         """Step of _execute_tool(): Computer_settings."""
         action = (args.get("action") or args.get("description") or "").lower().replace(" ", "_")
         # C-03 + M-01: Route each action to the correct handler
-        if action in ("shutdown", "shut_down", "power_off"):
-            result = self._tool_power(result)
+        if action in ("exit_jarvis", "quit_jarvis", "close_jarvis"):
+            result = self._tool_power(result)    # quits JARVIS itself
+        elif action in ("shutdown", "shut_down", "power_off", "shutdown_pc", "shutdown_computer"):
+            # "shut down my PC" used to quit JARVIS instead; a PC shutdown is
+            # always confirmed first, like restart and sleep
+            result = self._tool_restart_reboot(result, 'shutdown')
         elif action in ("restart", "reboot"):
             # Never restart straight from an LLM tool call: arm the
             # server's confirmation step; the user must say/type "confirm".
@@ -1184,7 +1191,7 @@ class GeminiLiveEngine:
         return result
 
     def _tool_power(self, result):
-        """Step of _tool_computer_settings(): power."""
+        """Step of _tool_computer_settings(): exit_jarvis (quits JARVIS, not the PC)."""
         import signal as _sig
         self._push_to_chat("Shutting down all systems. Until next time, sir.", role='jarvis')
         result = "Shutting down."
@@ -1661,7 +1668,8 @@ class GeminiLiveEngine:
 
                         # 🚨 HARD INTERRUPT: clear pending audio on new input
                         if response.server_content and response.server_content.interrupted:
-                            self._interrupt_flag = True
+                            # both flags can arrive in one message: then the turn is already over
+                            self._interrupt_flag = not response.server_content.turn_complete
                             self._current_turn_id += 1
                             in_buf = []
                             out_buf = []
@@ -1947,6 +1955,10 @@ class GeminiLiveEngine:
             if not getattr(self, '_has_greeted', False):
                 self._has_greeted = True
                 self.wake("startup greeting")
+                # Awake only for the greeting itself: afterwards the room is not
+                # listened to until someone says "Jarvis" (it used to stay open
+                # to all speech for the whole 5-minute window after boot)
+                self._sleep_after_reply = True
                 boot_context = self._cached_boot_context or ""
                 greeting_prompt = (
                     "You just came online. This is your first connection. "

@@ -18,7 +18,7 @@ import datetime
 import uuid
 import threading
 import time
-import os
+import subprocess
 import platform
 from typing import Optional, List, Dict, Callable
 from dataclasses import dataclass, field
@@ -101,16 +101,16 @@ class CrossPlatformAudio:
             
     def _play_macos(self, duration: float):
         """macOS audio"""
-        os.system('afplay /System/Library/Sounds/Ping.aiff &')
+        subprocess.Popen(['afplay', '/System/Library/Sounds/Ping.aiff'])
         
     def _play_linux(self, duration: float):
         """Linux audio"""
         # Try paplay (PulseAudio) first
         try:
-            os.system('paplay /usr/share/sounds/freedesktop/stereo/alarm-clock-elapsed.oga &')
+            subprocess.Popen(['paplay', '/usr/share/sounds/freedesktop/stereo/alarm-clock-elapsed.oga'])
         except Exception:
             # Fallback to speaker-test
-            os.system('speaker-test -t sine -f 880 -l 1 &')
+            subprocess.Popen(['speaker-test', '-t', 'sine', '-f', '880', '-l', '1'])
             
     def _play_fallback(self):
         """Fallback: print bell character"""
