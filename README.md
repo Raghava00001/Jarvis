@@ -114,13 +114,24 @@ Or run `python jarvis/gui/websocket_server.py`. Both start the WebSocket server 
 GEMINI_API_KEY=your_gemini_api_key_here   # required
 JARVIS_USE_GEMINI_LIVE=1                  # 1 = full-duplex voice (Gemini Live)
 JARVIS_WAKE_WORD=1                        # 0 = respond to all speech (no wake word)
-JARVIS_AWAKE_WINDOW=20                    # seconds JARVIS stays awake after being addressed
+JARVIS_AWAKE_WINDOW=300                   # seconds of silence before JARVIS needs its name again
 GROQ_API_KEY=                             # optional: knowledge Q&A
+JARVIS_LOCAL_LLM=                         # optional: offline model via Ollama, e.g. llama3.2:3b
 OPENWEATHER_API_KEY=                      # optional: weather
 NEWS_API_KEY=                             # optional: news
 SMTP_EMAIL=                               # optional: Gmail
 SMTP_PASSWORD=
 ```
+
+### Offline conversation (optional)
+
+Install [Ollama](https://ollama.com), pull a small model and point JARVIS at it:
+
+```powershell
+ollama pull llama3.2:3b
+```
+
+Then set `JARVIS_LOCAL_LLM=llama3.2:3b` in `.env`. The local model answers when there is no Gemini key, when Gemini can't be reached (offline, outage, quota), and as the knowledge layer's last resort; nothing leaves the PC. Gemini Live voice and screen questions still need Gemini. On a laptop CPU a 3B model takes a few seconds per answer.
 
 `user_profile.json` (never committed) holds `owner_name` (who face recognition treats as the owner), `creator_name` and `creator_full_name`. You can also set them with the `JARVIS_OWNER_NAME`, `JARVIS_CREATOR_NAME` and `JARVIS_CREATOR_FULL_NAME` environment variables.
 
@@ -335,7 +346,7 @@ pip install -r requirements-dev.txt
 python -m pytest tests/ -q
 ```
 
-**702 tests pass:**
+**713 tests pass:**
 - smoke tests: boot, Gemini Live dedup and echo gate, BrainAdapter, persona switching
 - NLP and router unit tests
 - 67 security and regression tests
@@ -348,6 +359,7 @@ python -m pytest tests/ -q
 - v2.8: one voice per reply, WebSocket backpressure and task cleanup, whole-word understanding, topic news, screen vision, tabs, timers, stories; every `self.method()` call must exist
 - v2.9: gesture recogniser and server wiring, WhatsApp drafts, mood, the real Gemini Live voice-tool code with only the speaker, screen and keyboard faked
 - code-quality rules: no `print()`, no silent `except`, function-length ratchet, the server stays split
+- offline model (a fake Ollama server) and the Linux/macOS process helpers; every module imports without the Windows-only libraries
 - v2.11: negations never act, risk levels, switching features off, the activity log, PC sleep with confirmation, one user-data folder, one task format, the intent benchmark
 
 CI runs the same suite on `windows-latest`.
@@ -396,8 +408,8 @@ docs/            # architecture notes, screenshots, demo recorder
 - **Two front doors remain:** Gemini Live voice tools and the text pipeline. The HUD, the HUD fallback and console mode now share one dispatcher (`jarvis/core/dispatch.py`) and one implementation per feature (`HANDLER_MAP`); the voice tools call the same subsystems but have their own argument parsing.
 - **Experimental parts** (`jarvis/experimental/`) are built but not wired in; the diagrams above show only what runs.
 - **Permissions are per feature, not per person:** anyone who can talk to JARVIS has the same rights (voice-owner check aside).
-- **Windows only:** system control uses Windows APIs.
-- **Gemini API key required for conversation:** offline, the keyword rules and local features (apps, volume, timers, alarms, notes, reminders) still work, and voice falls back to pyttsx3, but there is no offline LLM.
+- **Windows first:** every module loads without the Windows-only libraries (`tests/test_portability.py`), and opening apps, files and URLs, closing apps, locking and the power actions have Linux and macOS versions (`core/safe_exec.py`). Volume, brightness, window switching, the clipboard and the launcher scripts are still Windows-only, and JARVIS has only been run on Windows; Linux and macOS are tested by simulation, not on real machines.
+- **Voice needs Gemini:** Gemini Live does the speech; offline, typed conversation can use a local model (`JARVIS_LOCAL_LLM`, see above), and the keyword rules and local features (apps, volume, timers, alarms, notes, reminders) still work.
 - **Single user:** designed as a personal assistant.
 
 ---

@@ -53,10 +53,12 @@ class RouterMixin:
             return await self._fallback_process(command, websocket)
 
         # General queries: the text model (see core/llm.py)
-        from jarvis.core.llm import ask_gemini, gemini_client
-        if gemini_client() is not None:
+        from jarvis.core.llm import any_llm_available, ask_gemini, local_llm_enabled
+        if any_llm_available():
+            # a local model on a laptop CPU can take longer than the cloud
+            limit = 60.0 if local_llm_enabled() else 10.0
             try:
-                reply = await asyncio.wait_for(self._run_blocking(ask_gemini, command), timeout=10.0)
+                reply = await asyncio.wait_for(self._run_blocking(ask_gemini, command), timeout=limit)
             except asyncio.TimeoutError:
                 _log.warning("[WebSocket] Gemini API timed out (10s)")
                 reply = None

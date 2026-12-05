@@ -5,6 +5,7 @@ Dedicated handlers for each command type - extracted from _fallback_process
 
 import logging
 _log = logging.getLogger(__name__)
+from jarvis.core.safe_exec import open_path
 from jarvis.core.paths import user_file
 
 from jarvis.core.services import shared
@@ -390,7 +391,7 @@ def handle_open_app(cmd: str, entities: Dict, context: Any) -> HandlerResult:
         if app in APP_PATHS:
             target = APP_PATHS[app]
             if target.startswith('http') or target.endswith(':') or target.endswith('.lnk'):
-                os.startfile(target)
+                open_path(target)
             else:
                 subprocess.Popen(target, shell=True)
         else:
@@ -538,7 +539,6 @@ def handle_search(cmd: str, entities: Dict, context: Any) -> HandlerResult:
 
 def handle_play_music(cmd: str, entities: Dict, context: Any) -> HandlerResult:
     """Handle music playback - DIRECT, no verbose responses"""
-    import os
     import time
     
     song = entities.get('song', '')
@@ -553,7 +553,7 @@ def handle_play_music(cmd: str, entities: Dict, context: Any) -> HandlerResult:
     
     try:
         # Open Spotify
-        os.startfile('spotify:')
+        open_path('spotify:')
         time.sleep(1)
         
         if song and len(song) > 2:

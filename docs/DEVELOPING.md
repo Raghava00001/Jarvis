@@ -42,7 +42,7 @@ is no `print()`. Set `JARVIS_LOG_LEVEL` in `.env`:
 python -m pytest tests -q
 ```
 
-702 tests, about 2-3 minutes. CI runs the same suite on Windows for every pull request.
+713 tests, about 2-3 minutes. CI runs the same suite on Windows for every pull request.
 
 Some tests boot the real server in a subprocess (`test_architecture.py`,
 `test_routing_corpus.py`) and send real commands through it, with every side
@@ -92,6 +92,12 @@ All user data lives in one folder, `jarvis_data/` (`jarvis/core/paths.py`). `tes
 - `jarvis/core/negation.py`: "don't …", "what if I …", "should I …" never act. The keyword classifier, the shared dispatcher and the power rules all check it.
 - `tasks.json` has one format (`id`, `description`, `created`, `completed`); `task_manager.load_task_data` converts older entries when loading.
 - Add a labelled case to `benchmarks/intent_eval.json` for every routing fix.
+
+## Platforms
+
+- Open apps, files and URLs, close apps, lock and run power actions only through `jarvis/core/safe_exec.py` (`start_app`, `open_path`, `kill_process`, `lock_workstation`, `power_command`). Each has Windows, macOS and Linux versions, and none uses a shell. Never call `os.startfile` directly.
+- Import Windows-only libraries (`win32*`, `winreg`, `pycaw`, `comtypes`, `winsound`) inside a function or a `try`. `tests/test_portability.py` imports every module with them blocked.
+- Text LLM calls go through `jarvis/core/llm.py`: `ask_gemini` falls back to the local model (`JARVIS_LOCAL_LLM`).
 `tests/test_routing_corpus.py` shows a complete harness.
 
 ## Adding a feature

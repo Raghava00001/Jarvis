@@ -68,11 +68,11 @@ class PendingMixin:
     def _execute_power_action(self, action: str, title: str) -> str:
         from jarvis.core.permissions import record
         record(action, action, "confirmed", "executing")
+        from jarvis.core.safe_exec import IS_WINDOWS, power_command
+        subprocess.Popen(power_command(action))
+        when = " in 5 seconds" if IS_WINDOWS else ""   # Windows' shutdown /t 5 waits; the others don't
         if action == 'sleep':
-            subprocess.Popen(['rundll32.exe', 'powrprof.dll,SetSuspendState', '0,1,0'])
             return f"Putting the computer to sleep{maybe_title(title)}."
-        flag = '/s' if action == 'shutdown' else '/r'
-        subprocess.Popen(['shutdown', flag, '/t', '5'])
         if action == 'shutdown':
-            return f"Shutting down the computer in 5 seconds{maybe_title(title)}. Save your work."
-        return f"Restarting the computer in 5 seconds{maybe_title(title)}."
+            return f"Shutting down the computer{when}{maybe_title(title)}. Save your work."
+        return f"Restarting the computer{when}{maybe_title(title)}."

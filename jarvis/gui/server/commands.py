@@ -33,6 +33,7 @@ from jarvis.core.screen_control import is_tab_command
 from jarvis.core.typo_fix import fix_typos
 
 _log = logging.getLogger(__name__)
+from jarvis.core.safe_exec import open_path
 
 
 class CommandsMixin:
@@ -316,7 +317,7 @@ class CommandsMixin:
             target = DIRECT_APPS[app_lower]
             try:
                 if target.startswith('http') or target.startswith('ms-') or target.endswith(':'):
-                    os.startfile(target)
+                    open_path(target)
                 else:
                     subprocess.Popen(target, shell=True)
                 return f"Opening {app_name}, {title}."
@@ -336,7 +337,7 @@ class CommandsMixin:
                 recovered("WebSocket", e)
 
         try:
-            os.startfile(app_lower)
+            open_path(app_lower)
             return f"Opening {app_name}, {title}."
         except Exception:
             try:  # search the Start menu
