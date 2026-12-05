@@ -42,7 +42,7 @@ is no `print()`. Set `JARVIS_LOG_LEVEL` in `.env`:
 python -m pytest tests -q
 ```
 
-692 tests, about 2-3 minutes. CI runs the same suite on Windows for every pull request.
+702 tests, about 2-3 minutes. CI runs the same suite on Windows for every pull request.
 
 Some tests boot the real server in a subprocess (`test_architecture.py`,
 `test_routing_corpus.py`) and send real commands through it, with every side
@@ -88,7 +88,7 @@ All user data lives in one folder, `jarvis_data/` (`jarvis/core/paths.py`). `tes
 ## Data, risk levels and the activity log
 
 - `jarvis/core/paths.py`: `user_file(name)` is the only way to build a user-data path. Files an older version left in `jarvis/data/` are copied (not moved) on first use.
-- `jarvis/core/permissions.py`: add every new action to `RISK`. Medium and above are written to the activity log by the router, the shared dispatcher and the Gemini tool dispatch; critical actions must ask for "confirm".
+- `jarvis/core/permissions.py`: add every new action to `RISK` (and a voice tool that duplicates a HUD feature to `SAME_FEATURE`, so switching one off switches off both). Medium and above are written to the activity log by the router, the shared dispatcher and the Gemini tool dispatch; critical actions must ask for "confirm".
 - `jarvis/core/negation.py`: "don't …", "what if I …", "should I …" never act. The keyword classifier, the shared dispatcher and the power rules all check it.
 - `tasks.json` has one format (`id`, `description`, `created`, `completed`); `task_manager.load_task_data` converts older entries when loading.
 - Add a labelled case to `benchmarks/intent_eval.json` for every routing fix.

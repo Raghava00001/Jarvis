@@ -406,6 +406,15 @@ class JARVISUltimate:
         
         command_lower = command.lower()
 
+        # features switched off in the settings (JARVIS_BLOCKED_ACTIONS / permissions.json)
+        from jarvis.core.permissions import blocked, blocked_message, is_blocked
+        if blocked():
+            from jarvis.core.intent_classifier import classify_intent
+            off_intent = classify_intent(command_lower)[0]
+            if is_blocked(off_intent):
+                self.perception.speak(blocked_message(off_intent))
+                return True
+
         _r = self._do_quick_commands(command, command_lower)
         if _r is not _NEXT:
             return _r

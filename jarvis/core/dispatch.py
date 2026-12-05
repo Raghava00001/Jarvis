@@ -126,6 +126,10 @@ def run_handler(handler, intent, command, entities, context, skip=OPEN_ENDED) ->
     """Call one handler with speech captured (so it is heard once, by the caller)."""
     if handler is None or intent in skip:
         return None
+    from jarvis.core.permissions import blocked_result
+    off = blocked_result(intent)
+    if off is not None:
+        return off.response
     recorder = SpeechRecorder(context.get("perception"))
     try:
         result = handler(command, entities, {**context, "perception": recorder})

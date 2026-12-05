@@ -54,14 +54,17 @@ def run(brain=None, verbose=False) -> dict:
     cases = json.loads((Path(__file__).with_name("intent_eval.json")).read_text(encoding="utf-8"))["cases"]
     route("warm up", brain)
     hits, misses, false_actions, no_action_total, times = 0, [], [], 0, []
+    held, held_hits = 0, 0   # commands added after the routing fixes, never tuned for
     from jarvis.core.permissions import at_least, MEDIUM
     for case in cases:
         expect = case["expect"] if isinstance(case["expect"], list) else [case["expect"]]
         start = time.perf_counter()
         got = route(case["text"], brain)
         times.append((time.perf_counter() - start) * 1000)
+        held += bool(case.get("held_out"))
         if got in expect:
             hits += 1
+            held_hits += bool(case.get("held_out"))
         else:
             misses.append((case["text"], expect, got))
         if case.get("no_action"):
@@ -72,6 +75,8 @@ def run(brain=None, verbose=False) -> dict:
     result = {
         "cases": len(cases),
         "accuracy": hits / len(cases),
+        "held_out_cases": held,
+        "held_out_accuracy": held_hits / max(held, 1),
         "no_action_cases": no_action_total,
         "false_action_rate": len(false_actions) / max(no_action_total, 1),
         "latency_ms_median": statistics.median(times),
@@ -101,6 +106,7 @@ def main():
     sys.stdout.write(
         f"Intent benchmark ({mode}), {r['cases']} commands\n"
         f"  accuracy           {r['accuracy']:.1%}\n"
+        f"  held-out accuracy  {r['held_out_accuracy']:.1%} of {r['held_out_cases']} commands not tuned for\n"
         f"  false-action rate  {r['false_action_rate']:.1%} of {r['no_action_cases']} no-action cases\n"
         f"  latency            median {r['latency_ms_median']:.2f} ms, p95 {r['latency_ms_p95']:.2f} ms\n")
 

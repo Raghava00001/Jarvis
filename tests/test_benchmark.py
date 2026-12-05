@@ -10,4 +10,4 @@ def test_keyword_routing_benchmark():
     import intent_benchmark
     r = intent_benchmark.run()
     assert r["false_action_rate"] == 0, r["false_actions"]
-    assert r["accuracy"] >= 0.87, r["misses"]
+    assert r["accuracy"] >= 0.95, r["misses"]

@@ -68,6 +68,61 @@ def at_least(level: str, minimum: str) -> bool:
     return _ORDER[level] >= _ORDER[minimum]
 
 
+# ── Switching features off ────────────────────────────────────────────────────
+# JARVIS_BLOCKED_ACTIONS (comma-separated) and/or jarvis_data/permissions.json
+# ({"blocked": [...]}) list features to switch off. An entry is a feature name
+# ("send_message", "shutdown", "email") or a risk level ("high" blocks every
+# high-risk feature; "critical" every power action). Blocked features answer
+# that they are off and do nothing, whichever way they are asked for (HUD,
+# voice tool, console, confirmation).
+
+def blocked() -> set:
+    names = {n.strip().lower() for n in os.getenv("JARVIS_BLOCKED_ACTIONS", "").split(",") if n.strip()}
+    path = user_file("permissions.json")
+    if path.exists():
+        try:
+            names |= {str(n).strip().lower() for n in json.loads(path.read_text(encoding="utf-8")).get("blocked", [])}
+        except (OSError, ValueError, AttributeError) as e:
+            _log.warning(f"[PERMISSIONS] Ignoring an unreadable {path.name}: {e}")
+    return names
+
+
+# A voice tool and the HUD feature that do the same thing: blocking one blocks both
+SAME_FEATURE = {
+    "send_email": "email", "take_screenshot": "screenshot", "brightness_control": "brightness",
+    "read_screen": "screen_question", "read_screen_text": "ocr", "remember_this": "remember",
+    "habit_tracker": "habit", "gesture_control": "enable_gesture", "web_search": "search",
+    "close_app": "screen_control", "music_control": "play_music", "power": "shutdown",
+}
+
+
+def is_blocked(*names: str) -> bool:
+    """True if any of these feature names (or its risk level) is switched off."""
+    off = blocked()
+    if not off:
+        return False
+    names = [n for name in names for n in ((name or "").lower(), SAME_FEATURE.get((name or "").lower(), ""))]
+    names += [k for k, v in SAME_FEATURE.items() if v in names]
+    for name in names:
+        if name and (name in off or (risk_of(name) != LOW and risk_of(name) in off)):
+            return True
+    return False
+
+
+def blocked_message(name: str) -> str:
+    return (f"{name.replace('_', ' ').capitalize()} is switched off in your settings "
+            f"(JARVIS_BLOCKED_ACTIONS or permissions.json), so I haven't done anything.")
+
+
+def blocked_result(name: str):
+    """A HandlerResult saying the feature is off, or None if it is allowed."""
+    if not is_blocked(name):
+        return None
+    from jarvis.core.intent_handlers import HandlerResult
+    record(name, name, "blocked", "refused: switched off")
+    return HandlerResult(success=True, response=blocked_message(name))
+
+
 _lock = threading.Lock()
 
 

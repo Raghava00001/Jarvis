@@ -373,8 +373,8 @@ class RouterMixin:
             if jlog: jlog.route('HANDLER_MAP', intent_name)
             else: _log.info(f"[WebSocket] HANDLER_MAP dispatch: {intent_name}")
 
-            result = handler(command, entities, handler_context)
-            from jarvis.core.permissions import record
+            from jarvis.core.permissions import blocked_result, record
+            result = blocked_result(intent_name) or handler(command, entities, handler_context)
             record(intent_name, command, "hud", getattr(result, "response", "") or "")
 
             # A handler that spoke its answer (news search, weather report)

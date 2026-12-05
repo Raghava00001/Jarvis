@@ -130,3 +130,68 @@ def test_old_task_format_is_normalised(tmp_path):
     assert first["description"] == "buy milk" and first["created"].startswith("2025-01-01")
     assert "task" not in first and "added" not in first and first["id"] and first["completed"] is False
     assert second["description"] == "file taxes" and second["completed"] is True
+
+
+# ── PC sleep, always confirmed ───────────────────────────────────────────────
+
+@pytest.mark.parametrize("text", ["put the computer to sleep", "sleep my pc", "hibernate the laptop"])
+def test_sleep_is_a_power_action(text):
+    from jarvis.gui.command_rules import detect_pc_power_action
+    assert detect_pc_power_action(text) == "sleep"
+
+
+def test_sleep_asks_first(monkeypatch):
+    import subprocess
+    from jarvis.gui.server.pending import PendingMixin
+    calls = []
+    monkeypatch.setattr(subprocess, "Popen", lambda *a, **k: calls.append(a))
+    server = PendingMixin()
+    reply = server.request_power_action("sleep", "sir")
+    assert "put to sleep" in reply and "confirm" in reply.lower() and not calls
+    assert server._get_pending_power_action() == "sleep"
+    assert "sleep" in server._execute_power_action("sleep", "sir").lower()
+    assert calls and "SetSuspendState" in " ".join(calls[0][0])
+
+
+# ── Switching features off ───────────────────────────────────────────────────
+
+def test_nothing_is_blocked_by_default(monkeypatch):
+    monkeypatch.delenv("JARVIS_BLOCKED_ACTIONS", raising=False)
+    assert not permissions.is_blocked("send_message", "shutdown", "open_app")
+    assert permissions.blocked_result("send_message") is None
+
+
+def test_blocked_feature_and_its_voice_tool(monkeypatch):
+    monkeypatch.setenv("JARVIS_BLOCKED_ACTIONS", "email, open_app")
+    assert permissions.is_blocked("email") and permissions.is_blocked("send_email")
+    assert permissions.is_blocked("open_app") and not permissions.is_blocked("volume")
+    assert "switched off" in permissions.blocked_result("email").response
+
+
+def test_blocking_a_risk_level(monkeypatch):
+    monkeypatch.setenv("JARVIS_BLOCKED_ACTIONS", "critical")
+    assert permissions.is_blocked("shutdown") and permissions.is_blocked("sleep")
+    assert not permissions.is_blocked("send_message") and not permissions.is_blocked("time")
+
+
+def test_permissions_file(tmp_path, monkeypatch):
+    monkeypatch.setenv("JARVIS_USER_DATA", str(tmp_path))
+    monkeypatch.delenv("JARVIS_BLOCKED_ACTIONS", raising=False)
+    (tmp_path / "permissions.json").write_text(json.dumps({"blocked": ["high"]}))
+    assert permissions.is_blocked("send_message") and not permissions.is_blocked("open_app")
+
+
+def test_blocked_power_action_is_refused(monkeypatch):
+    from jarvis.gui.server.pending import PendingMixin
+    monkeypatch.setenv("JARVIS_BLOCKED_ACTIONS", "shutdown")
+    server = PendingMixin()
+    assert "switched off" in server.request_power_action("shutdown", "sir")
+    assert server._get_pending_power_action() is None
+
+
+def test_blocked_feature_through_shared_dispatch(monkeypatch):
+    from jarvis.core.dispatch import run_handler
+    monkeypatch.setenv("JARVIS_BLOCKED_ACTIONS", "open_app")
+    called = []
+    reply = run_handler(lambda *a: called.append(a), "open_app", "open notepad", {}, {})
+    assert "switched off" in reply and not called

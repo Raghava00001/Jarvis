@@ -51,13 +51,16 @@ class PendingMixin:
 
 
     def request_power_action(self, action: str, title: str = None) -> str:
-        """Arm a PC shutdown/restart; it only runs after the user confirms."""
-        if action not in ('shutdown', 'restart'):
+        """Arm a PC shutdown/restart/sleep; it only runs after the user confirms."""
+        if action not in ('shutdown', 'restart', 'sleep'):
             raise ValueError(action)
+        from jarvis.core.permissions import blocked_message, is_blocked
+        if is_blocked(action):
+            return blocked_message(action)
         if title is None:
             title = getattr(getattr(self, 'hud_perception', None), 'user_title', '')
-        self._pending_power_action = (action, time.time() + POWER_CONFIRM_WINDOW_S)
-        verb = 'shut down' if action == 'shutdown' else 'restart'
+        self._pending_power_action =(action, time.time() + POWER_CONFIRM_WINDOW_S)
+        verb = {'shutdown': 'shut down', 'restart': 'restart', 'sleep': 'put to sleep'}[action]
         return (f"Are you sure you want me to {verb} the computer{maybe_title(title)}? "
                 f"Say 'confirm' within {POWER_CONFIRM_WINDOW_S} seconds, or 'cancel'.")
 
@@ -65,6 +68,9 @@ class PendingMixin:
     def _execute_power_action(self, action: str, title: str) -> str:
         from jarvis.core.permissions import record
         record(action, action, "confirmed", "executing")
+        if action == 'sleep':
+            subprocess.Popen(['rundll32.exe', 'powrprof.dll,SetSuspendState', '0,1,0'])
+            return f"Putting the computer to sleep{maybe_title(title)}."
         flag = '/s' if action == 'shutdown' else '/r'
         subprocess.Popen(['shutdown', flag, '/t', '5'])
         if action == 'shutdown':
