@@ -1095,13 +1095,19 @@ def handle_dictionary(cmd: str, entities: Dict, context: Any) -> HandlerResult:
 
 
 def handle_enable_gesture(cmd: str, entities: Dict, context: Any) -> HandlerResult:
-    """Handle enabling/disabling gesture control"""
+    """'enable gesture control' / 'turn off gestures' (typed, spoken, voice tool).
+
+    This used to answer "Gesture control toggled" and change nothing: the
+    'gesture_toggle' it returned was never read."""
     title = context.get('title', 'sir') if context else 'sir'
-    return HandlerResult(
-        success=True,
-        response=f"Gesture control toggled, {title}. Use hand gestures to control playback and volume.",
-        data={'type': 'gesture_toggle'}
-    )
+    on = entities.get('enabled') if entities else None
+    if not isinstance(on, bool):
+        on = not re.search(r"\b(?:disable|deactivate|turn off|switch off|stop|off)\b", (cmd or "").lower())
+    server = context.get('server') if context else None
+    setter = getattr(server, 'set_gesture_enabled', None)
+    if setter is None:
+        return HandlerResult(success=True, response=f"Gesture control isn't available here, {title}.")
+    return HandlerResult(success=True, response=setter(on, title))
 
 
 def handle_switch_to_friday(cmd: str, entities: Dict, context: Any) -> HandlerResult:
@@ -1268,8 +1274,17 @@ def handle_email(cmd: str, entities: Dict, context: Any) -> HandlerResult:
     
     try:
         from jarvis.core.email_handler import EmailHandler
-        email_handler = shared(EmailHandler)
-        
+        server = context.get('server') if context else None
+        email_handler = getattr(server, 'email_handler_obj', None) or shared(EmailHandler)
+
+        # Recipient, subject and body given (the voice tool sends them): send
+        to = (entities or {}).get('to')
+        if to:
+            reply = email_handler.send_email(to, entities.get('subject', ''), entities.get('body', ''))
+            # The handler explains failures ("not configured"); never claim it was sent
+            return HandlerResult(success=True, response=reply if isinstance(reply, str) and reply
+                                 else f"Email sent to {to}, {title}.")
+
         cmd_lower = cmd.lower()
         if 'send' in cmd_lower:
             return HandlerResult(success=True, response=f"To send an email, I need the recipient, subject, and message, {title}. Could you provide those details?")

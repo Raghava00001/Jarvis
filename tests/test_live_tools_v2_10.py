@@ -125,7 +125,8 @@ def test_computer_settings_sends_words_not_identifiers():
     def fake_volume(cmd, entities, context):
         seen["cmd"] = cmd
         return SimpleNamespace(response="ok")
-    with patch.dict(g.HANDLER_MAP, {"volume": fake_volume}):
+    from jarvis.core import intent_handlers
+    with patch.dict(intent_handlers.HANDLER_MAP, {"volume": fake_volume}):
         _call(_engine(), "computer_settings", {"action": "volume_up"})
     assert seen["cmd"] == "volume up"
 

@@ -130,7 +130,7 @@ flowchart LR
 ```
 HUD text / voice
    │
-   ├─ Gemini Live on? ── wake word gate ── Gemini voice tools (_tools table) ──┐
+   ├─ Gemini Live on? ── wake word gate ── voice tools (_tools) ── FEATURES ───┐
    │                                                                          │
    ▼                                                                          │
 messages.py        typo correction (core/typo_fix.py), mood, dedupe of speech │
@@ -141,9 +141,10 @@ commands.py        one command = one turn: pending answers, PC power (always  �
 router.py          BrainAdapter (embeddings + entities + decision) and the    │
                    keyword classifier (rule sections); precise rules win      │
    ▼                                                                          │
-HANDLER_MAP        intent_handlers.py: ONE implementation per feature  ◄──────┘
-   ▼                    (router, HUD fallback and voice tools all call it,
-   │                     with one context: server._handler_context())
+dispatch.py        ONE way to run a feature: switched-off check, speech  ◄──┘
+   ▼               captured, errors contained, action recorded
+HANDLER_MAP        intent_handlers.py: ONE implementation per feature
+   │                    (one context for everyone: server._handler_context())
 fallback_processor HUD-only commands, then the keyword classifier's handler
    ▼
 AI                 Groq → OpenRouter → Gemini (core/knowledge.py, core/llm.py)
@@ -151,9 +152,15 @@ AI                 Groq → OpenRouter → Gemini (core/knowledge.py, core/llm.p
 Output             one voice per reply (speech.py): server voice, or Gemini
 ```
 
-**One implementation per feature.** A feature lives in its `HANDLER_MAP` handler.
-The router, the HUD fallback and Gemini's voice tools call that handler, and all
-of them build the handler's context the same way (`_handler_context`). Before
+**One implementation per feature, one way to run it.** A feature lives in its
+`HANDLER_MAP` handler and is run by `jarvis/core/dispatch.py`: `run_handler` for
+the text pipeline (HUD router, HUD fallback, console mode), `run_feature` through
+the `FEATURES` gateway for Gemini's voice tools. Both apply the switched-off
+check, capture what the handler says (heard once), contain errors and record the
+action. Voice tools keep only their argument mapping (Gemini sends structured
+arguments); the 9 tools with no typed equivalent are listed in `VOICE_ONLY` with
+the reason, and `tests/test_voice_dispatch.py` fails if a tool calls a handler
+directly or re-implements a feature. Before
 v2.10 the fallback held a second copy of ~30 features; an audit of 100 commands
 showed the router answering 71 and the copies 1, and the copies were where
 several bugs hid (one copy fixed, the other not). They were removed.
@@ -230,12 +237,15 @@ An error that is deliberately ignored is still logged at debug level, never `pas
 | No server file over 550 lines; the server keeps its 10 parts | `tests/test_code_quality.py` |
 | pyflakes warnings only go down (a budget); no control characters in source | `tests/test_code_quality.py` |
 | Every declared Gemini tool has a method, and every method is declared | `tests/test_live_tools_v2_10.py` |
+| Every voice tool runs a shared feature through the dispatcher, or is in `VOICE_ONLY` | `tests/test_voice_dispatch.py` |
 | The weather, calendar, email … handlers report failures honestly | `tests/test_honest_data.py`, `tests/test_live_tools_v2_10.py` |
 
 ### Adding a feature
 
 1. Write the handler in `jarvis/core/intent_handlers.py` and register it in
    `HANDLER_MAP`. This is the only implementation: don't add a copy anywhere else.
+   A voice tool for it calls `FEATURES.get("<intent>")(cmd=..., entities=..., context=context)`,
+   never the handler directly.
 2. Add example phrases under the **same name** in `jarvis/core/intent_definitions.py`
    (the embedding cache rebuilds itself). If the phrasing is precise, add a keyword
    rule in `intent_classifier.py` and, if it must beat the ML guess, list the intent

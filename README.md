@@ -346,7 +346,7 @@ pip install -r requirements-dev.txt
 python -m pytest tests/ -q
 ```
 
-**713 tests pass:**
+**724 tests pass:**
 - smoke tests: boot, Gemini Live dedup and echo gate, BrainAdapter, persona switching
 - NLP and router unit tests
 - 67 security and regression tests
@@ -359,6 +359,7 @@ python -m pytest tests/ -q
 - v2.8: one voice per reply, WebSocket backpressure and task cleanup, whole-word understanding, topic news, screen vision, tabs, timers, stories; every `self.method()` call must exist
 - v2.9: gesture recogniser and server wiring, WhatsApp drafts, mood, the real Gemini Live voice-tool code with only the speaker, screen and keyboard faked
 - code-quality rules: no `print()`, no silent `except`, function-length ratchet, the server stays split
+- voice tools: every tool runs a shared feature or is listed in `VOICE_ONLY`; switched-off features are refused by voice too
 - offline model (a fake Ollama server) and the Linux/macOS process helpers; every module imports without the Windows-only libraries
 - v2.11: negations never act, risk levels, switching features off, the activity log, PC sleep with confirmation, one user-data folder, one task format, the intent benchmark
 
@@ -405,7 +406,7 @@ docs/            # architecture notes, screenshots, demo recorder
 
 ## Known limitations / future work
 
-- **Two front doors remain:** Gemini Live voice tools and the text pipeline. The HUD, the HUD fallback and console mode now share one dispatcher (`jarvis/core/dispatch.py`) and one implementation per feature (`HANDLER_MAP`); the voice tools call the same subsystems but have their own argument parsing.
+- **One dispatcher, two ways of reading a request:** typed and spoken commands are understood differently (the text pipeline parses sentences; Gemini sends structured tool arguments), but both run the same feature through the same dispatcher (`jarvis/core/dispatch.py`). 27 of the 36 voice tools run a shared feature; the other 9 are voice-session or screen-automation tools with no typed equivalent, listed with reasons in `VOICE_ONLY` and checked by `tests/test_voice_dispatch.py`.
 - **Experimental parts** (`jarvis/experimental/`) are built but not wired in; the diagrams above show only what runs.
 - **Permissions are per feature, not per person:** anyone who can talk to JARVIS has the same rights (voice-owner check aside).
 - **Windows first:** every module loads without the Windows-only libraries (`tests/test_portability.py`), and opening apps, files and URLs, closing apps, locking and the power actions have Linux and macOS versions (`core/safe_exec.py`). Volume, brightness, window switching, the clipboard and the launcher scripts are still Windows-only, and JARVIS has only been run on Windows; Linux and macOS are tested by simulation, not on real machines.
