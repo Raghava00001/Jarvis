@@ -12,6 +12,7 @@ Usage:
 
 import logging
 _log = logging.getLogger(__name__)
+from jarvis.core.safe_exec import open_path
 
 import os
 import io
@@ -181,7 +182,7 @@ class EdgeTTSBackend:
             import platform
             system = platform.system()
             if system == "Windows":
-                os.startfile(path)
+                open_path(path)
             elif system == "Darwin":
                 # m-05: Removed dead subprocess import/pass
                 os.system(f'open "{path}"')

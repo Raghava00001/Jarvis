@@ -104,6 +104,10 @@ class KnowledgeLayer:
                 self.enabled = True
                 self.api_type = "gemini"
                 _log.info("[KNOWLEDGE] Layer Ready (Gemini)")
+            elif os.getenv("JARVIS_LOCAL_LLM", "").strip():
+                self.enabled = True
+                self.api_type = "local"
+                _log.info(f"[KNOWLEDGE] Layer Ready (local model {os.getenv('JARVIS_LOCAL_LLM')})")
             else:
                 _log.warning("[KNOWLEDGE] WARNING: No API keys found!")
                 _log.info("[KNOWLEDGE] Set GROQ_API_KEY or OPENROUTER_API_KEY")
@@ -210,11 +214,12 @@ class KnowledgeLayer:
             result = self._call_openrouter(messages, max_tokens=max_tokens)
             if result:
                 return result
-        # Last resort: Gemini (a revoked Groq key used to mean no answers at all)
+        # Last resort: Gemini (a revoked Groq key used to mean no answers at all),
+        # then the local model if one is configured (core/llm.py)
+        from jarvis.core.llm import ask_gemini, ask_local
         if getattr(self, 'gemini_key', None):
-            from jarvis.core.llm import ask_gemini
-            return ask_gemini(user_prompt, system=system_prompt)
-        return None
+            return ask_gemini(user_prompt, system=system_prompt)   # falls back to the local model itself
+        return ask_local(user_prompt, system=system_prompt)
 
     def create(self, prompt: str, system: Optional[str] = None, max_tokens: int = 900) -> Optional[str]:
         """Long-form content (stories, poems, explanations, briefings).

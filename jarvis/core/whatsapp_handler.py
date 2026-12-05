@@ -27,6 +27,7 @@ foreground, and the clipboard is restored afterwards.
 
 import logging
 _log = logging.getLogger(__name__)
+from jarvis.core.safe_exec import open_path
 from jarvis.core.paths import user_file
 
 import json
@@ -191,7 +192,7 @@ class WhatsAppHandler:
 
     def _launch(self, uri: str = "whatsapp:") -> bool:
         try:
-            os.startfile(uri)
+            open_path(uri)
             return True
         except OSError:
             _log.debug("Ignored error", exc_info=True)
@@ -199,7 +200,7 @@ class WhatsAppHandler:
                      r'%LOCALAPPDATA%\Programs\whatsapp-desktop\WhatsApp.exe'):
             path = os.path.expandvars(path)
             if os.path.exists(path):
-                os.startfile(path)
+                open_path(path)
                 return True
         return False
 

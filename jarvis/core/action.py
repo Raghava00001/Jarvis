@@ -5,6 +5,7 @@ Handles: Opening apps, time/date, jokes, web search, browser control, YouTube
 
 import logging
 _log = logging.getLogger(__name__)
+from jarvis.core.safe_exec import open_path
 
 import os
 import re
@@ -221,7 +222,7 @@ class ActionLayer:
                 
                 # Handle special URIs (ms-settings:, etc.)
                 if path.startswith("ms-") or path.startswith("http"):
-                    os.startfile(path)
+                    open_path(path)
                     self.perception.speak(f"Opening {app_name}, {title}.")
                     return True
                 
@@ -249,7 +250,7 @@ class ActionLayer:
             
             # Try as system command (for apps in PATH)
             try:
-                os.startfile(app_name)
+                open_path(app_name)
                 self.perception.speak(f"Opening {app_name}, {title}.")
                 return True
             except Exception:

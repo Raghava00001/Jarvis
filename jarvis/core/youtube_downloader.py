@@ -5,8 +5,8 @@ Uses yt-dlp (actively maintained) as primary engine, pytube as fallback.
 
 import logging
 _log = logging.getLogger(__name__)
+from jarvis.core.safe_exec import open_path
 
-import os
 import re
 from pathlib import Path
 from typing import Optional
@@ -353,7 +353,7 @@ class YouTubeDownloader:
             import subprocess
             import sys
             if sys.platform == "win32":
-                os.startfile(str(self.download_dir))
+                open_path(str(self.download_dir))
             elif sys.platform == "darwin":
                 subprocess.run(["open", str(self.download_dir)])
             else:

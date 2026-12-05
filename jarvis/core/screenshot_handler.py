@@ -5,8 +5,8 @@ Captures full screen or specific regions
 
 import logging
 _log = logging.getLogger(__name__)
+from jarvis.core.safe_exec import open_path
 
-import os
 from pathlib import Path
 from datetime import datetime
 from typing import Optional
@@ -187,7 +187,7 @@ class ScreenshotHandler:
         title = self._get_title()
         
         try:
-            os.startfile(str(self.save_dir))
+            open_path(str(self.save_dir))
             self._speak(f"Opening screenshot folder, {title}.")
             return True
         except Exception as e:
