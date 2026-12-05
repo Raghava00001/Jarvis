@@ -5,10 +5,10 @@ Tracks interactions and learns patterns
 
 import logging
 _log = logging.getLogger(__name__)
+from jarvis.core.paths import user_data_dir
 
 import json
 import datetime
-from pathlib import Path
 
 
 class LearningLayer:
@@ -19,7 +19,7 @@ class LearningLayer:
         self.understanding = understanding
         
         # Data directory
-        self.data_dir = Path(__file__).parent.parent.parent / "jarvis_data"
+        self.data_dir = user_data_dir()
         self.data_dir.mkdir(exist_ok=True)
         
         self.learning_file = self.data_dir / "learning.json"

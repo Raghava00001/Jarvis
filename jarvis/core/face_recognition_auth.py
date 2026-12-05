@@ -6,11 +6,11 @@ Now with auto-install and facenet fallback!
 
 import logging
 _log = logging.getLogger(__name__)
+from jarvis.core.paths import user_file
 
 import json
 import threading
 import time
-from pathlib import Path
 from typing import Optional, Tuple, List
 from enum import Enum
 from dataclasses import dataclass
@@ -41,7 +41,7 @@ class FaceRecognition:
         self.perception = perception
         
         # Paths
-        self.data_dir = Path(__file__).parent.parent / "data" / "faces"
+        self.data_dir = user_file("faces")
         self.data_dir.mkdir(parents=True, exist_ok=True)
         self.encodings_file = self.data_dir / "face_encodings.pkl"
         self.profiles_file = self.data_dir / "profiles.json"

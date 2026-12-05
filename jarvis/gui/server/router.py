@@ -374,6 +374,8 @@ class RouterMixin:
             else: _log.info(f"[WebSocket] HANDLER_MAP dispatch: {intent_name}")
 
             result = handler(command, entities, handler_context)
+            from jarvis.core.permissions import record
+            record(intent_name, command, "hud", getattr(result, "response", "") or "")
 
             # A handler that spoke its answer (news search, weather report)
             # returns "" with should_speak=False. That is an answer: use what

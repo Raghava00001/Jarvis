@@ -12,10 +12,10 @@ Runs once after all systems initialize to:
 
 import logging
 _log = logging.getLogger(__name__)
+from jarvis.core.paths import user_data_dir
 
 import json
 import datetime
-from pathlib import Path
 from typing import Dict, Any
 
 
@@ -27,7 +27,7 @@ class StartupOrchestrator:
         self.context = context or {}
         
         # Session data file
-        self.data_dir = Path(__file__).parent.parent.parent / "jarvis_data"
+        self.data_dir = user_data_dir()
         self.data_dir.mkdir(parents=True, exist_ok=True)
         self.session_file = self.data_dir / "session.json"
         
@@ -86,11 +86,8 @@ class StartupOrchestrator:
         try:
             tasks_file = self.data_dir / "tasks.json"
             if tasks_file.exists():
-                with open(tasks_file, 'r') as f:
-                    data = json.load(f)
-                    tasks = data.get("tasks", data) if isinstance(data, dict) else data
-                    if isinstance(tasks, list):
-                        return len([t for t in tasks if isinstance(t, dict) and not t.get("completed", False)])
+                from jarvis.core.task_manager import load_task_data
+                return len([t for t in load_task_data(tasks_file)["tasks"] if not t["completed"]])
         except Exception:
             _log.debug("Ignored error", exc_info=True)
         return 0
@@ -198,19 +195,13 @@ class StartupOrchestrator:
         try:
             tasks_file = self.data_dir / "tasks.json"
             if tasks_file.exists():
-                with open(tasks_file, 'r') as f:
-                    data = json.load(f)
-                    tasks = data.get("tasks", data) if isinstance(data, dict) else data
-                    if isinstance(tasks, list):
-                        pending = [t for t in tasks if isinstance(t, dict) and not t.get("completed", False)]
-                        if pending:
-                            count = len(pending)
-                            # TaskManager stores the text under "task"; older data used "description"
-                            top_tasks = [t.get("task") or t.get("description") or "Untitled task"
-                                         for t in pending[:3]]
-                            task_list = ", ".join(top_tasks)
-                            more = f" and {count - 3} more" if count > 3 else ""
-                            return f"You have {count} pending task{'s' if count > 1 else ''}: {task_list}{more}"
+                from jarvis.core.task_manager import load_task_data
+                pending = [t for t in load_task_data(tasks_file)["tasks"] if not t["completed"]]
+                if pending:
+                    count = len(pending)
+                    task_list = ", ".join(t["description"] for t in pending[:3])
+                    more = f" and {count - 3} more" if count > 3 else ""
+                    return f"You have {count} pending task{'s' if count > 1 else ''}: {task_list}{more}"
         except Exception:
             _log.debug("Ignored error", exc_info=True)
         return "No pending tasks."

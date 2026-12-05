@@ -10,6 +10,7 @@ Alarm System - Production Grade
 
 import logging
 _log = logging.getLogger(__name__)
+from jarvis.core.paths import user_data_dir
 
 from jarvis.core.services import shared
 import json
@@ -19,7 +20,6 @@ import threading
 import time
 import os
 import platform
-from pathlib import Path
 from typing import Optional, List, Dict, Callable
 from dataclasses import dataclass, field
 from enum import Enum
@@ -253,7 +253,7 @@ class AlarmSystem:
         self.perception = perception
         
         # Persistence
-        self.data_dir = Path(__file__).parent.parent / "data"
+        self.data_dir = user_data_dir()
         self.data_dir.mkdir(parents=True, exist_ok=True)
         self.alarms_file = self.data_dir / "alarms.json"
         

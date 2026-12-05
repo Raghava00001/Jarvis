@@ -102,6 +102,9 @@ def is_urgent_message(data: dict) -> bool:
 
 def detect_pc_power_action(cmd: str):
     """Return 'shutdown', 'restart' or None for a normalized command."""
+    from jarvis.core.negation import is_not_a_request
+    if is_not_a_request(cmd):
+        return None   # "don't shut down my computer, I was just discussing shutdown"
     if PC_RESTART_RE.search(cmd):
         return 'restart'
     if PC_SHUTDOWN_RE.search(cmd):

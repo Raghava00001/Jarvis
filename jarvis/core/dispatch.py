@@ -55,6 +55,9 @@ def merge_brain_and_rules(brain_intent: str, brain_entities: dict, command: str)
     """
     from jarvis.core.intent_classifier import classify_intent
     from jarvis.core.intent_handlers import HANDLER_MAP
+    from jarvis.core.negation import is_not_a_request
+    if is_not_a_request(command):
+        return 'conversation', {}   # the brain sees "open chrome" in "don't open chrome"
     kw_intent, kw_entities = classify_intent(command)
     intent, entities = brain_intent, brain_entities
     if kw_intent != intent and is_precise_rule(kw_intent, command):
@@ -129,6 +132,8 @@ def run_handler(handler, intent, command, entities, context, skip=OPEN_ENDED) ->
     except Exception as e:
         recovered("Dispatch", e)
         return None
+    from jarvis.core.permissions import record
+    record(intent, command, context.get("source", "console"), getattr(result, "response", "") or "")
     if not (result and result.success):
         return None
     reply = result.response or " ".join(recorder.lines)

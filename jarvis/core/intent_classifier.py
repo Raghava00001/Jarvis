@@ -228,6 +228,12 @@ def classify_intent(command: str, context: ClassificationContext = None) -> Tupl
     cmd = command.lower().strip()
     entities = {}
 
+    if re.search(r"\b(?:what (?:have|did) you (?:done|do)|activity log|your (?:recent )?activity|what actions)\b", cmd):
+        return 'activity', {}
+    # "don't open chrome", "I was thinking about opening chrome": talk, never act
+    from jarvis.core.negation import is_not_a_request
+    if is_not_a_request(cmd):
+        return 'conversation', {}
     first = _rule_calculation_or_screen(cmd)
     if first is not _NEXT:
         return first
@@ -297,7 +303,8 @@ def classify_intent(command: str, context: ClassificationContext = None) -> Tupl
     # P2-02: EMAIL
     # ═══════════════════════════════════════════════════════════
     if has(cmd, *['send email', 'check email', 'read email', 'compose email',
-                                         'write email', 'inbox', 'new email']):
+                                         'write email', 'inbox', 'new email']) \
+            or re.search(r"\b(?:send|write|compose) (?:an |a )?e-?mail\b", cmd):
         return 'email', {}
     
     # ═══════════════════════════════════════════════════════════
@@ -576,6 +583,10 @@ def _rule_dictionary(cmd, entities):
     if has(cmd, 'define ') or has(cmd, 'meaning of ') or has(cmd, 'definition of '):
         word = cmd.replace('define ', '').replace('meaning of ', '').replace('definition of ', '').strip()
         entities['word'] = word
+        return 'dictionary', entities
+    m = re.fullmatch(r"what does (?:the word )?([a-z-]+) mean", cmd.strip(" ?"))
+    if m:
+        entities['word'] = m.group(1)
         return 'dictionary', entities
     
     if has(cmd, 'synonym'):

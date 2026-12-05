@@ -5,10 +5,10 @@ JARVIS remembers important information and recalls it when relevant
 
 import logging
 _log = logging.getLogger(__name__)
+from jarvis.core.paths import user_file
 
 import json
 import sqlite3
-from pathlib import Path
 from datetime import datetime
 from typing import Optional, List
 from dataclasses import dataclass
@@ -34,7 +34,7 @@ class SmartNotes:
         self.perception = perception
         
         # Database
-        self.db_path = Path(__file__).parent.parent / "data" / "jarvis_memory.db"
+        self.db_path = user_file("jarvis_memory.db")
         self.db_path.parent.mkdir(parents=True, exist_ok=True)
         
         self._init_db()

@@ -191,20 +191,7 @@ def test_take_note_extracts_content():
 def temp_notes(tmp_path, monkeypatch):
     from jarvis.core import services
     from jarvis.core.smart_notes import SmartNotes
-    import jarvis.core.smart_notes as sn
-
-    class _TempRoot:  # Path(__file__).parent.parent / "data" -> tmp_path / "data"
-        def __init__(self, *_):
-            pass
-
-        @property
-        def parent(self):
-            return self
-
-        def __truediv__(self, other):
-            return tmp_path / other
-
-    monkeypatch.setattr(sn, "Path", _TempRoot)
+    monkeypatch.setenv("JARVIS_USER_DATA", str(tmp_path))
     notes = SmartNotes()
     assert str(notes.db_path).startswith(str(tmp_path))
     monkeypatch.setitem(services._instances, SmartNotes, notes)

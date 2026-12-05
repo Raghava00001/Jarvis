@@ -27,6 +27,7 @@ foreground, and the clipboard is restored afterwards.
 
 import logging
 _log = logging.getLogger(__name__)
+from jarvis.core.paths import user_file
 
 import json
 import os
@@ -51,7 +52,7 @@ except ImportError:
 
 
 DRAFT_WINDOW_S = 90            # how long "send" still sends the draft
-CONTACTS_FILE = Path(__file__).resolve().parent.parent.parent / "jarvis_data" / "whatsapp_contacts.json"
+CONTACTS_FILE = user_file("whatsapp_contacts.json")
 
 # The WhatsApp Desktop window: "WhatsApp", "(3) WhatsApp", "WhatsApp Beta".
 # A browser tab is "WhatsApp - Google Chrome" and must not match.

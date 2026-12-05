@@ -4,8 +4,15 @@ Pytest configuration for JARVIS tests.
 Adds project root to path for imports.
 """
 
+import os
 import sys
+import tempfile
 from pathlib import Path
+
+_TEST_DATA = Path(tempfile.mkdtemp(prefix="jarvis_test_data_"))
+# Tests never touch the user's real data (jarvis_data/): reminders, tasks, history, the activity log
+os.environ["JARVIS_USER_DATA"] = str(_TEST_DATA)
+os.environ["JARVIS_ACTIVITY_LOG"] = str(_TEST_DATA / "activity.log")
 
 # Add project root and jarvis folder to path
 project_root = Path(__file__).parent.parent

@@ -9,10 +9,10 @@ Google Calendar Integration - Production Grade
 
 import logging
 _log = logging.getLogger(__name__)
+from jarvis.core.paths import user_data_dir
 
 from jarvis.core.services import shared
 import datetime
-from pathlib import Path
 from typing import Optional, List, Dict
 from dataclasses import dataclass
 from zoneinfo import ZoneInfo
@@ -61,7 +61,7 @@ class CalendarIntegration:
         self.available = CALENDAR_AVAILABLE
         
         # Data paths
-        self.data_dir = Path(__file__).parent.parent / "data"
+        self.data_dir = user_data_dir()
         self.data_dir.mkdir(parents=True, exist_ok=True)
         self.token_path = self.data_dir / "calendar_token.json"  # JSON, not pickle
         self.credentials_path = self.data_dir / "calendar_credentials.json"

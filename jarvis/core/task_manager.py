@@ -4,12 +4,43 @@ Task Manager - Tasks & Reminders
 
 import logging
 _log = logging.getLogger(__name__)
+from jarvis.core.paths import user_data_dir
 
 import json
 import datetime
 import uuid
-from pathlib import Path
 import re
+
+
+def normalize_task(task: dict) -> dict:
+    """One task format: {id, description, created, completed}.
+
+    Older versions saved {"task": ..., "added": ...} (or "title"); those are
+    converted on load, so every reader sees the same keys.
+    """
+    out = dict(task)
+    desc = out.pop("task", None) or out.pop("title", None)
+    if not out.get("description"):
+        out["description"] = desc or "Untitled task"
+    added = out.pop("added", None)
+    if not out.get("created"):
+        out["created"] = added or datetime.datetime.now().isoformat()
+    out.setdefault("id", str(uuid.uuid4()))
+    out.setdefault("completed", False)
+    return out
+
+
+def load_task_data(path) -> dict:
+    """tasks.json as {"tasks": [...], "reminders": [...]}, every task normalised."""
+    with open(path, "r", encoding="utf-8") as f:
+        loaded = json.load(f)
+    if isinstance(loaded, list):            # oldest format: a bare list of tasks
+        loaded = {"tasks": loaded}
+    if not isinstance(loaded, dict):
+        loaded = {}
+    loaded["tasks"] = [normalize_task(t) for t in loaded.get("tasks", []) if isinstance(t, dict)]
+    loaded.setdefault("reminders", [])
+    return loaded
 
 
 class TaskManager:
@@ -19,7 +50,7 @@ class TaskManager:
         _log.info("[TASK MANAGER] Initializing Task Manager...")
         self.perception = perception
 
-        self.data_dir = Path(__file__).parent.parent.parent / "jarvis_data"
+        self.data_dir = user_data_dir()
         self.data_dir.mkdir(exist_ok=True)
 
         self.tasks_file = self.data_dir / "tasks.json"
@@ -39,34 +70,15 @@ class TaskManager:
     def _load_tasks(self):
         if self.tasks_file.exists():
             try:
-                with open(self.tasks_file, "r") as f:
-                    loaded_data = json.load(f)
-                    
-                    # Handle old format (list) vs new format (dict)
-                    if isinstance(loaded_data, list):
-                        # Old format - convert to new format
-                        self.data = {
-                            "tasks": loaded_data,
-                            "reminders": []
-                        }
-                        self._save()  # Save in new format
-                    elif isinstance(loaded_data, dict):
-                        # New format - ensure it has required keys
-                        if "tasks" not in loaded_data:
-                            loaded_data["tasks"] = []
-                        if "reminders" not in loaded_data:
-                            loaded_data["reminders"] = []
-                        self.data = loaded_data
-                    else:
-                        self.data = self._default_data()
-            except Exception as e:
+                self.data = load_task_data(self.tasks_file)
+            except (OSError, ValueError) as e:
                 _log.warning(f"ERROR: Failed to load tasks: {e}")
                 self.data = self._default_data()
         else:
             self.data = self._default_data()
 
     def _save(self):
-        with open(self.tasks_file, "w") as f:
+        with open(self.tasks_file, "w", encoding="utf-8") as f:
             json.dump(self.data, f, indent=2)
 
     def add_task(self, description: str):

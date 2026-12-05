@@ -9,11 +9,11 @@ STT Priority: Google STT (real-time) with Whisper available for file transcripti
 
 import logging
 _log = logging.getLogger(__name__)
+from jarvis.core.paths import user_file
 import speech_recognition as sr
 import pyttsx3
 import threading
 import json
-from pathlib import Path
 from typing import Optional, Callable
 from enum import Enum
 
@@ -103,7 +103,7 @@ class PerceptionLayer:
         self.pending_interrupt_command = None
         
         # Preferences file
-        self.prefs_path = Path(__file__).parent.parent / "data" / "voice_prefs.json"
+        self.prefs_path = user_file("voice_prefs.json")
         self._load_preferences()
 
         tts_mode = "Edge TTS" if (self._voice_engine and self._voice_engine.has_edge_tts) else "pyttsx3"

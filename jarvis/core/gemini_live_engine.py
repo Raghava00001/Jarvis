@@ -876,6 +876,8 @@ class GeminiLiveEngine:
             # One method per tool, looked up by name (see _tools)
             tool = self._tools().get(name)
             result = tool(args, context, result) if tool else f"Tool {name} is not implemented yet."
+            from jarvis.core.permissions import record
+            record(name, str(args), "voice", str(result))
 
         except Exception as e:
             _log.warning(f"[LIVE] Tool execution failed: {name} - {e}")

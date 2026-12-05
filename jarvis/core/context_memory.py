@@ -8,12 +8,12 @@ Context Memory - Unified Memory System
 
 import logging
 _log = logging.getLogger(__name__)
+from jarvis.core.paths import user_file
 
 from jarvis.core.services import shared
 import sqlite3
 import json
 import re
-from pathlib import Path
 from datetime import datetime
 from typing import List, Dict, Optional, Any, Tuple
 from dataclasses import dataclass, field
@@ -213,7 +213,7 @@ class LongTermMemory:
         _log.info("[MEMORY] Initializing Long-Term Memory...")
         
         # Data path
-        self.db_path = Path(__file__).parent.parent / "data" / "long_term_memory.db"
+        self.db_path = user_file("long_term_memory.db")
         self.db_path.parent.mkdir(parents=True, exist_ok=True)
         
         # Embedding model
@@ -420,7 +420,7 @@ class ContextMemory:
         
     def _load_preferences(self):
         """Load user preferences"""
-        pref_path = Path(__file__).parent.parent / "data" / "preferences.json"
+        pref_path = user_file("preferences.json")
         try:
             if pref_path.exists():
                 with open(pref_path, 'r') as f:
@@ -430,7 +430,7 @@ class ContextMemory:
             
     def _save_preferences(self):
         """Save user preferences"""
-        pref_path = Path(__file__).parent.parent / "data" / "preferences.json"
+        pref_path = user_file("preferences.json")
         try:
             pref_path.parent.mkdir(parents=True, exist_ok=True)
             with open(pref_path, 'w') as f:

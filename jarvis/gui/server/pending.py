@@ -63,6 +63,8 @@ class PendingMixin:
 
 
     def _execute_power_action(self, action: str, title: str) -> str:
+        from jarvis.core.permissions import record
+        record(action, action, "confirmed", "executing")
         flag = '/s' if action == 'shutdown' else '/r'
         subprocess.Popen(['shutdown', flag, '/t', '5'])
         if action == 'shutdown':

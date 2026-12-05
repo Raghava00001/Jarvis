@@ -5,12 +5,12 @@ Uses Gmail API for reading, SMTP for sending
 
 import logging
 _log = logging.getLogger(__name__)
+from jarvis.core.paths import user_data_dir
 
 import os
 import smtplib
 from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
-from pathlib import Path
 from datetime import datetime
 
 # Gmail imports
@@ -56,7 +56,7 @@ class EmailHandler:
         """Authenticate with Gmail - JSON and threaded OAuth"""
         creds = None
         
-        data_dir = Path(__file__).parent.parent.parent / "jarvis_data"
+        data_dir = user_data_dir()
         data_dir.mkdir(exist_ok=True)
         
         token_path = data_dir / "gmail_token.json"
