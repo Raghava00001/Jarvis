@@ -22,7 +22,26 @@ from google import genai
 from google.genai import types
 
 # JARVIS Integrations
-from jarvis.core.intent_handlers import HANDLER_MAP
+from jarvis.core.dispatch import FeatureGateway
+
+# Every voice tool that maps to a feature runs it through the shared dispatcher
+# (core/dispatch.py), not by calling the handler directly
+FEATURES = FeatureGateway(source="voice")
+
+# Voice tools with no shared feature behind them, and why. Every other tool
+# runs a HANDLER_MAP feature through FEATURES (tests/test_voice_dispatch.py
+# checks both lists, so a new duplicate can't slip in).
+VOICE_ONLY = {
+    "youtube_video": "plays a YouTube video directly; text commands reach it through 'play X on youtube'",
+    "close_app": "closes a named app window (AppSwitcher); typed 'close X' is a HUD local command using the same AppSwitcher",
+    "switch_to_app": "brings a running app to the front (AppSwitcher), as typed 'switch to X' does",
+    "screen_action": "clicks, scrolls, tabs and shortcuts from Gemini's structured arguments",
+    "type_text": "types text Gemini dictates into the focused window",
+    "run_workflow": "runs a saved multi-step workflow by name",
+    "recall_conversation": "searches past chat history (server.recall_conversation)",
+    "mute_jarvis": "voice-session control: stop listening until 'back online'",
+    "unmute_jarvis": "voice-session control: start listening again",
+}
 
 # ── Audio Constants ──────────────────────────────────────────────
 FORMAT = pyaudio.paInt16
@@ -704,23 +723,6 @@ class GeminiLiveEngine:
                     _log.warning(f"[LIVE] AppSwitcher init failed: {e}")
         return self._app_switcher
 
-    def _read_screen(self, question: str = "Describe what you see on the screen.") -> str:
-        """Answer a question about the screen (core/screen_vision.py).
-
-        This was a separate copy that saved every screenshot to
-        jarvis_data/screenshots before asking about it, and duplicated the
-        vision call. screen_vision never writes the image to disk.
-        """
-        from jarvis.core import screen_vision
-        if not screen_vision.vision_available():
-            return "I can't see the screen without a GEMINI_API_KEY in .env, sir."
-        try:
-            answer = screen_vision.ask_about_screen(question)
-        except Exception as e:
-            _log.warning(f"[LIVE] Screen read error: {e}")
-            answer = None
-        return answer or "I couldn't get a look at the screen just now, sir."
-
     def _get_system_prompt(self):
         now = datetime.datetime.now().strftime("%A, %B %d, %Y - %I:%M %p")
         
@@ -889,7 +891,7 @@ class GeminiLiveEngine:
             
             # ── ERROR RECOVERY: try fallback via HANDLER_MAP ──
             try:
-                fallback_handler = HANDLER_MAP.get(name)
+                fallback_handler = FEATURES.get(name)
                 if fallback_handler:
                     _log.info(f"[LIVE] Attempting fallback via HANDLER_MAP for '{name}'...")
                     raw_cmd = ' '.join(str(v) for v in args.values() if v)
@@ -923,7 +925,7 @@ class GeminiLiveEngine:
         This was a 37-branch if/elif inside _execute_tool. Add a tool by adding
         its declaration (TOOL_DECLARATIONS) and one entry here.
         """
-        return {
+        return {   # the tools in VOICE_ONLY have no shared feature; every other one runs one
             "open_app": self._tool_open_app,
             "send_message": self._tool_send_message,
             "weather_report": self._tool_weather_report,
@@ -952,8 +954,8 @@ class GeminiLiveEngine:
             "recall_memory": self._tool_recall_memory,
             "recall_conversation": self._tool_recall_conversation,
             "run_workflow": lambda args, context, result: self._tool_run_workflow(args, result),
-            "send_email": lambda args, context, result: self._tool_send_email(args, result),
-            "gesture_control": lambda args, context, result: self._tool_gesture_control(args, result),
+            "send_email": self._tool_send_email,
+            "gesture_control": self._tool_gesture_control,
             "mute_jarvis": lambda args, context, result: self._tool_mute_jarvis(result),
             "unmute_jarvis": self._tool_unmute_jarvis,
             "read_screen_text": lambda args, context, result: self._tool_read_screen(context, result),
@@ -965,7 +967,7 @@ class GeminiLiveEngine:
 
     def _tool_open_app(self, args, context, result):
         """Voice tool: open_app."""
-        handler = HANDLER_MAP.get("open_app")
+        handler = FEATURES.get("open_app")
         if handler:
             res = handler(cmd="", entities={"app": args.get("app_name", "")}, context=context)
             result = getattr(res, "response", "Opened app.")
@@ -974,7 +976,7 @@ class GeminiLiveEngine:
 
     def _tool_weather_report(self, args, context, result):
         """Voice tool: weather_report."""
-        handler = HANDLER_MAP.get("weather")
+        handler = FEATURES.get("weather")
         if handler:
             res = handler(cmd="", entities={"city": args.get("city")}, context=context)
             result = getattr(res, "response", "Weather reported.")
@@ -983,7 +985,7 @@ class GeminiLiveEngine:
 
     def _tool_tell_time(self, args, context, result):
         """Voice tool: tell_time."""
-        handler = HANDLER_MAP.get("time")
+        handler = FEATURES.get("time")
         if handler:
             res = handler(cmd="", entities={}, context=context)
             result = getattr(res, "response", datetime.datetime.now().strftime("%I:%M %p"))
@@ -992,7 +994,7 @@ class GeminiLiveEngine:
 
     def _tool_tell_joke(self, args, context, result):
         """Voice tool: tell_joke."""
-        handler = HANDLER_MAP.get("joke")
+        handler = FEATURES.get("joke")
         if handler:
             res = handler(cmd="", entities={}, context=context)
             result = getattr(res, "response", "I'm afraid my humor circuits are offline, sir.")
@@ -1001,7 +1003,7 @@ class GeminiLiveEngine:
 
     def _tool_play_music(self, args, context, result):
         """Voice tool: play_music."""
-        handler = HANDLER_MAP.get("play_music")
+        handler = FEATURES.get("play_music")
         if handler:
             res = handler(cmd="", entities={"song": args.get("song", "")}, context=context)
             result = getattr(res, "response", "Playing music.")
@@ -1010,7 +1012,7 @@ class GeminiLiveEngine:
 
     def _tool_system_status(self, args, context, result):
         """Voice tool: system_status."""
-        handler = HANDLER_MAP.get("system_status")
+        handler = FEATURES.get("system_status")
         if handler:
             res = handler(cmd="", entities={}, context=context)
             result = getattr(res, "response", "System nominal.")
@@ -1019,7 +1021,7 @@ class GeminiLiveEngine:
 
     def _tool_news(self, args, context, result):
         """Voice tool: news."""
-        handler = HANDLER_MAP.get("news")
+        handler = FEATURES.get("news")
         if handler:
             res = handler(cmd="", entities={"topic": args.get("topic", "")}, context=context)
             result = getattr(res, "response", "Here are the latest headlines.")
@@ -1027,15 +1029,15 @@ class GeminiLiveEngine:
 
 
     def _tool_read_screen_tool(self, args, context, result):
-        """Voice tool: read_screen."""
-        question = args.get("question", "Describe what is on the screen.")
-        result = self._read_screen(question)
-        return result
+        """Voice tool: read_screen -> the screen_question feature."""
+        question = args.get("question") or "Describe what is on the screen."
+        res = FEATURES.get("screen_question")(cmd=question, entities={}, context=context)
+        return res.response if res else "I couldn't get a look at the screen just now, sir."
 
 
     def _tool_list_reminders(self, args, context, result):
         """Voice tool: list_reminders."""
-        handler = HANDLER_MAP.get("list_reminders")
+        handler = FEATURES.get("list_reminders")
         if handler:
             res = handler(cmd="", entities={}, context=context)
             result = getattr(res, "response", "No upcoming reminders.")
@@ -1044,7 +1046,7 @@ class GeminiLiveEngine:
 
     def _tool_dictionary_lookup(self, args, context, result):
         """Voice tool: dictionary_lookup."""
-        handler = HANDLER_MAP.get("dictionary")
+        handler = FEATURES.get("dictionary")
         word = args.get("word", "")
         if handler:
             res = handler(cmd=f"define {word}", entities={"word": word}, context=context)
@@ -1054,7 +1056,7 @@ class GeminiLiveEngine:
 
     def _tool_remember_this(self, args, context, result):
         """Voice tool: remember_this."""
-        handler = HANDLER_MAP.get("remember")
+        handler = FEATURES.get("remember")
         info = args.get("information", "")
         if handler:
             res = handler(cmd=f"remember {info}", entities={"fact": info, "raw_command": f"remember {info}"}, context=context)
@@ -1064,7 +1066,7 @@ class GeminiLiveEngine:
 
     def _tool_recall_memory(self, args, context, result):
         """Voice tool: recall_memory."""
-        handler = HANDLER_MAP.get("recall")
+        handler = FEATURES.get("recall")
         query = args.get("query", "")
         if handler:
             res = handler(cmd=f"recall {query}", entities={"query": query, "raw_command": f"recall {query}"}, context=context)
@@ -1096,7 +1098,7 @@ class GeminiLiveEngine:
         from jarvis.core.whatsapp_handler import WhatsAppHandler as _WA
         _wa = (getattr(self.server, 'whatsapp_handler', None) if self.server else None) or _peek(_WA)
         _draft = _wa.pending_draft() if _wa else None
-        handler = HANDLER_MAP.get("send_message")
+        handler = FEATURES.get("send_message")
         if _draft and (args.get("receiver") or "").strip().lower() == _draft.contact.lower()                         and (args.get("message_text") or "").strip() == _draft.message:
             result = _wa.confirm_send()
             handler = None
@@ -1137,7 +1139,7 @@ class GeminiLiveEngine:
 
     def _tool_web_search(self, args, context, result):
         """Step of _execute_tool(): Web_search."""
-        handler = HANDLER_MAP.get("search") or HANDLER_MAP.get("ai_search")
+        handler = FEATURES.get("search") or FEATURES.get("ai_search")
         if handler:
             res = handler(cmd="", entities={"query": args.get("query")}, context=context)
             result = getattr(res, "response", "Search completed.")
@@ -1208,7 +1210,7 @@ class GeminiLiveEngine:
 
     def _tool_screenshot(self, context, result):
         """Step of _tool_computer_settings(): Screenshot."""
-        handler = HANDLER_MAP.get("screenshot")
+        handler = FEATURES.get("screenshot")
         if handler:
             res = handler(cmd="screenshot", entities={}, context=context)
             result = getattr(res, "response", "Screenshot taken.")
@@ -1218,7 +1220,7 @@ class GeminiLiveEngine:
 
     def _tool_mute_unmute(self, action, context, result):
         """Step of _tool_computer_settings(): Mute unmute."""
-        handler = HANDLER_MAP.get("volume")
+        handler = FEATURES.get("volume")
         if handler:
             res = handler(cmd=action.replace("_", " "), entities={}, context=context)
             result = getattr(res, "response", "Audio toggled.")
@@ -1229,7 +1231,7 @@ class GeminiLiveEngine:
     def _tool_volume_brightness(self, action, args, context, result):
         """Step of _tool_computer_settings(): Volume brightness."""
         handler_key = "volume" if "volume" in action else "brightness"
-        handler = HANDLER_MAP.get(handler_key)
+        handler = FEATURES.get(handler_key)
         if handler:
             entities = {"level": args.get("value", "")}
             # "volume_up" -> "volume up": with the underscore "up" wasn't a word
@@ -1271,7 +1273,7 @@ class GeminiLiveEngine:
 
     def _tool_set_reminder(self, args, context, result):
         """Step of _execute_tool(): Set_reminder."""
-        handler = HANDLER_MAP.get("set_reminder")
+        handler = FEATURES.get("set_reminder")
         if handler:
             # Build a natural language command for the parser
             time_str = args.get("time", "")
@@ -1424,7 +1426,7 @@ class GeminiLiveEngine:
             "next": "next_track", "previous": "previous_track",
             "stop": "pause_music"
         }.get(action, "pause_music")
-        handler = HANDLER_MAP.get(handler_key)
+        handler = FEATURES.get(handler_key)
         if handler:
             res = handler(cmd=action, entities={}, context=context)
             result = getattr(res, "response", f"Music {action}.")
@@ -1434,7 +1436,7 @@ class GeminiLiveEngine:
 
     def _tool_set_alarm(self, args, context, result):
         """Step of _execute_tool(): Set_alarm."""
-        handler = HANDLER_MAP.get("set_alarm")
+        handler = FEATURES.get("set_alarm")
         if handler:
             time_str = args.get("time", "")
             label = args.get("label", "alarm")
@@ -1447,7 +1449,7 @@ class GeminiLiveEngine:
 
     def _tool_set_timer(self, args, context, result):
         """Step of _execute_tool(): Set_timer."""
-        handler = HANDLER_MAP.get("set_timer")
+        handler = FEATURES.get("set_timer")
         if handler:
             duration = args.get("duration", "")
             label = args.get("label", "timer")
@@ -1460,7 +1462,7 @@ class GeminiLiveEngine:
 
     def _tool_brightness_control(self, args, context, result):
         """Step of _execute_tool(): Brightness_control."""
-        handler = HANDLER_MAP.get("brightness")
+        handler = FEATURES.get("brightness")
         action = args.get("action", "up")
         level = args.get("level", "")
         if handler:
@@ -1473,7 +1475,7 @@ class GeminiLiveEngine:
 
     def _tool_take_screenshot(self, context, result):
         """Step of _execute_tool(): Take_screenshot."""
-        handler = HANDLER_MAP.get("screenshot")
+        handler = FEATURES.get("screenshot")
         if handler:
             res = handler(cmd="screenshot", entities={}, context=context)
             result = getattr(res, "response", "Screenshot taken.")
@@ -1521,34 +1523,23 @@ class GeminiLiveEngine:
             result = f"Workflow error: {e}"
         return result
 
-    def _tool_send_email(self, args, result):
-        """Step of _execute_tool(): Send_email."""
-        email_handler = getattr(self.server, 'email_handler_obj', None) if self.server else None
-        if email_handler and hasattr(email_handler, 'send_email'):
-            to = args.get("to", "")
-            subject = args.get("subject", "")
-            body = args.get("body", "")
-            try:
-                reply = email_handler.send_email(to, subject, body)
-                # The handler explains failures ("not configured"); this used to
-                # ignore it and tell the user the email was sent.
-                result = reply if isinstance(reply, str) and reply else f"Email sent to {to}."
-            except Exception as e:
-                result = f"Failed to send email: {e}"
-        else:
-            result = "Email service not configured."
-        return result
+    def _tool_send_email(self, args, context, result):
+        """Voice tool: send_email -> the email feature, which sends when given a recipient."""
+        to = (args.get("to") or "").strip()
+        if not to:
+            return "Who should I send the email to?"
+        res = FEATURES.get("email")(cmd=f"send email to {to}",
+                                    entities={"to": to, "subject": args.get("subject", ""),
+                                              "body": args.get("body", "")}, context=context)
+        return res.response if res else "Email service not configured."
 
-    def _tool_gesture_control(self, args, result):
-        """Step of _execute_tool(): Gesture_control."""
-        setter = getattr(self.server, 'set_gesture_enabled', None) if self.server else None
-        if setter is None:
-            result = "Gesture control isn't available."
-        else:
-            on = args.get("enabled")
-            on = on if isinstance(on, bool) else str(on).strip().lower() in ("true", "on", "1", "yes")
-            result = setter(on, 'sir')
-        return result
+    def _tool_gesture_control(self, args, context, result):
+        """Voice tool: gesture_control -> the enable_gesture feature."""
+        on = args.get("enabled")
+        on = on if isinstance(on, bool) else str(on).strip().lower() in ("true", "on", "1", "yes")
+        res = FEATURES.get("enable_gesture")(cmd="enable gesture control" if on else "disable gesture control",
+                                             entities={"enabled": on}, context=context)
+        return res.response if res else "Gesture control isn't available."
 
     def _tool_mute_jarvis(self, result):
         """Step of _execute_tool(): Mute_jarvis."""
@@ -1564,7 +1555,7 @@ class GeminiLiveEngine:
 
     def _tool_read_screen(self, context, result):
         """Step of _execute_tool(): Read_screen_text."""
-        handler = HANDLER_MAP.get("ocr")
+        handler = FEATURES.get("ocr")
         if handler:
             res = handler(cmd="read screen", entities={}, context=context)
             result = res.response if res else "OCR not available."
@@ -1574,7 +1565,7 @@ class GeminiLiveEngine:
 
     def _tool_habit_tracker(self, args, context, result):
         """Step of _execute_tool(): Habit_tracker."""
-        handler = HANDLER_MAP.get("habit")
+        handler = FEATURES.get("habit")
         if handler:
             action = args.get("action", "list")
             habit_name = args.get("habit_name", "")
@@ -1587,7 +1578,7 @@ class GeminiLiveEngine:
 
     def _tool_check_calendar(self, context, result):
         """Step of _execute_tool(): Check_calendar."""
-        handler = HANDLER_MAP.get("calendar")
+        handler = FEATURES.get("calendar")
         if handler:
             res = handler(cmd="events today", entities={}, context=context)
             result = res.response if res else "Calendar not available."
@@ -1597,7 +1588,7 @@ class GeminiLiveEngine:
 
     def _tool_tell_story(self, args, context, result):
         """Step of _execute_tool(): Tell_story."""
-        handler = HANDLER_MAP.get("story")
+        handler = FEATURES.get("story")
         if handler:
             genre = (args.get("genre") or "").strip()
             topic = (args.get("topic") or "").strip()

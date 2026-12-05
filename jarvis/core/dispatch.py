@@ -122,24 +122,83 @@ def answer_by_keywords(command: str, context: Dict[str, Any], skip=OPEN_ENDED) -
     return run_handler(HANDLER_MAP.get(intent), intent, command, entities, context, skip)
 
 
-def run_handler(handler, intent, command, entities, context, skip=OPEN_ENDED) -> Optional[str]:
-    """Call one handler with speech captured (so it is heard once, by the caller)."""
-    if handler is None or intent in skip:
-        return None
-    from jarvis.core.permissions import blocked_result
+def _call(handler, intent, command, entities, context, log_action=True):
+    """The one way a feature runs, whoever asked: switched-off check, speech
+    captured (heard once, by the caller), errors contained, action recorded.
+    -> (HandlerResult or None, reply text or None)."""
+    from jarvis.core.permissions import blocked_result, record
     off = blocked_result(intent)
     if off is not None:
-        return off.response
+        return off, off.response
     recorder = SpeechRecorder(context.get("perception"))
     try:
         result = handler(command, entities, {**context, "perception": recorder})
     except Exception as e:
         recovered("Dispatch", e)
+        return None, None
+    reply = (getattr(result, "response", "") or " ".join(recorder.lines)).strip() or None
+    if log_action:
+        record(intent, command, context.get("source", "console"), reply or "")
+    return result, reply
+
+
+def run_handler(handler, intent, command, entities, context, skip=OPEN_ENDED) -> Optional[str]:
+    """Run a feature for the text pipeline (HUD, console). None means "not
+    answered here" (no handler, open-ended, or the handler couldn't), and the
+    caller moves on to the next step or the AI."""
+    if handler is None or intent in skip:
         return None
-    from jarvis.core.permissions import record
-    record(intent, command, context.get("source", "console"), getattr(result, "response", "") or "")
+    result, reply = _call(handler, intent, command, entities, context)
+    from jarvis.core.permissions import is_blocked
+    if is_blocked(intent):
+        return reply
     if not (result and result.success):
         return None
-    reply = result.response or " ".join(recorder.lines)
-    _log.info(f"[DISPATCH] {intent} -> {reply[:60]!r}")
-    return reply or None
+    _log.info(f"[DISPATCH] {intent} -> {(reply or '')[:60]!r}")
+    return reply
+
+
+def run_feature(intent: str, command: str, entities: Dict[str, Any], context: Dict[str, Any],
+                log_action: bool = True) -> Optional[str]:
+    """Run a feature for a caller that always needs an answer (Gemini voice
+    tools): the handler's reply, success or not. None only if there is no such
+    feature or it crashed. Same checks and recording as run_handler."""
+    from jarvis.core.intent_handlers import HANDLER_MAP
+    handler = HANDLER_MAP.get(intent)
+    if handler is None:
+        return None
+    return _call(handler, intent, command, entities, context, log_action)[1]
+
+
+class _Reply:
+    """What a voice tool reads back: .response (and .success, always True:
+    the reply is an answer either way, e.g. "Couldn't find Notepad")."""
+    success = True
+
+    def __init__(self, response: str):
+        self.response = response
+
+
+class FeatureGateway:
+    """HANDLER_MAP's .get() for callers outside the text pipeline (Gemini
+    voice tools): every call runs through run_feature, so a feature behaves
+    the same however it was asked for: switched-off check, one voice, errors
+    contained. Tools keep their argument mapping (Gemini sends structured
+    arguments, the text pipeline parses sentences); the feature itself is the
+    one HANDLER_MAP implementation."""
+
+    def __init__(self, source: str, log_action: bool = False):
+        self.source = source
+        self.log_action = log_action   # the voice engine records each tool call itself
+
+    def get(self, intent: str, default=None):
+        from jarvis.core.intent_handlers import HANDLER_MAP
+        if intent not in HANDLER_MAP:
+            return default
+
+        def call(cmd: str = "", entities: Optional[Dict[str, Any]] = None,
+                 context: Optional[Dict[str, Any]] = None):
+            reply = run_feature(intent, cmd, dict(entities or {}),
+                                {**(context or {}), "source": self.source}, self.log_action)
+            return None if reply is None else _Reply(reply)
+        return call

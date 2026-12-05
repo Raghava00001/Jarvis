@@ -263,4 +263,4 @@ def test_story_is_handed_to_gemini_to_narrate():
         out = _call(eng, "tell_story", {"genre": "fantasy", "topic": "a kid with super powers"})
     assert out.startswith("Narrate this story to the user now")
     assert out.endswith("Once upon a time, a kid could fly.")
-    assert fake.call_args.kwargs["cmd"] == "tell me a fantasy story about a kid with super powers"
+    assert fake.call_args.args[0] == "tell me a fantasy story about a kid with super powers"
