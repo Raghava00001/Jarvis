@@ -185,9 +185,9 @@ class EdgeTTSBackend:
                 open_path(path)
             elif system == "Darwin":
                 # m-05: Removed dead subprocess import/pass
-                os.system(f'open "{path}"')
+                open_path(path)
             else:
-                os.system(f'xdg-open "{path}"')
+                open_path(path)
             time.sleep(3)
         except Exception as e:
             _log.warning(f"[VOICE ENGINE] Playback error: {e}")

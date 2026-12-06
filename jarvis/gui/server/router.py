@@ -159,27 +159,23 @@ class RouterMixin:
         # These bypass the router to guarantee actual hardware control
         # ══════════════════════════════════════════════════════════════
 
-        _r = self._route_volume_brightness(command, entities, intent_name)
-        if _r is not _NEXT:
-            return _r
-
-        _r = self._route_set_alarm(command, entities, intent_name, title)
-        if _r is not _NEXT:
-            return _r
-
-        _r = self._route_open_app(entities, intent_name, title)
-        if _r is not _NEXT:
-            return _r
-
-        # --- TOGGLE FEATURES (gesture, face, emotion) ---
+        # The direct steps run before the shared dispatcher, so they get its
+        # checks here: a switched-off feature is refused, and what they do is
+        # recorded in the activity log
+        from jarvis.core.permissions import blocked_result, record
+        off = blocked_result(intent_name)
+        if off is not None:
+            return off.response
         cmd_lower = command.lower()
-        _r = self._route_feature_switches(cmd_lower, title)
-        if _r is not _NEXT:
-            return _r
-
-        _r = self._route_music_control(_r, command, intent_name, title)
-        if _r is not _NEXT:
-            return _r
+        for step in (lambda: self._route_volume_brightness(command, entities, intent_name),
+                     lambda: self._route_set_alarm(command, entities, intent_name, title),
+                     lambda: self._route_open_app(entities, intent_name, title),
+                     lambda: self._route_feature_switches(cmd_lower, title),   # gesture, face, emotion
+                     lambda: self._route_music_control(_NEXT, command, intent_name, title)):
+            _r = step()
+            if _r is not _NEXT:
+                record(intent_name, command, "hud", _r if isinstance(_r, str) else "")
+                return _r
 
         # --- OCR / READ SCREEN ---
         # OCR: handled by HANDLER_MAP['ocr'] (handle_ocr). This inline copy
@@ -376,8 +372,10 @@ class RouterMixin:
             else: _log.info(f"[WebSocket] HANDLER_MAP dispatch: {intent_name}")
 
             from jarvis.core.permissions import blocked_result, record
-            result = blocked_result(intent_name) or handler(command, entities, handler_context)
-            record(intent_name, command, "hud", getattr(result, "response", "") or "")
+            off = blocked_result(intent_name)   # logged as refused, not as done
+            result = off or handler(command, entities, handler_context)
+            if off is None:
+                record(intent_name, command, "hud", getattr(result, "response", "") or "")
 
             # A handler that spoke its answer (news search, weather report)
             # returns "" with should_speak=False. That is an answer: use what

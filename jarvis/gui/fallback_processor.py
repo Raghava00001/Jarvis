@@ -9,6 +9,11 @@ import json
 import re
 
 
+def _owner_name() -> str:
+    from jarvis.core.user_profile import get_profile
+    return get_profile().get("owner_name") or "Owner"
+
+
 class FallbackProcessor:
     """Commands the HUD handles itself, and the last resort before the AI.
 
@@ -165,7 +170,7 @@ class FallbackProcessor:
                     await self.server._send_to(websocket, json.dumps({
                         'type': 'face_registered',
                         'success': True,
-                        'user': 'Raghava'
+                        'user': _owner_name()
                     }))
                     return f"Face registered successfully, {title}. You are now the verified owner."
                 return f"Face registration failed, {title}. Please try again with better lighting."

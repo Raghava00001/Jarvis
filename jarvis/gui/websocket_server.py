@@ -78,6 +78,7 @@ from jarvis.gui.server.boot import BootMixin  # noqa: E402
 from jarvis.gui.server.commands import CommandsMixin  # noqa: E402
 from jarvis.gui.server.gestures import GestureMixin  # noqa: E402
 from jarvis.gui.server.messages import MessageMixin  # noqa: E402
+from jarvis.gui.server.mood import MoodMixin  # noqa: E402
 from jarvis.gui.server.pending import PendingMixin  # noqa: E402
 from jarvis.gui.server.router import RouterMixin  # noqa: E402
 from jarvis.gui.server.services import ServicesMixin  # noqa: E402
@@ -117,7 +118,7 @@ def _display_time(ts) -> str:
     return ts.strftime('%b %d, %I:%M %p')
 
 
-class JARVISWebSocketServer(MessageMixin, RouterMixin, CommandsMixin, PendingMixin, SpeechMixin,
+class JARVISWebSocketServer(MessageMixin, MoodMixin, RouterMixin, CommandsMixin, PendingMixin, SpeechMixin,
                             GestureMixin, VoiceInputMixin, BootMixin, ServicesMixin, TransportMixin):
     """WebSocket server with FULL JARVISUltimate integration"""
     

@@ -133,7 +133,7 @@ HUD text / voice
    ├─ Gemini Live on? ── wake word gate ── voice tools (_tools) ── FEATURES ───┐
    │                                                                          │
    ▼                                                                          │
-messages.py        typo correction (core/typo_fix.py), mood, dedupe of speech │
+messages.py        typo correction (core/typo_fix.py), mood (mood.py), dedupe │
 fast_path.py       instant rules: open/close app, volume, pause, time         │
 commands.py        one command = one turn: pending answers, PC power (always  │
                    confirmed), server-level steps (tasks, wellness, habits …) │
@@ -193,7 +193,8 @@ from parts in `jarvis/gui/server/`, each owning one job:
 
 | Part | Owns |
 |---|---|
-| `messages.py` | every incoming HUD message (`process_message`), mood tracking |
+| `messages.py` | every incoming HUD message (`process_message`) |
+| `mood.py` | mood tracking, handed to the AI's personality prompt and the HUD |
 | `router.py` | intent classification, `HANDLER_MAP` dispatch, answering what no handler covers |
 | `commands.py` | local commands; one command = one turn (`process_command`) |
 | `pending.py` | questions awaiting an answer (PC power, WhatsApp drafts) |

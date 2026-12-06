@@ -108,3 +108,19 @@ def open_path(target) -> None:
         return
     subprocess.Popen(["open" if IS_MAC else "xdg-open", target],
                      stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+
+def launch(target) -> None:
+    """Start a program from a table or a discovered path, never through a shell:
+    a plain name ('calc', 'chrome', 'notepad.exe') via start_app (App Paths,
+    PATH), a URI ('ms-settings:', 'spotify:') or an existing file / shortcut
+    via open_path. Anything else raises ValueError."""
+    target = str(target).strip()
+    if re.match(r"^[A-Za-z][A-Za-z0-9.+-]*:(?![\\/])", target):   # a URI, not C:\... or C:/...
+        open_path(target)
+    elif is_safe_app_name(target):
+        start_app(target)
+    elif os.path.exists(target):
+        open_path(target)
+    else:
+        raise ValueError(f"Refusing to launch {target!r}: not an app name, URI or existing file")

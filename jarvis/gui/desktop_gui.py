@@ -585,8 +585,8 @@ class JARVISDesktopApp(ctk.CTk):
         webbrowser.open("http://localhost:8080")
 
     def _lock_screen(self):
-        import subprocess
-        subprocess.run("rundll32.exe user32.dll,LockWorkStation", shell=True)
+        from jarvis.core.safe_exec import lock_workstation
+        lock_workstation()
 
     # ═══════════════════════════════════════════════════
     # CLOCK & SYSTEM STATS
