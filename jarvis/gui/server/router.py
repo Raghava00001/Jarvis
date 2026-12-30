@@ -130,6 +130,9 @@ class RouterMixin:
                 if jlog: jlog.intent(intent_name, entities=entities)
                 else: _log.info(f"[WebSocket] Intent: {intent_name}, Entities: {entities}")
 
+            if not force:   # the user already said "yes" to it
+                from jarvis.core.dispatch import gated
+                intent_name, entities = gated(intent_name, entities, command)
             return self._route_resolve_intent(command, entities, intent_name, title)
 
         except Exception as e:

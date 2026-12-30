@@ -30,6 +30,14 @@ Each message is judged alone, with the clock fixed at 14:00.
 - `dispatcher_only` counts routing decisions without the handlers' own checks, so compare it with the other rows only loosely.
 - `guard_at_entry` was added after a bug was seen while building the harness: exploratory.
 
+## Second set, sealed for the next version (`data/sealed_personas.json`)
+263 messages written by Gemini 3.5 Flash-Lite playing 15 invented personas (`synthetic_personas.py`). **These are not human responses and must not be
+reported as such.** Nobody has read them and no system has been run on them. Run each finished system on them once. Gemini Flash-Lite wrote them,
+so don't use it as a baseline there.
+
+## Gemini baseline
+`gemini-3.5-flash-lite` alone, one run. JARVIS's default text model (`gemini-flash-latest`) allows only 20 free requests a day, so it was not measured.
+
 ## Run again
     .venv/Scripts/python experiments/check_harness.py
     .venv/Scripts/python experiments/run_ablation.py            # then: run_ablation.py latency
@@ -37,3 +45,14 @@ Each message is judged alone, with the clock fixed at 14:00.
     .venv/Scripts/python experiments/analyse.py
 Needs Python 3.12 with torch, sentence-transformers, transformers, numpy, python-dotenv, requests, psutil, websockets, aiohttp,
 beautifulsoup4 and PyAutoGUI at the versions in requirements.txt. The LLM scripts need a signed-in `claude` CLI.
+
+## The action gate (`jarvis/core/action_gate.py`), tested on unseen messages
+[results_finalset/summary.md](results_finalset/summary.md). Written and tuned on `testset.json`; tested once on `finalset.json` (1,088 messages:
+505 unused MASSIVE items, 320 new blind-written, 263 persona messages), which was built first and not read. Hashes: `data/frozen_before_final.txt`.
+
+    python experiments/run_ablation.py finalset
+    python experiments/llm_baseline.py <model> 1 finalset          # and again with --now
+    python experiments/gate_eval.py finalset
+
+`results/` was measured before the gate existed (commit 7b43924). Gemini wrote the persona messages and Claude Sonnet the blind ones, so read each
+model's score on its own messages with care. One run per model on the final set.

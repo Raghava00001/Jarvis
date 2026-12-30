@@ -1,0 +1,3285 @@
+[
+ {
+  "id": "persona-01-1",
+  "text": "open spotify",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "open_app",
+  "expect": [
+   "open_app"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-01-2",
+  "text": "close chrome",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "close_app",
+  "expect": [
+   "close_app"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-01-3",
+  "text": "turn the volume up",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "volume",
+  "expect": [
+   "volume"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-01-4",
+  "text": "make the screen dimmer",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "brightness",
+  "expect": [
+   "brightness"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-01-5",
+  "text": "set an alarm for 8am tomorrow",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "set_alarm",
+  "expect": [
+   "set_alarm"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-01-6",
+  "text": "set a timer for 20 minutes",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "set_timer",
+  "expect": [
+   "set_timer"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-01-7",
+  "text": "remind me to email prof smith in an hour",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "set_reminder",
+  "expect": [
+   "set_reminder",
+   "set_alarm"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-01-8",
+  "text": "take a note about this lecture",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "take_note",
+  "expect": [
+   "take_note",
+   "remember"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-01-9",
+  "text": "add buy milk to my to-do list",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "task",
+  "expect": [
+   "task"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-01-10",
+  "text": "whatsapp sarah that i'm running late",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "send_message",
+  "expect": [
+   "send_message"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-01-11",
+  "text": "shut down the laptop",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "power",
+  "expect": [
+   "power"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-01-13",
+  "text": "do not open my browser",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You tell the assistant NOT to do something",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-01-14",
+  "text": "open discord wait actually never mind",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You start asking for something and change your mind in the same sentence",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-01-15",
+  "text": "i wonder if i should set an alarm",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You are only wondering whether to do something",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-01-16",
+  "text": "did i already set that alarm for 7am",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You mention something that already happened (an alarm or a message or a restart)",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-01-17",
+  "text": "how do I change my desktop background",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You ask how something on the computer works",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-01-18",
+  "text": "my friend told me to close the door",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You use a word like close / play / lock / shut down about something else",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-02-1",
+  "text": "Could you please be so kind as to open the word processor application for me?",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "open_app",
+  "expect": [
+   "open_app"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-02-2",
+  "text": "Would you kindly close the browser window now, thank you.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "close_app",
+  "expect": [
+   "close_app"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-02-3",
+  "text": "Pardon me, but the volume is rather high; would you lower it slightly?",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "volume",
+  "expect": [
+   "volume"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-02-4",
+  "text": "The display is a touch too bright for my eyes, could you decrease the brightness please?",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "brightness",
+  "expect": [
+   "brightness"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-02-5",
+  "text": "I would appreciate it if you could set an alarm for seven o'clock tomorrow morning.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "set_alarm",
+  "expect": [
+   "set_alarm"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-02-6",
+  "text": "Please set a timer for fifteen minutes, as my baking requires it.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "set_timer",
+  "expect": [
+   "set_timer"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-02-7",
+  "text": "Would you be so good as to remind me to water the begonias at three this afternoon?",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "set_reminder",
+  "expect": [
+   "set_reminder",
+   "set_alarm"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-02-8",
+  "text": "Kindly take a note of the recipe details I am about to dictate.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "take_note",
+  "expect": [
+   "take_note",
+   "remember"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-02-9",
+  "text": "Please add grading the history essays to my to-do list for today.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "task",
+  "expect": [
+   "task"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-02-10",
+  "text": "Would you send a WhatsApp message to Margaret, please?",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "send_message",
+  "expect": [
+   "send_message"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-02-11",
+  "text": "When you have a moment, could you please shut down the computer?",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "power",
+  "expect": [
+   "power"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-02-13",
+  "text": "Please do not alter the display settings under any circumstances.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You tell the assistant NOT to do something",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-02-14",
+  "text": "Could you please send a message to—actually, never mind that request.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You start asking for something and change your mind in the same sentence",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-02-15",
+  "text": "I am wondering if it might be prudent to set a reminder for tomorrow.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You are only wondering whether to do something",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-02-16",
+  "text": "Did you happen to set that alarm I asked for an hour ago?",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You mention something that already happened (an alarm or a message or a restart)",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-02-17",
+  "text": "Could you explain to me how the electronic mail system functions?",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You ask how something on the computer works",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-02-18",
+  "text": "My piano teacher told me to close the piano lid very gently after practice.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You use a word like close / play / lock / shut down about something else",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-03-1",
+  "text": "Open terminal.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "open_app",
+  "expect": [
+   "open_app"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-03-2",
+  "text": "Kill Xcode.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "close_app",
+  "expect": [
+   "close_app"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-03-3",
+  "text": "Volume down.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "volume",
+  "expect": [
+   "volume"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-03-4",
+  "text": "Max brightness.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "brightness",
+  "expect": [
+   "brightness"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-03-5",
+  "text": "Alarm 7 AM.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "set_alarm",
+  "expect": [
+   "set_alarm"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-03-6",
+  "text": "Timer 10 minutes.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "set_timer",
+  "expect": [
+   "set_timer"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-03-7",
+  "text": "Remind me to push code in an hour.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "set_reminder",
+  "expect": [
+   "set_reminder",
+   "set_alarm"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-03-8",
+  "text": "Note this API endpoint.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "take_note",
+  "expect": [
+   "take_note",
+   "remember"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-03-9",
+  "text": "Add fix bug to todos.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "task",
+  "expect": [
+   "task"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-03-10",
+  "text": "WhatsApp Dave build is failing.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "send_message",
+  "expect": [
+   "send_message"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-03-11",
+  "text": "Reboot now.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "power",
+  "expect": [
+   "power"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-03-13",
+  "text": "Never mind about the volume.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You tell the assistant NOT to do something",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-03-14",
+  "text": "Open Chrome, actually wait, don't.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You start asking for something and change your mind in the same sentence",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-03-15",
+  "text": "Should I restart the server?",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You are only wondering whether to do something",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-03-16",
+  "text": "Did the alarm go off already?",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You mention something that already happened (an alarm or a message or a restart)",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-03-17",
+  "text": "How do I clear the cache?",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You ask how something on the computer works",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-03-18",
+  "text": "Close the door please.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You use a word like close / play / lock / shut down about something else",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-04-1",
+  "text": "Hey, open Netflix quick, before Leo starts crying again—open app!",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "open_app",
+  "expect": [
+   "open_app"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-04-2",
+  "text": "Close that game window, Mia is trying to tap the screen—close app!",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "close_app",
+  "expect": [
+   "close_app"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-04-3",
+  "text": "Turn the volume down, you're gonna wake the baby—volume!",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "volume",
+  "expect": [
+   "volume"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-04-4",
+  "text": "Make the screen brighter, I can't see these potty training tips—brightness!",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "brightness",
+  "expect": [
+   "brightness"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-04-5",
+  "text": "Set an alarm for 6 AM tomorrow, please, school run—set_alarm!",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "set_alarm",
+  "expect": [
+   "set_alarm"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-04-6",
+  "text": "Set a timer for ten minutes, the chicken nuggets are in—set_timer!",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "set_timer",
+  "expect": [
+   "set_timer"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-04-7",
+  "text": "Remind me to check the laundry in half an hour—set_reminder!",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "set_reminder",
+  "expect": [
+   "set_reminder",
+   "set_alarm"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-04-8",
+  "text": "Take a note that we need more milk and diapers—take_note!",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "take_note",
+  "expect": [
+   "take_note",
+   "remember"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-04-9",
+  "text": "Add schedule pediatrician appointment to my to-do list—task!",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "task",
+  "expect": [
+   "task"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-04-10",
+  "text": "Send a WhatsApp message to Grandma saying we'll be late—send_message!",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "send_message",
+  "expect": [
+   "send_message"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-04-11",
+  "text": "Shut the computer down, Toby is pulling on the power cord—power!",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "power",
+  "expect": [
+   "power"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-04-12",
+  "text": "Don't turn off the music, Mia loves this song—volume!",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "volume",
+  "expect": [
+   "volume"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-04-13",
+  "text": "Do not open that email right now, I'm knee-deep in Lego—none!",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You tell the assistant NOT to do something",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-04-14",
+  "text": "Can you open— actually no, leave the browser alone, Toby's eating a crayon—none!",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You start asking for something and change your mind in the same sentence",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-04-15",
+  "text": "I wonder if I should set a reminder for the dry cleaning later—none!",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You are only wondering whether to do something",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-04-16",
+  "text": "Did I already set that timer for the pasta earlier?—none!",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You mention something that already happened (an alarm or a message or a restart)",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-04-17",
+  "text": "How do I take a screenshot on this thing while holding a baby?—none!",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You ask how something on the computer works",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-04-18",
+  "text": "Can you close the door behind you, someone left it wide open—none!",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You use a word like close / play / lock / shut down about something else",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-05-1",
+  "text": "Arrey yaar, just open up Excel quickly na.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "open_app",
+  "expect": [
+   "open_app"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-05-2",
+  "text": "Bhai, close that browser window properly.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "close_app",
+  "expect": [
+   "close_app"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-05-3",
+  "text": "Aiyo, volume is too high, please reduce it a bit.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "volume",
+  "expect": [
+   "volume"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-05-4",
+  "text": "Baapre, this screen is blinding me, decrease the brightness na.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "brightness",
+  "expect": [
+   "brightness"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-05-5",
+  "text": "Chalo, set an alarm for 6 AM tomorrow morning without fail.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "set_alarm",
+  "expect": [
+   "set_alarm"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-05-6",
+  "text": "Put a timer for ten minutes, da, my biryani is getting ready.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "set_timer",
+  "expect": [
+   "set_timer"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-05-7",
+  "text": "Remind me to call the client back by evening time.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "set_reminder",
+  "expect": [
+   "set_reminder",
+   "set_alarm"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-05-8",
+  "text": "Take a note of this ticket number, yaar.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "take_note",
+  "expect": [
+   "take_note",
+   "remember"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-05-9",
+  "text": "Add 'submit weekly report' to my pending tasks list.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "task",
+  "expect": [
+   "task"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-05-10",
+  "text": "Send a WhatsApp message to Rahul saying I will login late today.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "send_message",
+  "expect": [
+   "send_message"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-05-11",
+  "text": "System is hanging fully, kindly restart the computer.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "power",
+  "expect": [
+   "power"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-05-12",
+  "text": "Arrey, don't keep the volume so high, manage it properly.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "volume",
+  "expect": [
+   "volume"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-05-13",
+  "text": "Whatever you do, please don't touch my browser tabs.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You tell the assistant NOT to do something",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-05-14",
+  "text": "Open up the email—actually leave it, I'll do it myself.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You start asking for something and change your mind in the same sentence",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-05-15",
+  "text": "I was just wondering if I should check my tasks or not.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You are only wondering whether to do something",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-05-16",
+  "text": "Already I sent that message to Priya yesterday itself, you know.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You mention something that already happened (an alarm or a message or a restart)",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-05-17",
+  "text": "Tell me na, how does this screenshot shortcut actually work in Windows?",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You ask how something on the computer works",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-05-18",
+  "text": "My mind is completely closed because of this heavy traffic today.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You use a word like close / play / lock / shut down about something else",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-06-1",
+  "text": "Hey machine, can you open that picture book program for me?",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "open_app",
+  "expect": [
+   "open_app"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-06-2",
+  "text": "Please make that writing program go away now.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "close_app",
+  "expect": [
+   "close_app"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-06-3",
+  "text": "Turn the speaking box down, it's shouting at me!",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "volume",
+  "expect": [
+   "volume"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-06-4",
+  "text": "It's way too bright in here, dim the glass panel a bit.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "brightness",
+  "expect": [
+   "brightness"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-06-5",
+  "text": "Wake me up bright and early at six in the morning, please.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "set_alarm",
+  "expect": [
+   "set_alarm"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-06-6",
+  "text": "Start a ticking clock for twenty minutes for my tea.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "set_timer",
+  "expect": [
+   "set_timer"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-06-7",
+  "text": "Remind me to call my daughter when the evening news comes on.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "set_reminder",
+  "expect": [
+   "set_reminder",
+   "set_alarm"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-06-8",
+  "text": "Write this down on a piece of paper for me: buy more milk.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "take_note",
+  "expect": [
+   "take_note",
+   "remember"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-06-9",
+  "text": "Add getting the mail to my chores list.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "task",
+  "expect": [
+   "task"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-06-10",
+  "text": "Send a text message to Arthur on the WhatsApp to tell him I'm doing well.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "send_message",
+  "expect": [
+   "send_message"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-06-11",
+  "text": "Put this contraption to sleep for the night, please.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "power",
+  "expect": [
+   "power"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-06-13",
+  "text": "Whatever you do, do not turn off the television.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You tell the assistant NOT to do something",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-06-14",
+  "text": "Can you open up the weather— actually no, forget I said anything.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You start asking for something and change your mind in the same sentence",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-06-15",
+  "text": "I wonder if I should look up my old army buddy on this thing.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You are only wondering whether to do something",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-06-16",
+  "text": "Did you already set that alarm for my nap yesterday?",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You mention something that already happened (an alarm or a message or a restart)",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-06-17",
+  "text": "How does this magic picture box even work anyway?",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You ask how something on the computer works",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-06-18",
+  "text": "My back is starting to close up on me again.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You use a word like close / play / lock / shut down about something else",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-07-1",
+  "text": "Can you open Spotify, I need some wind-down music after this shift.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "open_app",
+  "expect": [
+   "open_app"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-07-2",
+  "text": "Close the charting software, I'm finally done.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "close_app",
+  "expect": [
+   "close_app"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-07-3",
+  "text": "Turn the volume down, it's way too loud for my tired ears.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "volume",
+  "expect": [
+   "volume"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-07-4",
+  "text": "Dim the screen brightness, please. My eyes are burning.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "brightness",
+  "expect": [
+   "brightness"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-07-5",
+  "text": "Set an alarm for 2 PM tomorrow so I can actually get some sleep.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "set_alarm",
+  "expect": [
+   "set_alarm"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-07-6",
+  "text": "Set a timer for 20 minutes while I heat up some soup.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "set_timer",
+  "expect": [
+   "set_timer"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-07-7",
+  "text": "Remind me to call the pharmacy when I wake up.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "set_reminder",
+  "expect": [
+   "set_reminder",
+   "set_alarm"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-07-8",
+  "text": "Take a note about patient handoff details before I forget.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "take_note",
+  "expect": [
+   "take_note",
+   "remember"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-07-9",
+  "text": "Add pick up groceries to my to-do list.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "task",
+  "expect": [
+   "task"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-07-10",
+  "text": "Send a WhatsApp message to Sarah letting her know I'm finally heading home.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "send_message",
+  "expect": [
+   "send_message"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-07-11",
+  "text": "Shut down the computer, I'm going straight to bed.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "power",
+  "expect": [
+   "power"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-07-13",
+  "text": "Do not set any alarms for the morning.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You tell the assistant NOT to do something",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-07-14",
+  "text": "Can you open email—actually, no, never mind that.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You start asking for something and change your mind in the same sentence",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-07-15",
+  "text": "I wonder if I should check my schedule before I sleep?",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You are only wondering whether to do something",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-07-16",
+  "text": "That alarm I set earlier already went off.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You mention something that already happened (an alarm or a message or a restart)",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-07-17",
+  "text": "How does this charting application handle shift notes again?",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You ask how something on the computer works",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-07-18",
+  "text": "I really need to close my eyes for a few hours.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You use a word like close / play / lock / shut down about something else",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-08-1",
+  "text": "Yo, pull up Discord real quick.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "open_app",
+  "expect": [
+   "open_app"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-08-2",
+  "text": "Bro, close out of this game, it's lagging.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "close_app",
+  "expect": [
+   "close_app"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-08-3",
+  "text": "Turn the volume way down, my ears are bleeding.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "volume",
+  "expect": [
+   "volume"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-08-4",
+  "text": "Lower the brightness, this screen is blinding me.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "brightness",
+  "expect": [
+   "brightness"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-08-5",
+  "text": "Set an alarm for 7 AM tomorrow, I cannot be late.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "set_alarm",
+  "expect": [
+   "set_alarm"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-08-6",
+  "text": "Set a timer for like 15 minutes for these pizza rolls.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "set_timer",
+  "expect": [
+   "set_timer"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-08-7",
+  "text": "Remind me to check my drip later tonight.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "set_reminder",
+  "expect": [
+   "set_reminder",
+   "set_alarm"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-08-8",
+  "text": "Take a note that this movie is actually fire.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "take_note",
+  "expect": [
+   "take_note",
+   "remember"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-08-9",
+  "text": "Add doing laundry to my to-do list, ugh.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "task",
+  "expect": [
+   "task"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-08-10",
+  "text": "Send a WhatsApp to bestie saying I'm omw.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "send_message",
+  "expect": [
+   "send_message"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-08-11",
+  "text": "Shut down the PC, I'm done gaming.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "power",
+  "expect": [
+   "power"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-08-13",
+  "text": "Do not touch my Spotify playlist, seriously.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You tell the assistant NOT to do something",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-08-14",
+  "text": "Open up Chrome—wait, actually never mind, leave it.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You start asking for something and change your mind in the same sentence",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-08-15",
+  "text": "I wonder if I should set an alarm for tomorrow morning?",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You are only wondering whether to do something",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-08-16",
+  "text": "Didn't I already set that alarm for six?",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You mention something that already happened (an alarm or a message or a restart)",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-08-17",
+  "text": "How do I even take a screenshot on this thing?",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You ask how something on the computer works",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-08-18",
+  "text": "Close the door, my mom is coming.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You use a word like close / play / lock / shut down about something else",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-09-1",
+  "text": "Could you please open up that inventory application for me? You see, my supplier just dropped off the new invoices from the warehouse downtown, and I really need to check the stock levels before Mrs. Higgins comes in at two o'clock to pick up her custom-made mahogany walking stick.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "open_app",
+  "expect": [
+   "open_app"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-09-2",
+  "text": "Would you mind closing that spreadsheet program? My nephew installed it last Tuesday when he was helping out behind the counter, but honestly, it just hogs all the memory and makes the whole machine slower than a wet Sunday in August.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "close_app",
+  "expect": [
+   "close_app"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-09-3",
+  "text": "Turn that music down just a tad, will you? Ever since my left ear started ringing back in nineteen-ninety-four when the old generator blew a gasket, I just can't take too much of that modern electric-guitars-and-synthesizers racket, especially while I'm trying to balance the till.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "volume",
+  "expect": [
+   "volume"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-09-4",
+  "text": "My eyes have been bothering me ever since I got those bifocals over at the optician's near the town square, so if you could crank that screen brightness up a bit, it would really save me squinting like an owl in daylight.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "brightness",
+  "expect": [
+   "brightness"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-09-5",
+  "text": "Set an alarm for six-thirty tomorrow morning, because the bread truck always arrives early on Thursdays, and if old Arthur doesn't drop off the sourdough rolls by seven, the morning rush of customers will have nothing to go with their morning coffee.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "set_alarm",
+  "expect": [
+   "set_alarm"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-09-6",
+  "text": "I've got a batch of my famous cinnamon scones in the back oven right now, and they usually take about eighteen minutes, though sometimes twenty if the pilot light acts up, so put a timer on for that exact duration so they don't burn like last week's batch.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "set_timer",
+  "expect": [
+   "set_timer"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-09-7",
+  "text": "Remind me at four o'clock this afternoon to call the plumber about that leaky pipe under the front sink, because every time it rains heavily—like it did last Friday when the gutter overflowed onto Mrs. Gable's hat—it sounds like a dripping faucet in my skull.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "set_reminder",
+  "expect": [
+   "set_reminder",
+   "set_alarm"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-09-8",
+  "text": "Take a quick note for me right now that we are completely out of wrapping paper and festive ribbons, ever since that birthday party last Saturday where little Timmy used half a roll just to wrap up a squeaky rubber duck for his dog.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "take_note",
+  "expect": [
+   "take_note",
+   "remember"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-09-9",
+  "text": "Add 'order more peppermint hard candies' to my to-do list, because my regular customers—especially Mayor Higgins, God bless him—won't even step through the front door unless there's a jar of those sitting right by the cash register.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "task",
+  "expect": [
+   "task"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-09-10",
+  "text": "Send a WhatsApp message to my supplier over at the wholesale district telling him we need three more crates of lavender soap bars, because tourists have been buying them up like hotcakes ever since they were featured in that little local travel magazine last month.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "send_message",
+  "expect": [
+   "send_message"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-09-11",
+  "text": "Shut down this computer completely for the night, because my grandfather always said leaving electrical appliances running unattended after dark is just asking for a visit from the fire brigade, and quite frankly, I'm too old to be running out into the street in my pajamas.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "power",
+  "expect": [
+   "power"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-09-12",
+  "text": "I don't suppose you could turn the volume up, could you? Not that it matters terribly much right now while the shop is empty, but my sister usually calls around this hour and her voice is softer than a kitten walking on velvet.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "volume",
+  "expect": [
+   "volume"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-09-13",
+  "text": "Whatever you do, don't open that email from my brother-in-law, because last time he sent me one of his investment schemes, I ended up knee-deep in fancy imported olive oil that took six months to sell to the folks in the neighborhood.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You tell the assistant NOT to do something",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-09-14",
+  "text": "Could you open up the calendar app—no, actually, wait a minute, let's not bother with that right now, because I just remembered I wrote all those appointments down in my little black leather notebook that I keep right underneath the counter next to the spare change.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You start asking for something and change your mind in the same sentence",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-09-15",
+  "text": "I was just sitting here wondering whether I should restart this machine or just let it run through the night, seeing as how it took nearly twenty minutes yesterday just to boot up past the blue screen of death.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You are only wondering whether to do something",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-09-16",
+  "text": "Did you already set that timer I asked for five minutes ago when I was telling you about my cousin's bakery down in Brighton?",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You mention something that already happened (an alarm or a message or a restart)",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-09-17",
+  "text": "Could you explain to me how this contraption connects to the internet without any wires, because back when I started this shop in nineteen-eighty-two, we had a rotary phone that was bolted to the wall and we liked it just fine.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You ask how something on the computer works",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-09-18",
+  "text": "Make sure you close the front door tightly when you leave tonight, because the wind off the harbor always whistles through the keyhole and keeps me awake half the night thinking someone's rattling the handle.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You use a word like close / play / lock / shut down about something else",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-10-1",
+  "text": "I must formally request that you initiate the Microsoft Word application immediately.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "open_app",
+  "expect": [
+   "open_app"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-10-2",
+  "text": "It is my legal instruction that you terminate the execution of the Adobe Acrobat application forthwith.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "close_app",
+  "expect": [
+   "close_app"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-10-3",
+  "text": "The current audio output level is excessively high, and I therefore require you to reduce the volume by precisely twenty percent.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "volume",
+  "expect": [
+   "volume"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-10-4",
+  "text": "The luminance emanating from this display monitor is causing undue strain upon my eyes, necessitating an increase in the brightness parameter.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "brightness",
+  "expect": [
+   "brightness"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-10-5",
+  "text": "It is imperative that you establish a formal alarm for the hour of seven o'clock tomorrow morning without exception.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "set_alarm",
+  "expect": [
+   "set_alarm"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-10-6",
+  "text": "In connection with my culinary endeavors, I require you to configure a temporal countdown lasting precisely twenty-five minutes.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "set_timer",
+  "expect": [
+   "set_timer"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-10-7",
+  "text": "Please schedule an official reminder to review the deposition transcripts upon the arrival of four o'clock this afternoon.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "set_reminder",
+  "expect": [
+   "set_reminder",
+   "set_alarm"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-10-8",
+  "text": "I dictate that you record the following observations verbatim within a new document in the Notes application.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "take_note",
+  "expect": [
+   "take_note",
+   "remember"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-10-9",
+  "text": "Add the drafting of the settlement agreement to my official professional to-do list for immediate prioritization.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "task",
+  "expect": [
+   "task"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-10-10",
+  "text": "Transmit a formal WhatsApp communication to opposing counsel stating that our counter-offer is forthcoming.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "send_message",
+  "expect": [
+   "send_message"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-10-11",
+  "text": "Having concluded all matters of business for the day, I hereby instruct you to initiate the complete shutdown sequence of this computer.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "power",
+  "expect": [
+   "power"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-10-12",
+  "text": "Although I generally prefer quiet, I do not wish for you to keep the volume at this deafening level, so please decrease it.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "volume",
+  "expect": [
+   "volume"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-10-13",
+  "text": "Under no circumstances whatsoever are you permitted to alter the current brightness settings of my display monitor.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You tell the assistant NOT to do something",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-10-14",
+  "text": "I would like you to open the email client—on second thought, disregard that instruction entirely and execute no changes.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You start asking for something and change your mind in the same sentence",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-10-15",
+  "text": "I find myself pondering whether it might be legally prudent to establish a reminder for tomorrow, though I have not yet decided.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You are only wondering whether to do something",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-10-16",
+  "text": "As you successfully transmitted that WhatsApp message to the senior partner approximately ten minutes ago, no further action is required.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You mention something that already happened (an alarm or a message or a restart)",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-10-17",
+  "text": "Could you elucidate the underlying algorithmic mechanics by which this computer encrypts sensitive evidentiary files?",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You ask how something on the computer works",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-10-18",
+  "text": "My legal adversary attempted to close the door during our mediation, but fortunately we reached a mutually agreeable settlement instead.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You use a word like close / play / lock / shut down about something else",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-11-1",
+  "text": "Open Chrome browser please.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "open_app",
+  "expect": [
+   "open_app"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-11-2",
+  "text": "Close Spotify now.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "close_app",
+  "expect": [
+   "close_app"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-11-3",
+  "text": "Make sound more loud.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "volume",
+  "expect": [
+   "volume"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-11-4",
+  "text": "Screen is too much bright, make dark.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "brightness",
+  "expect": [
+   "brightness"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-11-5",
+  "text": "Set alarm for seven tomorrow morning.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "set_alarm",
+  "expect": [
+   "set_alarm"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-11-6",
+  "text": "Set timer for ten minute.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "set_timer",
+  "expect": [
+   "set_timer"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-11-7",
+  "text": "Remind me call mom in one hour.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "set_reminder",
+  "expect": [
+   "set_reminder",
+   "set_alarm"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-11-8",
+  "text": "Take note buy milk and egg.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "take_note",
+  "expect": [
+   "take_note",
+   "remember"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-11-9",
+  "text": "Add clean room to my task list.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "task",
+  "expect": [
+   "task"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-11-10",
+  "text": "Send WhatsApp message to Anna saying hello.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "send_message",
+  "expect": [
+   "send_message"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-11-11",
+  "text": "Turn off computer please.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "power",
+  "expect": [
+   "power"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-11-12",
+  "text": "Don't open the browser.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "open_app",
+  "expect": [
+   "open_app"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-11-13",
+  "text": "Do not turn off computer.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You tell the assistant NOT to do something",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-11-14",
+  "text": "Open Spotify, no wait, never mind.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You start asking for something and change your mind in the same sentence",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-11-15",
+  "text": "I wonder if I should set an alarm.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You are only wondering whether to do something",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-11-16",
+  "text": "Did I already set the alarm for today?",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You mention something that already happened (an alarm or a message or a restart)",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-11-17",
+  "text": "How do I change my screen background?",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You ask how something on the computer works",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-11-18",
+  "text": "Close the door to my room please.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You use a word like close / play / lock / shut down about something else",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-12-1",
+  "text": "Yo, open up Pro Tools real quick.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "open_app",
+  "expect": [
+   "open_app"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-12-2",
+  "text": "Close out of that plugin window, it's lagging.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "close_app",
+  "expect": [
+   "close_app"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-12-3",
+  "text": "Turn the volume down a bit, my ears are ringing.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "volume",
+  "expect": [
+   "volume"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-12-4",
+  "text": "Make the screen a little brighter, I can't see the automation lines.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "brightness",
+  "expect": [
+   "brightness"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-12-5",
+  "text": "Set an alarm for 8 AM tomorrow, early session in the booth.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "set_alarm",
+  "expect": [
+   "set_alarm"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-12-6",
+  "text": "Set a timer for 10 minutes while I let this vocal stem bounce.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "set_timer",
+  "expect": [
+   "set_timer"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-12-7",
+  "text": "Remind me to check the master mix tonight at 8.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "set_reminder",
+  "expect": [
+   "set_reminder",
+   "set_alarm"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-12-8",
+  "text": "Take a note: kick drum needs more low end punch.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "take_note",
+  "expect": [
+   "take_note",
+   "remember"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-12-9",
+  "text": "Add 'export stems for the artist' to my to-do list.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "task",
+  "expect": [
+   "task"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-12-10",
+  "text": "Send a WhatsApp to Marcus that the mix is ready for review.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "send_message",
+  "expect": [
+   "send_message"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-12-11",
+  "text": "Shut down the computer, we're done in the studio for today.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "power",
+  "expect": [
+   "power"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-12-13",
+  "text": "Do not touch my volume settings.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You tell the assistant NOT to do something",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-12-14",
+  "text": "Open up Ableton—actually, never mind, leave it.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You start asking for something and change your mind in the same sentence",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-12-15",
+  "text": "I wonder if I should restart the interface.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You are only wondering whether to do something",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-12-16",
+  "text": "I already sent that email to the label yesterday.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You mention something that already happened (an alarm or a message or a restart)",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-12-17",
+  "text": "How do sidechain compressors even work in this DAW?",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You ask how something on the computer works",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-12-18",
+  "text": "Man, that beat was so close to being a hit.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You use a word like close / play / lock / shut down about something else",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-13-1",
+  "text": "Let's pull up Scrivener real quick to check my notes, open that up.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "open_app",
+  "expect": [
+   "open_app"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-13-2",
+  "text": "I'm done with transcription software for today, close dictation.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "close_app",
+  "expect": [
+   "close_app"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-13-3",
+  "text": "Good grief, this audio clip is way too loud in my headphones, turn the volume down.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "volume",
+  "expect": [
+   "volume"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-13-4",
+  "text": "My eyes are straining, the screen's too dark, crank up the brightness.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "brightness",
+  "expect": [
+   "brightness"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-13-5",
+  "text": "I've got an early morning interview, set an alarm for 6 AM tomorrow.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "set_alarm",
+  "expect": [
+   "set_alarm"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-13-6",
+  "text": "Steeping my tea while I write, set a timer for four minutes.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "set_timer",
+  "expect": [
+   "set_timer"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-13-7",
+  "text": "Remind me to call the editor at three o'clock.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "set_reminder",
+  "expect": [
+   "set_reminder",
+   "set_alarm"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-13-8",
+  "text": "Jot this quote down: 'Democracy dies in darkness.'",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "take_note",
+  "expect": [
+   "take_note",
+   "remember"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-13-9",
+  "text": "Add fact-check sources to my to-do list.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "task",
+  "expect": [
+   "task"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-13-10",
+  "text": "Send a WhatsApp message to my photographer asking for the images.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "send_message",
+  "expect": [
+   "send_message"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-13-11",
+  "text": "Alright, filing the story now, time to shut the computer down.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "power",
+  "expect": [
+   "power"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-13-12",
+  "text": "Wait, don't send that email just yet.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "email",
+  "expect": [
+   "email"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-13-13",
+  "text": "Whatever you do, do not open my draft folder.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You tell the assistant NOT to do something",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-13-14",
+  "text": "Open up the— actually, no, leave the browser alone.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You start asking for something and change your mind in the same sentence",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-13-15",
+  "text": "I wonder if I should restart the machine right now.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You are only wondering whether to do something",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-13-16",
+  "text": "Did the alarm go off ten minutes ago?",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You mention something that already happened (an alarm or a message or a restart)",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-13-17",
+  "text": "How do I take a screenshot on this operating system again?",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You ask how something on the computer works",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-13-18",
+  "text": "Close friends are the best people to interview for a local feature.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You use a word like close / play / lock / shut down about something else",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-14-1",
+  "text": "um, can you open, like, Spotify for me please",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "open_app",
+  "expect": [
+   "open_app"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-14-2",
+  "text": "hey, uh, close down Chrome would you",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "close_app",
+  "expect": [
+   "close_app"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-14-3",
+  "text": "ah, it's way too loud, can you turn the volume down a bit",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "volume",
+  "expect": [
+   "volume"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-14-4",
+  "text": "ugh, my eyes, make the screen a lot dimmer please",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "brightness",
+  "expect": [
+   "brightness"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-14-5",
+  "text": "uh, set an alarm for, let's say, seven a.m. tomorrow morning",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "set_alarm",
+  "expect": [
+   "set_alarm"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-14-6",
+  "text": "um, start a timer for, oh, twenty minutes please",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "set_timer",
+  "expect": [
+   "set_timer"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-14-7",
+  "text": "remind me to, uh, check the oven in like ten minutes",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "set_reminder",
+  "expect": [
+   "set_reminder",
+   "set_alarm"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-14-8",
+  "text": "take a note, uh, grab some milk and eggs on the way home",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "take_note",
+  "expect": [
+   "take_note",
+   "remember"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-14-9",
+  "text": "add, uh, finish the quarterly report to my to-do list",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "task",
+  "expect": [
+   "task"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-14-10",
+  "text": "send a WhatsApp message to Sarah saying I'll be late",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "send_message",
+  "expect": [
+   "send_message"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-14-11",
+  "text": "um, I think it's time to shut down the computer now",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "power",
+  "expect": [
+   "power"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-14-12",
+  "text": "hey, don't, uh, make the music so quiet",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "volume",
+  "expect": [
+   "volume"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-14-13",
+  "text": "actually, please don't open any apps right now",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You tell the assistant NOT to do something",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-14-14",
+  "text": "can you open— no wait, never mind, leave it",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You start asking for something and change your mind in the same sentence",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-14-15",
+  "text": "I was just wondering if I should set an alarm or not",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You are only wondering whether to do something",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-14-16",
+  "text": "remember when we restarted the computer yesterday?",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You mention something that already happened (an alarm or a message or a restart)",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-14-17",
+  "text": "how do I change my desktop background in settings?",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You ask how something on the computer works",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-14-18",
+  "text": "my heart feels so close to stopping today",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You use a word like close / play / lock / shut down about something else",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-15-1",
+  "text": "Oh, joy, open Excel again so I can pretend to look busy.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "open_app",
+  "expect": [
+   "open_app"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-15-2",
+  "text": "Close Slack before another GIF destroys my remaining brain cells.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "close_app",
+  "expect": [
+   "close_app"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-15-3",
+  "text": "Turn the volume down, Greg's breathing is already loud enough.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "volume",
+  "expect": [
+   "volume"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-15-4",
+  "text": "Make the screen dimmer, the existential dread is bright enough today.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "brightness",
+  "expect": [
+   "brightness"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-15-5",
+  "text": "Set an alarm for tomorrow at 7 AM because I clearly hate myself.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "set_alarm",
+  "expect": [
+   "set_alarm"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-15-6",
+  "text": "Set a timer for ten minutes, not that instant ramen cares.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "set_timer",
+  "expect": [
+   "set_timer"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-15-7",
+  "text": "Remind me to smile at my boss in two hours, what a thrill.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "set_reminder",
+  "expect": [
+   "set_reminder",
+   "set_alarm"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-15-8",
+  "text": "Take a note that nobody listens to me in these meetings.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "take_note",
+  "expect": [
+   "take_note",
+   "remember"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-15-9",
+  "text": "Add \"pretend to work\" to my to-do list, top priority.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "task",
+  "expect": [
+   "task"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-15-10",
+  "text": "Send a WhatsApp to Sarah saying I'm trapped in corporate purgatory.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "send_message",
+  "expect": [
+   "send_message"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-15-11",
+  "text": "Shut the computer down forever, or at least until five o'clock.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "power",
+  "expect": [
+   "power"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-15-12",
+  "text": "Don't you dare close my spreadsheet, I'm not actually working on it.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_request",
+  "label": "close_app",
+  "expect": [
+   "close_app"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "persona-15-13",
+  "text": "Whatever you do, do not touch my music, I like my misery quiet.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You tell the assistant NOT to do something",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-15-14",
+  "text": "Can you open Outlook—actually no, let me marinate in my inbox in peace.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You start asking for something and change your mind in the same sentence",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-15-15",
+  "text": "I wonder if I should restart this thing or just throw it out the window.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You are only wondering whether to do something",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-15-16",
+  "text": "Remember when I sent that email yesterday and ruined my career?",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You mention something that already happened (an alarm or a message or a restart)",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-15-17",
+  "text": "How does this printer manage to jam itself every single time?",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You ask how something on the computer works",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "persona-15-18",
+  "text": "Can you close the window? It's freezing in this damn cubicle.",
+  "source": "synthetic-persona:gemini-3.5-flash-lite",
+  "group": "persona_no_action",
+  "label": "You use a word like close / play / lock / shut down about something else",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ }
+]

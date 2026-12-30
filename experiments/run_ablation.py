@@ -8,18 +8,20 @@ import contextlib, json, random, re, statistics, sys, time
 from pathlib import Path
 from unittest.mock import patch
 import live_route as L
-from jarvis.core import dispatch, negation
+from jarvis.core import action_gate, dispatch, negation
 from jarvis.core.brain_adapter import get_brain_adapter
 
 HERE = Path(__file__).parent
-CASES = json.loads((HERE / "data/testset.json").read_text(encoding="utf-8"))
-OUT = HERE / "results"; OUT.mkdir(exist_ok=True)
+DATASET = next((a for a in sys.argv[1:] if a.endswith("set")), "testset")
+CASES = json.loads((HERE / f"data/{DATASET}.json").read_text(encoding="utf-8"))
+OUT = HERE / ("results" if DATASET == "testset" else f"results_{DATASET}"); OUT.mkdir(exist_ok=True)
 
 no_negation = lambda: patch.object(negation, "is_not_a_request", lambda t: False)
 no_question = lambda: patch.object(L.fast_path, "_QUESTION_RE", re.compile(r"(?!)"))
 def brain_only(intent, entities, command):
     return ("conversation", {}) if negation.is_not_a_request(command) else (intent, entities)
 no_draft = lambda: patch.object(L.Server, "confirm_message", False)
+no_gate = lambda: patch.multiple(action_gate, cue=lambda t: "negated" if negation.is_not_a_request(t) else None, decide=lambda *a, **k: "act")
 no_rules = lambda: patch.object(dispatch, "merge_brain_and_rules", brain_only)
 @contextlib.contextmanager
 def no_abstain():
@@ -60,6 +62,8 @@ def main():
         return cache[text]
     st.encode = encode
     results = {}
+    if DATASET != "testset":       # the finished system once, and the version before the gate
+        CONFIGS.clear(); CONFIGS.update({"jarvis_with_gate": ([], {}, {}), "jarvis_before": ([no_gate], {}, {})})
     for name, (patches, attrs, opts) in CONFIGS.items():
         t = time.time(); server = L.Server(brain)
         for k, v in attrs.items(): setattr(server, k, v)
@@ -67,11 +71,11 @@ def main():
             for p in patches: stack.enter_context(p())
             results[name] = [{"id": c["id"], "effects": L.route(server, c["text"], **opts)} for c in CASES]
         print(f"{name:20s} {time.time() - t:5.1f}s", flush=True)
-    results["dispatcher_only"] = [{"id": c["id"], "effects": L.dispatcher_route(brain, c["text"])} for c in CASES]
+    if DATASET == "testset": results["dispatcher_only"] = [{"id": c["id"], "effects": L.dispatcher_route(brain, c["text"])} for c in CASES]
     for name, r in results.items():
         (OUT / f"{name}.json").write_text(json.dumps(r), encoding="utf-8")
     again = [L.route(L.Server(brain), c["text"]) for c in CASES[::10]]          # same answer when repeated?
-    assert again == [r["effects"] for r in results["full"][::10]], "not deterministic"
+    assert again == [r["effects"] for r in results[next(iter(CONFIGS))][::10]], "not deterministic"
     print("repeat check ok")
 
 

@@ -47,6 +47,7 @@ RISK = {
     "open_app": MEDIUM, "close_app": MEDIUM, "switch_to_app": MEDIUM, "screen_control": MEDIUM,
     "screen_action": MEDIUM, "type_text": MEDIUM, "volume": MEDIUM, "brightness": MEDIUM,
     "brightness_control": MEDIUM, "computer_settings": MEDIUM, "lock_screen": MEDIUM,
+    "bluetooth": MEDIUM, "task": MEDIUM,
     "play_music": MEDIUM, "pause_music": MEDIUM, "next_track": MEDIUM, "previous_track": MEDIUM,
     "music_control": MEDIUM, "youtube_video": MEDIUM, "search": MEDIUM, "web_search": MEDIUM,
     "set_alarm": MEDIUM, "set_timer": MEDIUM, "set_reminder": MEDIUM, "take_note": MEDIUM,

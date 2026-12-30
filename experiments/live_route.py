@@ -9,7 +9,7 @@ the network are replaced by recorders. route(text) returns a list of effects
     ask   JARVIS asks first (confirmation, clarification, a missing detail)
     say   a read-only answer
 """
-import asyncio, os, re, sys, tempfile, types
+import asyncio, functools, os, re, sys, tempfile, types
 from datetime import datetime as _dt
 from pathlib import Path
 from unittest.mock import MagicMock
@@ -127,6 +127,8 @@ class Server(C.CommandsMixin, R.RouterMixin):
         self.chat_history = types.SimpleNamespace(clear_history=acts("chat_history"), search=lambda q: [], get_recent=lambda n: [])
         self.fallback_processor = types.SimpleNamespace(process=self._fallback)
         self.state_manager = types.SimpleNamespace(active_app=None, _active_app_time=0)
+        for name in ("bluetooth", "story", "chat_history", "switch_window", "reminder", "open_app", "habit", "task", "wellness", "email", "pdf"):
+            self._watch(name)
         self.jarvis = self.knowledge = self.face_recognition = None
 
     # collaborators owned by other parts of the server
@@ -169,14 +171,16 @@ class Server(C.CommandsMixin, R.RouterMixin):
         r = super()._route_through_router(command, force=force or self.force_route)
         if self._pending_clarify: rec("ask", "clarify"); self._pending_clarify = None
         return r
-    def _local_command(self, cmd, command, title):
-        for name in ("bluetooth", "story", "chat_history", "switch_window", "reminder", "open_app", "habit", "task",
-                     "wellness", "email", "pdf"):            # same order as the project (checked by check_harness.py)
-            n, r = len(EFFECTS), getattr(self, "_cmd_" + name)(cmd, command, title)
-            if r is not None:
-                if len(EFFECTS) == n:       # replied without doing anything: "I need an email address", ...
-                    rec("ask" if name in ("email", "task", "habit") else "say", name)
-                return r
+    def _watch(self, name):
+        """The project's own local step; a reply without an effect is recorded too."""
+        step = getattr(self, "_cmd_" + name)
+        @functools.wraps(step)
+        def run(cmd, command, title):
+            n, r = len(EFFECTS), step(cmd, command, title)
+            if r is not None and len(EFFECTS) == n:      # "I need an email address", ...
+                rec("ask" if name in ("email", "task", "habit") else "say", name)
+            return r
+        setattr(self, "_cmd_" + name, run)
 
 
 def reset(server):

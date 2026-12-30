@@ -1,0 +1,6 @@
+b3820f9ebef45f839ac953361248a9f9d04940e9caa474dc4da0cf1a7ac2cabb *jarvis/core/action_gate.py
+2e56172340d3b63a86a875008b66b39c9301b174c70c5f6b66225b69608ddb7c *jarvis/core/negation.py
+23b0a11603bf6e3fa7d9024687fed84664dba545c0fbd3fcd529a187eb50634f *experiments/llm_baseline.py
+61e4b6152705276d4c5ac95ec8ae4ab6c9ef6041f177af52d0cba26bf176b345 *experiments/data/finalset.json
+frozen 2026-12-30T21:22Z
+after freeze: llm_baseline.py changed only to count invented feature names as 'none' after 3 tries (gemini plain run had stopped on 'skip_song')

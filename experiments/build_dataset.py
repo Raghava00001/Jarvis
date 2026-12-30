@@ -7,7 +7,7 @@ Build the evaluation set. Run once, BEFORE the system is run on it.
 Output: experiments/data/massive_sample.json, experiments/data/blind_raw.json
 Each case: id, text, source, group, expect (acceptable features), no_action.
 """
-import json, random, subprocess, sys, tempfile
+import json, random, subprocess, sys, tempfile, threading
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -92,6 +92,27 @@ def ask(model, system, prompt, cwd):
     if d.get("is_error"):
         raise RuntimeError(d.get("result"))
     return d
+
+
+_LOCK, _LAST = threading.Lock(), [0.0]
+
+
+def ask_gemini(model, system, prompt, cwd=None):
+    """One Gemini call; the key is read from .env (never committed)."""
+    import os, time
+    from dotenv import load_dotenv
+    from google import genai
+    load_dotenv(Path(__file__).resolve().parents[1] / ".env")
+    client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+    for wait in (10, 20, 40, None):
+        with _LOCK:      # free tier: a few requests per minute
+            time.sleep(max(0, _LAST[0] + 8 - time.time())); _LAST[0] = time.time()
+        try:
+            r = client.models.generate_content(model=model, contents=prompt, config={"system_instruction": system})
+            return {"result": r.text or "", "model_version": r.model_version}
+        except genai.errors.APIError as e:
+            if e.code not in (429, 500, 503) or wait is None or "PerDay" in str(e.details): raise
+            print("waiting", e.code, flush=True); time.sleep(wait)
 
 
 def parse_json(text):
