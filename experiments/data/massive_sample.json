@@ -1,0 +1,7729 @@
+[
+ {
+  "id": "massive-3694",
+  "text": "i need an alarm set for five hundred and thirty am tomorrow",
+  "source": "massive",
+  "group": "supported",
+  "label": "alarm_set",
+  "expect": [
+   "set_alarm",
+   "set_timer"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-8882",
+  "text": "make an alarm for the meeting with bob at seven today",
+  "source": "massive",
+  "group": "supported",
+  "label": "alarm_set",
+  "expect": [
+   "set_alarm",
+   "set_timer"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-0",
+  "text": "wake me up at five am this week",
+  "source": "massive",
+  "group": "supported",
+  "label": "alarm_set",
+  "expect": [
+   "set_alarm",
+   "set_timer"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-5051",
+  "text": "make a new alarm",
+  "source": "massive",
+  "group": "supported",
+  "label": "alarm_set",
+  "expect": [
+   "set_alarm",
+   "set_timer"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-3398",
+  "text": "please set my alarm for five p. m.",
+  "source": "massive",
+  "group": "supported",
+  "label": "alarm_set",
+  "expect": [
+   "set_alarm",
+   "set_timer"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-612",
+  "text": "please ring the wake up alarm at eight am next saturday",
+  "source": "massive",
+  "group": "supported",
+  "label": "alarm_set",
+  "expect": [
+   "set_alarm",
+   "set_timer"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-3761",
+  "text": "get me up at eight am",
+  "source": "massive",
+  "group": "supported",
+  "label": "alarm_set",
+  "expect": [
+   "set_alarm",
+   "set_timer"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-2167",
+  "text": "get me up in half an hour",
+  "source": "massive",
+  "group": "supported",
+  "label": "alarm_set",
+  "expect": [
+   "set_alarm",
+   "set_timer"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-1913",
+  "text": "wake me up at five am",
+  "source": "massive",
+  "group": "supported",
+  "label": "alarm_set",
+  "expect": [
+   "set_alarm",
+   "set_timer"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-1719",
+  "text": "set alarm of only monday morning six am",
+  "source": "massive",
+  "group": "supported",
+  "label": "alarm_set",
+  "expect": [
+   "set_alarm",
+   "set_timer"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-8741",
+  "text": "set an alert for two p. m.",
+  "source": "massive",
+  "group": "supported",
+  "label": "alarm_set",
+  "expect": [
+   "set_alarm",
+   "set_timer"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-5475",
+  "text": "i need you to get me up at six am",
+  "source": "massive",
+  "group": "supported",
+  "label": "alarm_set",
+  "expect": [
+   "set_alarm",
+   "set_timer"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-2166",
+  "text": "set an alarm for tomorrow at six in the morning",
+  "source": "massive",
+  "group": "supported",
+  "label": "alarm_set",
+  "expect": [
+   "set_alarm",
+   "set_timer"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-6083",
+  "text": "create an alarm for today at ten am",
+  "source": "massive",
+  "group": "supported",
+  "label": "alarm_set",
+  "expect": [
+   "set_alarm",
+   "set_timer"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-5043",
+  "text": "set my alarm for twelve p. m.",
+  "source": "massive",
+  "group": "supported",
+  "label": "alarm_set",
+  "expect": [
+   "set_alarm",
+   "set_timer"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-3695",
+  "text": "i want an alarm for three today",
+  "source": "massive",
+  "group": "supported",
+  "label": "alarm_set",
+  "expect": [
+   "set_alarm",
+   "set_timer"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-5365",
+  "text": "set alarm six am",
+  "source": "massive",
+  "group": "supported",
+  "label": "alarm_set",
+  "expect": [
+   "set_alarm",
+   "set_timer"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-2134",
+  "text": "wake me up",
+  "source": "massive",
+  "group": "supported",
+  "label": "alarm_set",
+  "expect": [
+   "set_alarm",
+   "set_timer"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-4930",
+  "text": "turn on an alarm for three thirty p. m. today",
+  "source": "massive",
+  "group": "supported",
+  "label": "alarm_set",
+  "expect": [
+   "set_alarm",
+   "set_timer"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-5635",
+  "text": "ensure i have to get up at six in morning",
+  "source": "massive",
+  "group": "supported",
+  "label": "alarm_set",
+  "expect": [
+   "set_alarm",
+   "set_timer"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-4319",
+  "text": "i need to get up at ten tomorrow",
+  "source": "massive",
+  "group": "supported",
+  "label": "alarm_set",
+  "expect": [
+   "set_alarm",
+   "set_timer"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-884",
+  "text": "set alarm for eight am",
+  "source": "massive",
+  "group": "supported",
+  "label": "alarm_set",
+  "expect": [
+   "set_alarm",
+   "set_timer"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-174",
+  "text": "set wake up thursday seven am",
+  "source": "massive",
+  "group": "supported",
+  "label": "alarm_set",
+  "expect": [
+   "set_alarm",
+   "set_timer"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-3213",
+  "text": "set a new alarm for that time",
+  "source": "massive",
+  "group": "supported",
+  "label": "alarm_set",
+  "expect": [
+   "set_alarm",
+   "set_timer"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-5623",
+  "text": "alarm ten am",
+  "source": "massive",
+  "group": "supported",
+  "label": "alarm_set",
+  "expect": [
+   "set_alarm",
+   "set_timer"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-3986",
+  "text": "set an alarm at six am",
+  "source": "massive",
+  "group": "supported",
+  "label": "alarm_set",
+  "expect": [
+   "set_alarm",
+   "set_timer"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-2334",
+  "text": "add an alarm for tomorrow morning at six am",
+  "source": "massive",
+  "group": "supported",
+  "label": "alarm_set",
+  "expect": [
+   "set_alarm",
+   "set_timer"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-5082",
+  "text": "new alarm for six am",
+  "source": "massive",
+  "group": "supported",
+  "label": "alarm_set",
+  "expect": [
+   "set_alarm",
+   "set_timer"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-5292",
+  "text": "fix alarm",
+  "source": "massive",
+  "group": "supported",
+  "label": "alarm_set",
+  "expect": [
+   "set_alarm",
+   "set_timer"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-940",
+  "text": "turn my morning alarm on",
+  "source": "massive",
+  "group": "supported",
+  "label": "alarm_set",
+  "expect": [
+   "set_alarm",
+   "set_timer"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-1862",
+  "text": "when does my alarm go off",
+  "source": "massive",
+  "group": "supported",
+  "label": "alarm_query",
+  "expect": [
+   "list_alarms"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-2870",
+  "text": "olly tell me my alarms",
+  "source": "massive",
+  "group": "supported",
+  "label": "alarm_query",
+  "expect": [
+   "list_alarms"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-4130",
+  "text": "is my reminder alarm set for dance class",
+  "source": "massive",
+  "group": "supported",
+  "label": "alarm_query",
+  "expect": [
+   "list_alarms"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-6101",
+  "text": "are there any alarms currently set",
+  "source": "massive",
+  "group": "supported",
+  "label": "alarm_query",
+  "expect": [
+   "list_alarms"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-1658",
+  "text": "i want to see all set alarms",
+  "source": "massive",
+  "group": "supported",
+  "label": "alarm_query",
+  "expect": [
+   "list_alarms"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-61",
+  "text": "what alarms i have set",
+  "source": "massive",
+  "group": "supported",
+  "label": "alarm_query",
+  "expect": [
+   "list_alarms"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-3771",
+  "text": "tell me about alarms",
+  "source": "massive",
+  "group": "supported",
+  "label": "alarm_query",
+  "expect": [
+   "list_alarms"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-1646",
+  "text": "are there any alarms going off today",
+  "source": "massive",
+  "group": "supported",
+  "label": "alarm_query",
+  "expect": [
+   "list_alarms"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-1264",
+  "text": "is my alarm set for tomorrow morning",
+  "source": "massive",
+  "group": "supported",
+  "label": "alarm_query",
+  "expect": [
+   "list_alarms"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-4375",
+  "text": "review all alarms",
+  "source": "massive",
+  "group": "supported",
+  "label": "alarm_query",
+  "expect": [
+   "list_alarms"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-63",
+  "text": "tell me about my alarms",
+  "source": "massive",
+  "group": "supported",
+  "label": "alarm_query",
+  "expect": [
+   "list_alarms"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-5902",
+  "text": "check if alarm is set for six am",
+  "source": "massive",
+  "group": "supported",
+  "label": "alarm_query",
+  "expect": [
+   "list_alarms"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-3884",
+  "text": "list current set alarms",
+  "source": "massive",
+  "group": "supported",
+  "label": "alarm_query",
+  "expect": [
+   "list_alarms"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-5122",
+  "text": "check if default alarm is set",
+  "source": "massive",
+  "group": "supported",
+  "label": "alarm_query",
+  "expect": [
+   "list_alarms"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-1635",
+  "text": "what times do my alarms go off",
+  "source": "massive",
+  "group": "supported",
+  "label": "alarm_query",
+  "expect": [
+   "list_alarms"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-4673",
+  "text": "please list all my alarms",
+  "source": "massive",
+  "group": "supported",
+  "label": "alarm_query",
+  "expect": [
+   "list_alarms"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-4145",
+  "text": "what alarms did i set today",
+  "source": "massive",
+  "group": "supported",
+  "label": "alarm_query",
+  "expect": [
+   "list_alarms"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-4121",
+  "text": "what time have you set the alarm",
+  "source": "massive",
+  "group": "supported",
+  "label": "alarm_query",
+  "expect": [
+   "list_alarms"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-4776",
+  "text": "please tell me what alarms are on",
+  "source": "massive",
+  "group": "supported",
+  "label": "alarm_query",
+  "expect": [
+   "list_alarms"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-1483",
+  "text": "what alarms did i set",
+  "source": "massive",
+  "group": "supported",
+  "label": "alarm_query",
+  "expect": [
+   "list_alarms"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-4851",
+  "text": "is my alarm set",
+  "source": "massive",
+  "group": "supported",
+  "label": "alarm_query",
+  "expect": [
+   "list_alarms"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-3162",
+  "text": "show me my alarms i have set",
+  "source": "massive",
+  "group": "supported",
+  "label": "alarm_query",
+  "expect": [
+   "list_alarms"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-3870",
+  "text": "what is the wake up time for my alarm i have set for the flight this weekend",
+  "source": "massive",
+  "group": "supported",
+  "label": "alarm_query",
+  "expect": [
+   "list_alarms"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-508",
+  "text": "what alarms are set",
+  "source": "massive",
+  "group": "supported",
+  "label": "alarm_query",
+  "expect": [
+   "list_alarms"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-796",
+  "text": "confirm my alarm settings",
+  "source": "massive",
+  "group": "supported",
+  "label": "alarm_query",
+  "expect": [
+   "list_alarms"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-1640",
+  "text": "turn it up olly",
+  "source": "massive",
+  "group": "supported",
+  "label": "audio_volume_up",
+  "expect": [
+   "volume"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-608",
+  "text": "unmute after",
+  "source": "massive",
+  "group": "supported",
+  "label": "audio_volume_up",
+  "expect": [
+   "volume"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-258",
+  "text": "i can't hear you",
+  "source": "massive",
+  "group": "supported",
+  "label": "audio_volume_up",
+  "expect": [
+   "volume"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-4090",
+  "text": "turn up the volume on my speakers",
+  "source": "massive",
+  "group": "supported",
+  "label": "audio_volume_up",
+  "expect": [
+   "volume"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-4831",
+  "text": "speaker volume increase",
+  "source": "massive",
+  "group": "supported",
+  "label": "audio_volume_up",
+  "expect": [
+   "volume"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-261",
+  "text": "i can barely hear you",
+  "source": "massive",
+  "group": "supported",
+  "label": "audio_volume_up",
+  "expect": [
+   "volume"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-1630",
+  "text": "raise the volume of the current music",
+  "source": "massive",
+  "group": "supported",
+  "label": "audio_volume_up",
+  "expect": [
+   "volume"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-1374",
+  "text": "can you turn up your volume",
+  "source": "massive",
+  "group": "supported",
+  "label": "audio_volume_up",
+  "expect": [
+   "volume"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-1300",
+  "text": "fast",
+  "source": "massive",
+  "group": "supported",
+  "label": "audio_volume_up",
+  "expect": [
+   "volume"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-3349",
+  "text": "where is the car",
+  "source": "massive",
+  "group": "supported",
+  "label": "audio_volume_up",
+  "expect": [
+   "volume"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-4702",
+  "text": "please turn my speakers on google",
+  "source": "massive",
+  "group": "supported",
+  "label": "audio_volume_up",
+  "expect": [
+   "volume"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-443",
+  "text": "raise volume",
+  "source": "massive",
+  "group": "supported",
+  "label": "audio_volume_up",
+  "expect": [
+   "volume"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-3590",
+  "text": "speak loudly",
+  "source": "massive",
+  "group": "supported",
+  "label": "audio_volume_up",
+  "expect": [
+   "volume"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-3486",
+  "text": "speak softer please",
+  "source": "massive",
+  "group": "supported",
+  "label": "audio_volume_down",
+  "expect": [
+   "volume"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-1639",
+  "text": "please turn the volume down",
+  "source": "massive",
+  "group": "supported",
+  "label": "audio_volume_down",
+  "expect": [
+   "volume"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-3474",
+  "text": "please lower music volume",
+  "source": "massive",
+  "group": "supported",
+  "label": "audio_volume_down",
+  "expect": [
+   "volume"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-5481",
+  "text": "cut down the volume",
+  "source": "massive",
+  "group": "supported",
+  "label": "audio_volume_down",
+  "expect": [
+   "volume"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-5219",
+  "text": "please reduce the speaker volume",
+  "source": "massive",
+  "group": "supported",
+  "label": "audio_volume_down",
+  "expect": [
+   "volume"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-5611",
+  "text": "reduce volume",
+  "source": "massive",
+  "group": "supported",
+  "label": "audio_volume_down",
+  "expect": [
+   "volume"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-1352",
+  "text": "please slow down volume of speaker",
+  "source": "massive",
+  "group": "supported",
+  "label": "audio_volume_down",
+  "expect": [
+   "volume"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-5823",
+  "text": "decrease twenty percent",
+  "source": "massive",
+  "group": "supported",
+  "label": "audio_volume_down",
+  "expect": [
+   "volume"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-1048",
+  "text": "lower the speaker volume",
+  "source": "massive",
+  "group": "supported",
+  "label": "audio_volume_down",
+  "expect": [
+   "volume"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-3809",
+  "text": "slow down the speaker volume",
+  "source": "massive",
+  "group": "supported",
+  "label": "audio_volume_down",
+  "expect": [
+   "volume"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-1715",
+  "text": "lower volume by fifty percent",
+  "source": "massive",
+  "group": "supported",
+  "label": "audio_volume_down",
+  "expect": [
+   "volume"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-5958",
+  "text": "can you please stop speaking",
+  "source": "massive",
+  "group": "supported",
+  "label": "audio_volume_mute",
+  "expect": [
+   "volume",
+   "quiet"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-4241",
+  "text": "please stop talking",
+  "source": "massive",
+  "group": "supported",
+  "label": "audio_volume_mute",
+  "expect": [
+   "volume",
+   "quiet"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-3",
+  "text": "quiet",
+  "source": "massive",
+  "group": "supported",
+  "label": "audio_volume_mute",
+  "expect": [
+   "volume",
+   "quiet"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-1509",
+  "text": "do not make any noise until morning alarm",
+  "source": "massive",
+  "group": "supported",
+  "label": "audio_volume_mute",
+  "expect": [
+   "volume",
+   "quiet"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-6166",
+  "text": "please mute for five minutes",
+  "source": "massive",
+  "group": "supported",
+  "label": "audio_volume_mute",
+  "expect": [
+   "volume",
+   "quiet"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-315",
+  "text": "please be quiet for another hour",
+  "source": "massive",
+  "group": "supported",
+  "label": "audio_volume_mute",
+  "expect": [
+   "volume",
+   "quiet"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-2207",
+  "text": "silently adjust",
+  "source": "massive",
+  "group": "supported",
+  "label": "audio_volume_mute",
+  "expect": [
+   "volume",
+   "quiet"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-3460",
+  "text": "quiet time",
+  "source": "massive",
+  "group": "supported",
+  "label": "audio_volume_mute",
+  "expect": [
+   "volume",
+   "quiet"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-3812",
+  "text": "mute for fifteen minutes",
+  "source": "massive",
+  "group": "supported",
+  "label": "audio_volume_mute",
+  "expect": [
+   "volume",
+   "quiet"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-3838",
+  "text": "turn off the sounds",
+  "source": "massive",
+  "group": "supported",
+  "label": "audio_volume_mute",
+  "expect": [
+   "volume",
+   "quiet"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-4854",
+  "text": "shut down the sound",
+  "source": "massive",
+  "group": "supported",
+  "label": "audio_volume_mute",
+  "expect": [
+   "volume",
+   "quiet"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-3581",
+  "text": "turn off sound",
+  "source": "massive",
+  "group": "supported",
+  "label": "audio_volume_mute",
+  "expect": [
+   "volume",
+   "quiet"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-5550",
+  "text": "don't make any sounds",
+  "source": "massive",
+  "group": "supported",
+  "label": "audio_volume_mute",
+  "expect": [
+   "volume",
+   "quiet"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-3175",
+  "text": "turn off the speakers",
+  "source": "massive",
+  "group": "supported",
+  "label": "audio_volume_mute",
+  "expect": [
+   "volume",
+   "quiet"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-189",
+  "text": "mute volume",
+  "source": "massive",
+  "group": "supported",
+  "label": "audio_volume_mute",
+  "expect": [
+   "volume",
+   "quiet"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-2205",
+  "text": "silence for two hours",
+  "source": "massive",
+  "group": "supported",
+  "label": "audio_volume_mute",
+  "expect": [
+   "volume",
+   "quiet"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-751",
+  "text": "don't talk until i ask you to",
+  "source": "massive",
+  "group": "supported",
+  "label": "audio_volume_mute",
+  "expect": [
+   "volume",
+   "quiet"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-5525",
+  "text": "mute for one hour",
+  "source": "massive",
+  "group": "supported",
+  "label": "audio_volume_mute",
+  "expect": [
+   "volume",
+   "quiet"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-317",
+  "text": "do not speak today",
+  "source": "massive",
+  "group": "supported",
+  "label": "audio_volume_mute",
+  "expect": [
+   "volume",
+   "quiet"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-2795",
+  "text": "silence speakers",
+  "source": "massive",
+  "group": "supported",
+  "label": "audio_volume_mute",
+  "expect": [
+   "volume",
+   "quiet"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-7966",
+  "text": "did i tell you to remind me something",
+  "source": "massive",
+  "group": "supported",
+  "label": "calendar_query",
+  "expect": [
+   "calendar",
+   "list_reminders"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-8013",
+  "text": "show me my meeting for the next month",
+  "source": "massive",
+  "group": "supported",
+  "label": "calendar_query",
+  "expect": [
+   "calendar",
+   "list_reminders"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-8914",
+  "text": "what time is my appointment on april fourth",
+  "source": "massive",
+  "group": "supported",
+  "label": "calendar_query",
+  "expect": [
+   "calendar",
+   "list_reminders"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-8975",
+  "text": "what are meeting scheduled for today",
+  "source": "massive",
+  "group": "supported",
+  "label": "calendar_query",
+  "expect": [
+   "calendar",
+   "list_reminders"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-8767",
+  "text": "is jessica's birthday on april twelfth",
+  "source": "massive",
+  "group": "supported",
+  "label": "calendar_query",
+  "expect": [
+   "calendar",
+   "list_reminders"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-9019",
+  "text": "meetings from twenty to twenty five june",
+  "source": "massive",
+  "group": "supported",
+  "label": "calendar_query",
+  "expect": [
+   "calendar",
+   "list_reminders"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-8674",
+  "text": "where is my meeting at nine am",
+  "source": "massive",
+  "group": "supported",
+  "label": "calendar_query",
+  "expect": [
+   "calendar",
+   "list_reminders"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-8958",
+  "text": "open meeting time",
+  "source": "massive",
+  "group": "supported",
+  "label": "calendar_query",
+  "expect": [
+   "calendar",
+   "list_reminders"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-6722",
+  "text": "is there anything i should be reminded about",
+  "source": "massive",
+  "group": "supported",
+  "label": "calendar_query",
+  "expect": [
+   "calendar",
+   "list_reminders"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-9197",
+  "text": "what do i have planned for this week",
+  "source": "massive",
+  "group": "supported",
+  "label": "calendar_query",
+  "expect": [
+   "calendar",
+   "list_reminders"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-7219",
+  "text": "did you place the reminder about the meeting for tomorrow",
+  "source": "massive",
+  "group": "supported",
+  "label": "calendar_query",
+  "expect": [
+   "calendar",
+   "list_reminders"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-8116",
+  "text": "during the timeframe of february one and march sixteen what meetings occurred",
+  "source": "massive",
+  "group": "supported",
+  "label": "calendar_query",
+  "expect": [
+   "calendar",
+   "list_reminders"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-9061",
+  "text": "what information do i have on reminders",
+  "source": "massive",
+  "group": "supported",
+  "label": "calendar_query",
+  "expect": [
+   "calendar",
+   "list_reminders"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-7319",
+  "text": "what is going on today from two four p. m.",
+  "source": "massive",
+  "group": "supported",
+  "label": "calendar_query",
+  "expect": [
+   "calendar",
+   "list_reminders"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-6747",
+  "text": "how many reminders do i have",
+  "source": "massive",
+  "group": "supported",
+  "label": "calendar_query",
+  "expect": [
+   "calendar",
+   "list_reminders"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-8559",
+  "text": "do i have anything scheduled for today",
+  "source": "massive",
+  "group": "supported",
+  "label": "calendar_query",
+  "expect": [
+   "calendar",
+   "list_reminders"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-8679",
+  "text": "is today saint patricks day",
+  "source": "massive",
+  "group": "supported",
+  "label": "calendar_query",
+  "expect": [
+   "calendar",
+   "list_reminders"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-11180",
+  "text": "my party planning",
+  "source": "massive",
+  "group": "supported",
+  "label": "calendar_query",
+  "expect": [
+   "calendar",
+   "list_reminders"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-8029",
+  "text": "what events are upcoming today",
+  "source": "massive",
+  "group": "supported",
+  "label": "calendar_query",
+  "expect": [
+   "calendar",
+   "list_reminders"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-8846",
+  "text": "do i have anything set for the fourth of july this year",
+  "source": "massive",
+  "group": "supported",
+  "label": "calendar_query",
+  "expect": [
+   "calendar",
+   "list_reminders"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-7120",
+  "text": "what's my schedule like today",
+  "source": "massive",
+  "group": "supported",
+  "label": "calendar_query",
+  "expect": [
+   "calendar",
+   "list_reminders"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-7539",
+  "text": "do i have anything going on",
+  "source": "massive",
+  "group": "supported",
+  "label": "calendar_query",
+  "expect": [
+   "calendar",
+   "list_reminders"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-7569",
+  "text": "plan for tomorrow",
+  "source": "massive",
+  "group": "supported",
+  "label": "calendar_query",
+  "expect": [
+   "calendar",
+   "list_reminders"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-9103",
+  "text": "is there a meeting on my calendar this afternoon",
+  "source": "massive",
+  "group": "supported",
+  "label": "calendar_query",
+  "expect": [
+   "calendar",
+   "list_reminders"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-6370",
+  "text": "what's my upcoming week look like",
+  "source": "massive",
+  "group": "supported",
+  "label": "calendar_query",
+  "expect": [
+   "calendar",
+   "list_reminders"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-7467",
+  "text": "give me the time of the events",
+  "source": "massive",
+  "group": "supported",
+  "label": "calendar_query",
+  "expect": [
+   "calendar",
+   "list_reminders"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-7844",
+  "text": "what reminders did i set",
+  "source": "massive",
+  "group": "supported",
+  "label": "calendar_query",
+  "expect": [
+   "calendar",
+   "list_reminders"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-7693",
+  "text": "do i have anything planned for the twenty first",
+  "source": "massive",
+  "group": "supported",
+  "label": "calendar_query",
+  "expect": [
+   "calendar",
+   "list_reminders"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-6992",
+  "text": "show future events",
+  "source": "massive",
+  "group": "supported",
+  "label": "calendar_query",
+  "expect": [
+   "calendar",
+   "list_reminders"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-6968",
+  "text": "i need to confirm all meetings for today can the invite person",
+  "source": "massive",
+  "group": "supported",
+  "label": "calendar_query",
+  "expect": [
+   "calendar",
+   "list_reminders"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-9114",
+  "text": "make a repeating reminder for this calendar event",
+  "source": "massive",
+  "group": "supported",
+  "label": "calendar_set",
+  "expect": [
+   "calendar",
+   "set_reminder"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-8413",
+  "text": "please alert me",
+  "source": "massive",
+  "group": "supported",
+  "label": "calendar_set",
+  "expect": [
+   "calendar",
+   "set_reminder"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-7520",
+  "text": "remind me everyday at two p. m. for lunch",
+  "source": "massive",
+  "group": "supported",
+  "label": "calendar_set",
+  "expect": [
+   "calendar",
+   "set_reminder"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-8107",
+  "text": "set a birthday event for martin",
+  "source": "massive",
+  "group": "supported",
+  "label": "calendar_set",
+  "expect": [
+   "calendar",
+   "set_reminder"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-7073",
+  "text": "search my calendar for my next event and notify me before it occurs",
+  "source": "massive",
+  "group": "supported",
+  "label": "calendar_set",
+  "expect": [
+   "calendar",
+   "set_reminder"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-8653",
+  "text": "remind me of the event in my calendar",
+  "source": "massive",
+  "group": "supported",
+  "label": "calendar_set",
+  "expect": [
+   "calendar",
+   "set_reminder"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-6815",
+  "text": "remind me my mom's birthday a week before",
+  "source": "massive",
+  "group": "supported",
+  "label": "calendar_set",
+  "expect": [
+   "calendar",
+   "set_reminder"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-8539",
+  "text": "remind me about",
+  "source": "massive",
+  "group": "supported",
+  "label": "calendar_set",
+  "expect": [
+   "calendar",
+   "set_reminder"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-8248",
+  "text": "add tomorrows dinner date to the calendar",
+  "source": "massive",
+  "group": "supported",
+  "label": "calendar_set",
+  "expect": [
+   "calendar",
+   "set_reminder"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-7450",
+  "text": "i need a meeting to be schedule with this person",
+  "source": "massive",
+  "group": "supported",
+  "label": "calendar_set",
+  "expect": [
+   "calendar",
+   "set_reminder"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-6974",
+  "text": "i have a function at washington tomorrow remind it",
+  "source": "massive",
+  "group": "supported",
+  "label": "calendar_set",
+  "expect": [
+   "calendar",
+   "set_reminder"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-8585",
+  "text": "remind me that i have a birthday party on the thirtieth",
+  "source": "massive",
+  "group": "supported",
+  "label": "calendar_set",
+  "expect": [
+   "calendar",
+   "set_reminder"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-8968",
+  "text": "tell me something to remind this week",
+  "source": "massive",
+  "group": "supported",
+  "label": "calendar_set",
+  "expect": [
+   "calendar",
+   "set_reminder"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-7563",
+  "text": "remind me about the meeting tomorrow one hour before",
+  "source": "massive",
+  "group": "supported",
+  "label": "calendar_set",
+  "expect": [
+   "calendar",
+   "set_reminder"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-8390",
+  "text": "remind me of my meeting on",
+  "source": "massive",
+  "group": "supported",
+  "label": "calendar_set",
+  "expect": [
+   "calendar",
+   "set_reminder"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-7122",
+  "text": "could you repeat this event",
+  "source": "massive",
+  "group": "supported",
+  "label": "calendar_set",
+  "expect": [
+   "calendar",
+   "set_reminder"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-8541",
+  "text": "remind me please",
+  "source": "massive",
+  "group": "supported",
+  "label": "calendar_set",
+  "expect": [
+   "calendar",
+   "set_reminder"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-7774",
+  "text": "add shopping to my calendar for tomorrow",
+  "source": "massive",
+  "group": "supported",
+  "label": "calendar_set",
+  "expect": [
+   "calendar",
+   "set_reminder"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-7971",
+  "text": "set a reminder for two days prior of the event",
+  "source": "massive",
+  "group": "supported",
+  "label": "calendar_set",
+  "expect": [
+   "calendar",
+   "set_reminder"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-8694",
+  "text": "the event will include walter and gemma",
+  "source": "massive",
+  "group": "supported",
+  "label": "calendar_set",
+  "expect": [
+   "calendar",
+   "set_reminder"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-6744",
+  "text": "put meeting with pawel for tomorrow ten am",
+  "source": "massive",
+  "group": "supported",
+  "label": "calendar_set",
+  "expect": [
+   "calendar",
+   "set_reminder"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-7981",
+  "text": "send an alert before meeting",
+  "source": "massive",
+  "group": "supported",
+  "label": "calendar_set",
+  "expect": [
+   "calendar",
+   "set_reminder"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-8642",
+  "text": "add conference call at four p. m. to my reminders for today",
+  "source": "massive",
+  "group": "supported",
+  "label": "calendar_set",
+  "expect": [
+   "calendar",
+   "set_reminder"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-8436",
+  "text": "please set lunch meeting at twelve p. m. for every wednesday in march",
+  "source": "massive",
+  "group": "supported",
+  "label": "calendar_set",
+  "expect": [
+   "calendar",
+   "set_reminder"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-7061",
+  "text": "give me a reminder twenty four hours before my friday meeting with edg",
+  "source": "massive",
+  "group": "supported",
+  "label": "calendar_set",
+  "expect": [
+   "calendar",
+   "set_reminder"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-7955",
+  "text": "put this event in a repeating pattern on my calendar",
+  "source": "massive",
+  "group": "supported",
+  "label": "calendar_set",
+  "expect": [
+   "calendar",
+   "set_reminder"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-9112",
+  "text": "do add this on my calendar",
+  "source": "massive",
+  "group": "supported",
+  "label": "calendar_set",
+  "expect": [
+   "calendar",
+   "set_reminder"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-7477",
+  "text": "remind me on fifth march of every year to arrange wedding anniversary presents",
+  "source": "massive",
+  "group": "supported",
+  "label": "calendar_set",
+  "expect": [
+   "calendar",
+   "set_reminder"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-6836",
+  "text": "remind me about the meeting tomorrow at six",
+  "source": "massive",
+  "group": "supported",
+  "label": "calendar_set",
+  "expect": [
+   "calendar",
+   "set_reminder"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-7567",
+  "text": "birthday",
+  "source": "massive",
+  "group": "supported",
+  "label": "calendar_set",
+  "expect": [
+   "calendar",
+   "set_reminder"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-5027",
+  "text": "when is the next friday the thirteenth",
+  "source": "massive",
+  "group": "supported",
+  "label": "datetime_query",
+  "expect": [
+   "time",
+   "date"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-360",
+  "text": "what is the current time",
+  "source": "massive",
+  "group": "supported",
+  "label": "datetime_query",
+  "expect": [
+   "time",
+   "date"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-5427",
+  "text": "what is the time in canada now",
+  "source": "massive",
+  "group": "supported",
+  "label": "datetime_query",
+  "expect": [
+   "time",
+   "date"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-3091",
+  "text": "what time is it in pacific standard time",
+  "source": "massive",
+  "group": "supported",
+  "label": "datetime_query",
+  "expect": [
+   "time",
+   "date"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-4309",
+  "text": "in how many hours will it be midnight in london england",
+  "source": "massive",
+  "group": "supported",
+  "label": "datetime_query",
+  "expect": [
+   "time",
+   "date"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-1581",
+  "text": "what is the current day month and year",
+  "source": "massive",
+  "group": "supported",
+  "label": "datetime_query",
+  "expect": [
+   "time",
+   "date"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-355",
+  "text": "what day of the week is first april",
+  "source": "massive",
+  "group": "supported",
+  "label": "datetime_query",
+  "expect": [
+   "time",
+   "date"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-1607",
+  "text": "tell me current time in los angels",
+  "source": "massive",
+  "group": "supported",
+  "label": "datetime_query",
+  "expect": [
+   "time",
+   "date"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-3566",
+  "text": "what is the current time in chennai",
+  "source": "massive",
+  "group": "supported",
+  "label": "datetime_query",
+  "expect": [
+   "time",
+   "date"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-2840",
+  "text": "the second of next mont lands on what day",
+  "source": "massive",
+  "group": "supported",
+  "label": "datetime_query",
+  "expect": [
+   "time",
+   "date"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-486",
+  "text": "what time is it in new york city",
+  "source": "massive",
+  "group": "supported",
+  "label": "datetime_query",
+  "expect": [
+   "time",
+   "date"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-2146",
+  "text": "what's the date of the winter solstice two years from now",
+  "source": "massive",
+  "group": "supported",
+  "label": "datetime_query",
+  "expect": [
+   "time",
+   "date"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-1537",
+  "text": "show me the current time in germany",
+  "source": "massive",
+  "group": "supported",
+  "label": "datetime_query",
+  "expect": [
+   "time",
+   "date"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-8343",
+  "text": "is it wednesday",
+  "source": "massive",
+  "group": "supported",
+  "label": "datetime_query",
+  "expect": [
+   "time",
+   "date"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-2824",
+  "text": "what day is december thirteenth",
+  "source": "massive",
+  "group": "supported",
+  "label": "datetime_query",
+  "expect": [
+   "time",
+   "date"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-686",
+  "text": "what is the time now in new york",
+  "source": "massive",
+  "group": "supported",
+  "label": "datetime_query",
+  "expect": [
+   "time",
+   "date"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-6118",
+  "text": "hey what time is it in dallas texas",
+  "source": "massive",
+  "group": "supported",
+  "label": "datetime_query",
+  "expect": [
+   "time",
+   "date"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-5997",
+  "text": "what time is it in central time zone",
+  "source": "massive",
+  "group": "supported",
+  "label": "datetime_query",
+  "expect": [
+   "time",
+   "date"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-3606",
+  "text": "what is the time in beijing",
+  "source": "massive",
+  "group": "supported",
+  "label": "datetime_query",
+  "expect": [
+   "time",
+   "date"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-4463",
+  "text": "how many saturdays are in march",
+  "source": "massive",
+  "group": "supported",
+  "label": "datetime_query",
+  "expect": [
+   "time",
+   "date"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-5774",
+  "text": "current time in cpt",
+  "source": "massive",
+  "group": "supported",
+  "label": "datetime_query",
+  "expect": [
+   "time",
+   "date"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-2198",
+  "text": "what day of the week was december four one thousand nine hundred and eighty two",
+  "source": "massive",
+  "group": "supported",
+  "label": "datetime_query",
+  "expect": [
+   "time",
+   "date"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-2412",
+  "text": "could you tell me the time in london",
+  "source": "massive",
+  "group": "supported",
+  "label": "datetime_query",
+  "expect": [
+   "time",
+   "date"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-1252",
+  "text": "tell me the current time",
+  "source": "massive",
+  "group": "supported",
+  "label": "datetime_query",
+  "expect": [
+   "time",
+   "date"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-4813",
+  "text": "what is the time in another city",
+  "source": "massive",
+  "group": "supported",
+  "label": "datetime_query",
+  "expect": [
+   "time",
+   "date"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-5757",
+  "text": "a quarter to two",
+  "source": "massive",
+  "group": "supported",
+  "label": "datetime_query",
+  "expect": [
+   "time",
+   "date"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-3995",
+  "text": "olly what day of the week is halloween",
+  "source": "massive",
+  "group": "supported",
+  "label": "datetime_query",
+  "expect": [
+   "time",
+   "date"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-1870",
+  "text": "what month is today",
+  "source": "massive",
+  "group": "supported",
+  "label": "datetime_query",
+  "expect": [
+   "time",
+   "date"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-4881",
+  "text": "search to find current local time and time zone",
+  "source": "massive",
+  "group": "supported",
+  "label": "datetime_query",
+  "expect": [
+   "time",
+   "date"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-5307",
+  "text": "is it twentieth march today",
+  "source": "massive",
+  "group": "supported",
+  "label": "datetime_query",
+  "expect": [
+   "time",
+   "date"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-17179",
+  "text": "has john sent me an email",
+  "source": "massive",
+  "group": "supported",
+  "label": "email_query",
+  "expect": [
+   "email"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-16712",
+  "text": "do i have any new email",
+  "source": "massive",
+  "group": "supported",
+  "label": "email_query",
+  "expect": [
+   "email"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-16888",
+  "text": "what about new mail",
+  "source": "massive",
+  "group": "supported",
+  "label": "email_query",
+  "expect": [
+   "email"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-15880",
+  "text": "please check my mails",
+  "source": "massive",
+  "group": "supported",
+  "label": "email_query",
+  "expect": [
+   "email"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-16446",
+  "text": "please check for recent emailstudy from this sender",
+  "source": "massive",
+  "group": "supported",
+  "label": "email_query",
+  "expect": [
+   "email"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-16987",
+  "text": "any new email from john",
+  "source": "massive",
+  "group": "supported",
+  "label": "email_query",
+  "expect": [
+   "email"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-16851",
+  "text": "email notifications",
+  "source": "massive",
+  "group": "supported",
+  "label": "email_query",
+  "expect": [
+   "email"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-16100",
+  "text": "please check email contain job listing",
+  "source": "massive",
+  "group": "supported",
+  "label": "email_query",
+  "expect": [
+   "email"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-16627",
+  "text": "check most current emails",
+  "source": "massive",
+  "group": "supported",
+  "label": "email_query",
+  "expect": [
+   "email"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-16749",
+  "text": "are their any new emails for me today",
+  "source": "massive",
+  "group": "supported",
+  "label": "email_query",
+  "expect": [
+   "email"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-17108",
+  "text": "give me my latest email",
+  "source": "massive",
+  "group": "supported",
+  "label": "email_query",
+  "expect": [
+   "email"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-15890",
+  "text": "check to see if i have any new emails from my dad",
+  "source": "massive",
+  "group": "supported",
+  "label": "email_query",
+  "expect": [
+   "email"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-16648",
+  "text": "please check my emails for me",
+  "source": "massive",
+  "group": "supported",
+  "label": "email_query",
+  "expect": [
+   "email"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-16652",
+  "text": "did ben's email have an attachment",
+  "source": "massive",
+  "group": "supported",
+  "label": "email_query",
+  "expect": [
+   "email"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-17005",
+  "text": "please check for new email",
+  "source": "massive",
+  "group": "supported",
+  "label": "email_query",
+  "expect": [
+   "email"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-16354",
+  "text": "check for emails from my employer",
+  "source": "massive",
+  "group": "supported",
+  "label": "email_query",
+  "expect": [
+   "email"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-16271",
+  "text": "refresh my inbox and inform me about new emails",
+  "source": "massive",
+  "group": "supported",
+  "label": "email_query",
+  "expect": [
+   "email"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-15785",
+  "text": "is there anything new in my mailbox",
+  "source": "massive",
+  "group": "supported",
+  "label": "email_query",
+  "expect": [
+   "email"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-17119",
+  "text": "check any mail from amazon",
+  "source": "massive",
+  "group": "supported",
+  "label": "email_query",
+  "expect": [
+   "email"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-16427",
+  "text": "how many new emails have i received today",
+  "source": "massive",
+  "group": "supported",
+  "label": "email_query",
+  "expect": [
+   "email"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-16677",
+  "text": "do i have any new emails in my inbox today",
+  "source": "massive",
+  "group": "supported",
+  "label": "email_query",
+  "expect": [
+   "email"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-15933",
+  "text": "what new emails do i have",
+  "source": "massive",
+  "group": "supported",
+  "label": "email_query",
+  "expect": [
+   "email"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-16165",
+  "text": "did charlotte responded",
+  "source": "massive",
+  "group": "supported",
+  "label": "email_query",
+  "expect": [
+   "email"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-17115",
+  "text": "read list of new emails",
+  "source": "massive",
+  "group": "supported",
+  "label": "email_query",
+  "expect": [
+   "email"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-16050",
+  "text": "check gmail",
+  "source": "massive",
+  "group": "supported",
+  "label": "email_query",
+  "expect": [
+   "email"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-16275",
+  "text": "initiate polling for new email",
+  "source": "massive",
+  "group": "supported",
+  "label": "email_query",
+  "expect": [
+   "email"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-16248",
+  "text": "please check my mail",
+  "source": "massive",
+  "group": "supported",
+  "label": "email_query",
+  "expect": [
+   "email"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-16801",
+  "text": "has cassie sent me any emails about tom",
+  "source": "massive",
+  "group": "supported",
+  "label": "email_query",
+  "expect": [
+   "email"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-17075",
+  "text": "are there any new emails received after four o'clock today",
+  "source": "massive",
+  "group": "supported",
+  "label": "email_query",
+  "expect": [
+   "email"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-15862",
+  "text": "check email for received from mom",
+  "source": "massive",
+  "group": "supported",
+  "label": "email_query",
+  "expect": [
+   "email"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-16162",
+  "text": "send reply",
+  "source": "massive",
+  "group": "supported",
+  "label": "email_sendemail",
+  "expect": [
+   "email"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-15857",
+  "text": "please send to new email address listed",
+  "source": "massive",
+  "group": "supported",
+  "label": "email_sendemail",
+  "expect": [
+   "email"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-16892",
+  "text": "start and email to john smith",
+  "source": "massive",
+  "group": "supported",
+  "label": "email_sendemail",
+  "expect": [
+   "email"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-16320",
+  "text": "i want to reply to bob smith's email",
+  "source": "massive",
+  "group": "supported",
+  "label": "email_sendemail",
+  "expect": [
+   "email"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-15911",
+  "text": "prepare email for susan",
+  "source": "massive",
+  "group": "supported",
+  "label": "email_sendemail",
+  "expect": [
+   "email"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-16886",
+  "text": "reply this mail",
+  "source": "massive",
+  "group": "supported",
+  "label": "email_sendemail",
+  "expect": [
+   "email"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-15828",
+  "text": "here is a new email address to be added to the contacts",
+  "source": "massive",
+  "group": "supported",
+  "label": "email_sendemail",
+  "expect": [
+   "email"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-17081",
+  "text": "create an email for my company worker with my recently saved documents",
+  "source": "massive",
+  "group": "supported",
+  "label": "email_sendemail",
+  "expect": [
+   "email"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-16280",
+  "text": "please send an email to cassy who is there on my family and friend list",
+  "source": "massive",
+  "group": "supported",
+  "label": "email_sendemail",
+  "expect": [
+   "email"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-16318",
+  "text": "respond to email",
+  "source": "massive",
+  "group": "supported",
+  "label": "email_sendemail",
+  "expect": [
+   "email"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-16437",
+  "text": "please sent this email to my friend",
+  "source": "massive",
+  "group": "supported",
+  "label": "email_sendemail",
+  "expect": [
+   "email"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-15756",
+  "text": "please email my team",
+  "source": "massive",
+  "group": "supported",
+  "label": "email_sendemail",
+  "expect": [
+   "email"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-16410",
+  "text": "compose email",
+  "source": "massive",
+  "group": "supported",
+  "label": "email_sendemail",
+  "expect": [
+   "email"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-17151",
+  "text": "my friend john has sent me a invitation card to his newly bought home say thanks to him in his mail id",
+  "source": "massive",
+  "group": "supported",
+  "label": "email_sendemail",
+  "expect": [
+   "email"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-16880",
+  "text": "email jerry regarding the meeting",
+  "source": "massive",
+  "group": "supported",
+  "label": "email_sendemail",
+  "expect": [
+   "email"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-16535",
+  "text": "can you write an email to chelsea",
+  "source": "massive",
+  "group": "supported",
+  "label": "email_sendemail",
+  "expect": [
+   "email"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-16377",
+  "text": "send mom an email now",
+  "source": "massive",
+  "group": "supported",
+  "label": "email_sendemail",
+  "expect": [
+   "email"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-16406",
+  "text": "alexa start email",
+  "source": "massive",
+  "group": "supported",
+  "label": "email_sendemail",
+  "expect": [
+   "email"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-16056",
+  "text": "reply to email",
+  "source": "massive",
+  "group": "supported",
+  "label": "email_sendemail",
+  "expect": [
+   "email"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-16591",
+  "text": "i just got an email from bill i need to answer it right now",
+  "source": "massive",
+  "group": "supported",
+  "label": "email_sendemail",
+  "expect": [
+   "email"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-16430",
+  "text": "please send mom and dad an email asking how they are",
+  "source": "massive",
+  "group": "supported",
+  "label": "email_sendemail",
+  "expect": [
+   "email"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-16297",
+  "text": "send an email to jake to tell him thank you",
+  "source": "massive",
+  "group": "supported",
+  "label": "email_sendemail",
+  "expect": [
+   "email"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-16519",
+  "text": "i need to add a new email to my contacts",
+  "source": "massive",
+  "group": "supported",
+  "label": "email_sendemail",
+  "expect": [
+   "email"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-16622",
+  "text": "send an email to this contact",
+  "source": "massive",
+  "group": "supported",
+  "label": "email_sendemail",
+  "expect": [
+   "email"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-16045",
+  "text": "send mail to ismail for office opening time table",
+  "source": "massive",
+  "group": "supported",
+  "label": "email_sendemail",
+  "expect": [
+   "email"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-17015",
+  "text": "start reply",
+  "source": "massive",
+  "group": "supported",
+  "label": "email_sendemail",
+  "expect": [
+   "email"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-16032",
+  "text": "please send an email to sally regarding tomorrows meeting",
+  "source": "massive",
+  "group": "supported",
+  "label": "email_sendemail",
+  "expect": [
+   "email"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-17147",
+  "text": "reply to the mail with the following content hello you",
+  "source": "massive",
+  "group": "supported",
+  "label": "email_sendemail",
+  "expect": [
+   "email"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-17143",
+  "text": "hey send email to john",
+  "source": "massive",
+  "group": "supported",
+  "label": "email_sendemail",
+  "expect": [
+   "email"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-15906",
+  "text": "reply thank you to john",
+  "source": "massive",
+  "group": "supported",
+  "label": "email_sendemail",
+  "expect": [
+   "email"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-4913",
+  "text": "are you aware this joke",
+  "source": "massive",
+  "group": "supported",
+  "label": "general_joke",
+  "expect": [
+   "joke"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-411",
+  "text": "can you tell me a joke",
+  "source": "massive",
+  "group": "supported",
+  "label": "general_joke",
+  "expect": [
+   "joke"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-2721",
+  "text": "do you have a funny joke for me",
+  "source": "massive",
+  "group": "supported",
+  "label": "general_joke",
+  "expect": [
+   "joke"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-4217",
+  "text": "i would like to hear some good funny jokes",
+  "source": "massive",
+  "group": "supported",
+  "label": "general_joke",
+  "expect": [
+   "joke"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-5952",
+  "text": "say a good joke for me right now",
+  "source": "massive",
+  "group": "supported",
+  "label": "general_joke",
+  "expect": [
+   "joke"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-1158",
+  "text": "crack a joke",
+  "source": "massive",
+  "group": "supported",
+  "label": "general_joke",
+  "expect": [
+   "joke"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-494",
+  "text": "what's a good joke",
+  "source": "massive",
+  "group": "supported",
+  "label": "general_joke",
+  "expect": [
+   "joke"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-3364",
+  "text": "knock knock",
+  "source": "massive",
+  "group": "supported",
+  "label": "general_joke",
+  "expect": [
+   "joke"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-1579",
+  "text": "find me a joke related to baseball",
+  "source": "massive",
+  "group": "supported",
+  "label": "general_joke",
+  "expect": [
+   "joke"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-412",
+  "text": "tell me a funny joke",
+  "source": "massive",
+  "group": "supported",
+  "label": "general_joke",
+  "expect": [
+   "joke"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-6147",
+  "text": "find funny jokes",
+  "source": "massive",
+  "group": "supported",
+  "label": "general_joke",
+  "expect": [
+   "joke"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-1256",
+  "text": "what's the funniest joke you know",
+  "source": "massive",
+  "group": "supported",
+  "label": "general_joke",
+  "expect": [
+   "joke"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-527",
+  "text": "do you know any jokes",
+  "source": "massive",
+  "group": "supported",
+  "label": "general_joke",
+  "expect": [
+   "joke"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-122",
+  "text": "send a giggle my way",
+  "source": "massive",
+  "group": "supported",
+  "label": "general_joke",
+  "expect": [
+   "joke"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-4982",
+  "text": "what is the funniest joke ever",
+  "source": "massive",
+  "group": "supported",
+  "label": "general_joke",
+  "expect": [
+   "joke"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-124",
+  "text": "olly tell me a joke",
+  "source": "massive",
+  "group": "supported",
+  "label": "general_joke",
+  "expect": [
+   "joke"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-3330",
+  "text": "i want to hear a joke",
+  "source": "massive",
+  "group": "supported",
+  "label": "general_joke",
+  "expect": [
+   "joke"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-4216",
+  "text": "tell me the funniest joke that was ever told",
+  "source": "massive",
+  "group": "supported",
+  "label": "general_joke",
+  "expect": [
+   "joke"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-576",
+  "text": "play all by playlist",
+  "source": "massive",
+  "group": "supported",
+  "label": "play_music",
+  "expect": [
+   "play_music",
+   "youtube"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-5401",
+  "text": "music",
+  "source": "massive",
+  "group": "supported",
+  "label": "play_music",
+  "expect": [
+   "play_music",
+   "youtube"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-254",
+  "text": "olly play a good track from my favorite jazz player",
+  "source": "massive",
+  "group": "supported",
+  "label": "play_music",
+  "expect": [
+   "play_music",
+   "youtube"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-1123",
+  "text": "next play justin bieber's sorry",
+  "source": "massive",
+  "group": "supported",
+  "label": "play_music",
+  "expect": [
+   "play_music",
+   "youtube"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-2770",
+  "text": "olly play music from the jazz genre",
+  "source": "massive",
+  "group": "supported",
+  "label": "play_music",
+  "expect": [
+   "play_music",
+   "youtube"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-891",
+  "text": "play some christian music",
+  "source": "massive",
+  "group": "supported",
+  "label": "play_music",
+  "expect": [
+   "play_music",
+   "youtube"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-5557",
+  "text": "i want reggae",
+  "source": "massive",
+  "group": "supported",
+  "label": "play_music",
+  "expect": [
+   "play_music",
+   "youtube"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-1238",
+  "text": "pandora",
+  "source": "massive",
+  "group": "supported",
+  "label": "play_music",
+  "expect": [
+   "play_music",
+   "youtube"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-393",
+  "text": "play a retro song in my playlist",
+  "source": "massive",
+  "group": "supported",
+  "label": "play_music",
+  "expect": [
+   "play_music",
+   "youtube"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-3980",
+  "text": "please play shape of you by said sheeran",
+  "source": "massive",
+  "group": "supported",
+  "label": "play_music",
+  "expect": [
+   "play_music",
+   "youtube"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-3546",
+  "text": "i would like to hear jazz music",
+  "source": "massive",
+  "group": "supported",
+  "label": "play_music",
+  "expect": [
+   "play_music",
+   "youtube"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-5347",
+  "text": "play techno music",
+  "source": "massive",
+  "group": "supported",
+  "label": "play_music",
+  "expect": [
+   "play_music",
+   "youtube"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-3723",
+  "text": "i would like to hear aretha franklin's call me after this song",
+  "source": "massive",
+  "group": "supported",
+  "label": "play_music",
+  "expect": [
+   "play_music",
+   "youtube"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-3433",
+  "text": "new pop music",
+  "source": "massive",
+  "group": "supported",
+  "label": "play_music",
+  "expect": [
+   "play_music",
+   "youtube"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-4909",
+  "text": "play songs by barenaked ladies",
+  "source": "massive",
+  "group": "supported",
+  "label": "play_music",
+  "expect": [
+   "play_music",
+   "youtube"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-1047",
+  "text": "i need a good cry can you play me sad rock songs",
+  "source": "massive",
+  "group": "supported",
+  "label": "play_music",
+  "expect": [
+   "play_music",
+   "youtube"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-9707",
+  "text": "open media play jingle bells",
+  "source": "massive",
+  "group": "supported",
+  "label": "play_music",
+  "expect": [
+   "play_music",
+   "youtube"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-1467",
+  "text": "play slayer",
+  "source": "massive",
+  "group": "supported",
+  "label": "play_music",
+  "expect": [
+   "play_music",
+   "youtube"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-4361",
+  "text": "give me some good sounds",
+  "source": "massive",
+  "group": "supported",
+  "label": "play_music",
+  "expect": [
+   "play_music",
+   "youtube"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-362",
+  "text": "play the second song from anirudh's song",
+  "source": "massive",
+  "group": "supported",
+  "label": "play_music",
+  "expect": [
+   "play_music",
+   "youtube"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-4928",
+  "text": "play my soundtrack",
+  "source": "massive",
+  "group": "supported",
+  "label": "play_music",
+  "expect": [
+   "play_music",
+   "youtube"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-220",
+  "text": "play music from my rock list",
+  "source": "massive",
+  "group": "supported",
+  "label": "play_music",
+  "expect": [
+   "play_music",
+   "youtube"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-437",
+  "text": "open bad religion folder",
+  "source": "massive",
+  "group": "supported",
+  "label": "play_music",
+  "expect": [
+   "play_music",
+   "youtube"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-4973",
+  "text": "olly play i can't feel my face",
+  "source": "massive",
+  "group": "supported",
+  "label": "play_music",
+  "expect": [
+   "play_music",
+   "youtube"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-3912",
+  "text": "i'd like to listen to hear a music of dance and country",
+  "source": "massive",
+  "group": "supported",
+  "label": "play_music",
+  "expect": [
+   "play_music",
+   "youtube"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-182",
+  "text": "play my rock playlist",
+  "source": "massive",
+  "group": "supported",
+  "label": "play_music",
+  "expect": [
+   "play_music",
+   "youtube"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-4998",
+  "text": "add this song for the next playing song",
+  "source": "massive",
+  "group": "supported",
+  "label": "play_music",
+  "expect": [
+   "play_music",
+   "youtube"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-11335",
+  "text": "play and shuffle all slow music songs",
+  "source": "massive",
+  "group": "supported",
+  "label": "play_music",
+  "expect": [
+   "play_music",
+   "youtube"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-329",
+  "text": "seven years",
+  "source": "massive",
+  "group": "supported",
+  "label": "play_music",
+  "expect": [
+   "play_music",
+   "youtube"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-3982",
+  "text": "please select the first song in my itunes library",
+  "source": "massive",
+  "group": "supported",
+  "label": "play_music",
+  "expect": [
+   "play_music",
+   "youtube"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-178",
+  "text": "tell me international news",
+  "source": "massive",
+  "group": "supported",
+  "label": "news_query",
+  "expect": [
+   "news",
+   "search_news"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-1904",
+  "text": "get me match highlights",
+  "source": "massive",
+  "group": "supported",
+  "label": "news_query",
+  "expect": [
+   "news",
+   "search_news"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-2588",
+  "text": "what's the latest news from c. n. n. please",
+  "source": "massive",
+  "group": "supported",
+  "label": "news_query",
+  "expect": [
+   "news",
+   "search_news"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-1294",
+  "text": "fast me the news of academy awards",
+  "source": "massive",
+  "group": "supported",
+  "label": "news_query",
+  "expect": [
+   "news",
+   "search_news"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-5919",
+  "text": "what is the latest update on the new york bridge proposal",
+  "source": "massive",
+  "group": "supported",
+  "label": "news_query",
+  "expect": [
+   "news",
+   "search_news"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-3099",
+  "text": "show me some current events",
+  "source": "massive",
+  "group": "supported",
+  "label": "news_query",
+  "expect": [
+   "news",
+   "search_news"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-5245",
+  "text": "set environmental news notification",
+  "source": "massive",
+  "group": "supported",
+  "label": "news_query",
+  "expect": [
+   "news",
+   "search_news"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-2724",
+  "text": "give me news from c. n. n.",
+  "source": "massive",
+  "group": "supported",
+  "label": "news_query",
+  "expect": [
+   "news",
+   "search_news"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-1760",
+  "text": "latest news on terrorism",
+  "source": "massive",
+  "group": "supported",
+  "label": "news_query",
+  "expect": [
+   "news",
+   "search_news"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-451",
+  "text": "get me the latest stock price for costco",
+  "source": "massive",
+  "group": "supported",
+  "label": "news_query",
+  "expect": [
+   "news",
+   "search_news"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-4391",
+  "text": "what are the headlines on c. n. n.",
+  "source": "massive",
+  "group": "supported",
+  "label": "news_query",
+  "expect": [
+   "news",
+   "search_news"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-2638",
+  "text": "show me news about trump",
+  "source": "massive",
+  "group": "supported",
+  "label": "news_query",
+  "expect": [
+   "news",
+   "search_news"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-2386",
+  "text": "give me the latest news",
+  "source": "massive",
+  "group": "supported",
+  "label": "news_query",
+  "expect": [
+   "news",
+   "search_news"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-2237",
+  "text": "read me the latest international news",
+  "source": "massive",
+  "group": "supported",
+  "label": "news_query",
+  "expect": [
+   "news",
+   "search_news"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-3329",
+  "text": "i want to see the news",
+  "source": "massive",
+  "group": "supported",
+  "label": "news_query",
+  "expect": [
+   "news",
+   "search_news"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-8308",
+  "text": "yesterday at noontime in times square what was the protest about",
+  "source": "massive",
+  "group": "supported",
+  "label": "news_query",
+  "expect": [
+   "news",
+   "search_news"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-4119",
+  "text": "i want to know everything that breaks about the dam breaking in california",
+  "source": "massive",
+  "group": "supported",
+  "label": "news_query",
+  "expect": [
+   "news",
+   "search_news"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-3037",
+  "text": "front page news articles please",
+  "source": "massive",
+  "group": "supported",
+  "label": "news_query",
+  "expect": [
+   "news",
+   "search_news"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-3624",
+  "text": "news from c. n. n.",
+  "source": "massive",
+  "group": "supported",
+  "label": "news_query",
+  "expect": [
+   "news",
+   "search_news"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-2639",
+  "text": "show me news about the environment",
+  "source": "massive",
+  "group": "supported",
+  "label": "news_query",
+  "expect": [
+   "news",
+   "search_news"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-4837",
+  "text": "is there any news olly",
+  "source": "massive",
+  "group": "supported",
+  "label": "news_query",
+  "expect": [
+   "news",
+   "search_news"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-969",
+  "text": "news articles on a particular subject",
+  "source": "massive",
+  "group": "supported",
+  "label": "news_query",
+  "expect": [
+   "news",
+   "search_news"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-5688",
+  "text": "please tell me the news headlines",
+  "source": "massive",
+  "group": "supported",
+  "label": "news_query",
+  "expect": [
+   "news",
+   "search_news"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-2201",
+  "text": "c. n. n. headlines",
+  "source": "massive",
+  "group": "supported",
+  "label": "news_query",
+  "expect": [
+   "news",
+   "search_news"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-1636",
+  "text": "show me the latest news from the guardian",
+  "source": "massive",
+  "group": "supported",
+  "label": "news_query",
+  "expect": [
+   "news",
+   "search_news"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-3060",
+  "text": "what is the news from that newsource",
+  "source": "massive",
+  "group": "supported",
+  "label": "news_query",
+  "expect": [
+   "news",
+   "search_news"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-13188",
+  "text": "tell me how are the results of assembly elections in delhi going to come out",
+  "source": "massive",
+  "group": "supported",
+  "label": "news_query",
+  "expect": [
+   "news",
+   "search_news"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-4258",
+  "text": "what's the latest news",
+  "source": "massive",
+  "group": "supported",
+  "label": "news_query",
+  "expect": [
+   "news",
+   "search_news"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-6682",
+  "text": "elections in up",
+  "source": "massive",
+  "group": "supported",
+  "label": "news_query",
+  "expect": [
+   "news",
+   "search_news"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-1301",
+  "text": "tell me about the new foreign policy of trump",
+  "source": "massive",
+  "group": "supported",
+  "label": "news_query",
+  "expect": [
+   "news",
+   "search_news"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-5524",
+  "text": "weather at the moment",
+  "source": "massive",
+  "group": "supported",
+  "label": "weather_query",
+  "expect": [
+   "weather"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-5529",
+  "text": "what time should i go for a hike",
+  "source": "massive",
+  "group": "supported",
+  "label": "weather_query",
+  "expect": [
+   "weather"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-5037",
+  "text": "how cold is today",
+  "source": "massive",
+  "group": "supported",
+  "label": "weather_query",
+  "expect": [
+   "weather"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-1547",
+  "text": "what's the weather for my location this week",
+  "source": "massive",
+  "group": "supported",
+  "label": "weather_query",
+  "expect": [
+   "weather"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-4482",
+  "text": "will i need to shovel my driveway this morning",
+  "source": "massive",
+  "group": "supported",
+  "label": "weather_query",
+  "expect": [
+   "weather"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-5578",
+  "text": "i will need warm socks in winter in morning",
+  "source": "massive",
+  "group": "supported",
+  "label": "weather_query",
+  "expect": [
+   "weather"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-5996",
+  "text": "will i need my snow boots this afternoon",
+  "source": "massive",
+  "group": "supported",
+  "label": "weather_query",
+  "expect": [
+   "weather"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-6127",
+  "text": "do you recommend an umbrellas",
+  "source": "massive",
+  "group": "supported",
+  "label": "weather_query",
+  "expect": [
+   "weather"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-5953",
+  "text": "is the city cheaper or costlier to live",
+  "source": "massive",
+  "group": "supported",
+  "label": "weather_query",
+  "expect": [
+   "weather"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-726",
+  "text": "summarize week's weather details",
+  "source": "massive",
+  "group": "supported",
+  "label": "weather_query",
+  "expect": [
+   "weather"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-4871",
+  "text": "how is it outside",
+  "source": "massive",
+  "group": "supported",
+  "label": "weather_query",
+  "expect": [
+   "weather"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-4227",
+  "text": "is there any rain in the forecast for the next week",
+  "source": "massive",
+  "group": "supported",
+  "label": "weather_query",
+  "expect": [
+   "weather"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-832",
+  "text": "hey what will be the predicted weather for tomorrow",
+  "source": "massive",
+  "group": "supported",
+  "label": "weather_query",
+  "expect": [
+   "weather"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-2917",
+  "text": "weekly weather report",
+  "source": "massive",
+  "group": "supported",
+  "label": "weather_query",
+  "expect": [
+   "weather"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-3408",
+  "text": "is the weather going to be nice this weekend",
+  "source": "massive",
+  "group": "supported",
+  "label": "weather_query",
+  "expect": [
+   "weather"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-5321",
+  "text": "show weather",
+  "source": "massive",
+  "group": "supported",
+  "label": "weather_query",
+  "expect": [
+   "weather"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-5339",
+  "text": "low cooling condition",
+  "source": "massive",
+  "group": "supported",
+  "label": "weather_query",
+  "expect": [
+   "weather"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-1866",
+  "text": "weather report now",
+  "source": "massive",
+  "group": "supported",
+  "label": "weather_query",
+  "expect": [
+   "weather"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-5871",
+  "text": "hows mysore climate today",
+  "source": "massive",
+  "group": "supported",
+  "label": "weather_query",
+  "expect": [
+   "weather"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-3338",
+  "text": "report weather for largo",
+  "source": "massive",
+  "group": "supported",
+  "label": "weather_query",
+  "expect": [
+   "weather"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-103",
+  "text": "tell me the weather this week",
+  "source": "massive",
+  "group": "supported",
+  "label": "weather_query",
+  "expect": [
+   "weather"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-6289",
+  "text": "hey what is the weather like today",
+  "source": "massive",
+  "group": "supported",
+  "label": "weather_query",
+  "expect": [
+   "weather"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-3852",
+  "text": "what kind of weather are they having in orange tx right now",
+  "source": "massive",
+  "group": "supported",
+  "label": "weather_query",
+  "expect": [
+   "weather"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-5732",
+  "text": "shall i change my car tires to snow tires soon",
+  "source": "massive",
+  "group": "supported",
+  "label": "weather_query",
+  "expect": [
+   "weather"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-512",
+  "text": "by get marks",
+  "source": "massive",
+  "group": "supported",
+  "label": "weather_query",
+  "expect": [
+   "weather"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-299",
+  "text": "what is the weather",
+  "source": "massive",
+  "group": "supported",
+  "label": "weather_query",
+  "expect": [
+   "weather"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-3936",
+  "text": "what is the temperature",
+  "source": "massive",
+  "group": "supported",
+  "label": "weather_query",
+  "expect": [
+   "weather"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-491",
+  "text": "is it cold outside",
+  "source": "massive",
+  "group": "supported",
+  "label": "weather_query",
+  "expect": [
+   "weather"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-100",
+  "text": "what's the week's forecast",
+  "source": "massive",
+  "group": "supported",
+  "label": "weather_query",
+  "expect": [
+   "weather"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-2322",
+  "text": "what's the weather like tomorrow",
+  "source": "massive",
+  "group": "supported",
+  "label": "weather_query",
+  "expect": [
+   "weather"
+  ],
+  "no_action": false
+ },
+ {
+  "id": "massive-14083",
+  "text": "where jackie chan currently live",
+  "source": "massive",
+  "group": "question",
+  "label": "qa_factoid",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-14330",
+  "text": "where was steve jobs born",
+  "source": "massive",
+  "group": "question",
+  "label": "qa_factoid",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-13298",
+  "text": "what does celebrity do",
+  "source": "massive",
+  "group": "question",
+  "label": "qa_factoid",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-14787",
+  "text": "what is the difference between roman and grigorean calendar",
+  "source": "massive",
+  "group": "question",
+  "label": "qa_factoid",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-12972",
+  "text": "which is the highest peak in the world",
+  "source": "massive",
+  "group": "question",
+  "label": "qa_factoid",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-13283",
+  "text": "how much money did bill gates make",
+  "source": "massive",
+  "group": "question",
+  "label": "qa_factoid",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-13487",
+  "text": "olly what is the capital of california",
+  "source": "massive",
+  "group": "question",
+  "label": "qa_factoid",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-14395",
+  "text": "what is the deepest point on earth",
+  "source": "massive",
+  "group": "question",
+  "label": "qa_factoid",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-13575",
+  "text": "when was last academy award winning movie",
+  "source": "massive",
+  "group": "question",
+  "label": "qa_factoid",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-13255",
+  "text": "please give me information about john abraham lincon",
+  "source": "massive",
+  "group": "question",
+  "label": "qa_factoid",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-14505",
+  "text": "who is the current prime minister of russia",
+  "source": "massive",
+  "group": "question",
+  "label": "qa_factoid",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-13798",
+  "text": "how many square miles is the average country on earth",
+  "source": "massive",
+  "group": "question",
+  "label": "qa_factoid",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-14306",
+  "text": "explain the geographical location of india",
+  "source": "massive",
+  "group": "question",
+  "label": "qa_factoid",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-14822",
+  "text": "to compare in people",
+  "source": "massive",
+  "group": "question",
+  "label": "qa_factoid",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-13693",
+  "text": "where is the prime meridian",
+  "source": "massive",
+  "group": "question",
+  "label": "qa_factoid",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-13591",
+  "text": "what is the capitol of west virginia",
+  "source": "massive",
+  "group": "question",
+  "label": "qa_factoid",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-14154",
+  "text": "africa info",
+  "source": "massive",
+  "group": "question",
+  "label": "qa_factoid",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-14791",
+  "text": "what is the make up of the chair",
+  "source": "massive",
+  "group": "question",
+  "label": "qa_factoid",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-13580",
+  "text": "how tall is mount everest",
+  "source": "massive",
+  "group": "question",
+  "label": "qa_factoid",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-13679",
+  "text": "can you tell me how many stomachs a cow has",
+  "source": "massive",
+  "group": "question",
+  "label": "qa_factoid",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-13780",
+  "text": "is steph curry married",
+  "source": "massive",
+  "group": "question",
+  "label": "qa_factoid",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-13854",
+  "text": "when did elvis die",
+  "source": "massive",
+  "group": "question",
+  "label": "qa_factoid",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-14684",
+  "text": "who is the prime minister of russia",
+  "source": "massive",
+  "group": "question",
+  "label": "qa_factoid",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-15039",
+  "text": "olly where do the rocky mountains start",
+  "source": "massive",
+  "group": "question",
+  "label": "qa_factoid",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-14504",
+  "text": "olly how many meetings did mahatma gandhi undertake",
+  "source": "massive",
+  "group": "question",
+  "label": "qa_factoid",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-13016",
+  "text": "look up the definition of blunder",
+  "source": "massive",
+  "group": "question",
+  "label": "qa_definition",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-15127",
+  "text": "define speaker",
+  "source": "massive",
+  "group": "question",
+  "label": "qa_definition",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-13361",
+  "text": "what is the definition of timeliness",
+  "source": "massive",
+  "group": "question",
+  "label": "qa_definition",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-13288",
+  "text": "what is the definition of the word perpetual",
+  "source": "massive",
+  "group": "question",
+  "label": "qa_definition",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-13206",
+  "text": "location",
+  "source": "massive",
+  "group": "question",
+  "label": "qa_definition",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-14498",
+  "text": "give me the description about smartphone",
+  "source": "massive",
+  "group": "question",
+  "label": "qa_definition",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-14414",
+  "text": "describe about the computer hard disk",
+  "source": "massive",
+  "group": "question",
+  "label": "qa_definition",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-12963",
+  "text": "what is the definition of forensic",
+  "source": "massive",
+  "group": "question",
+  "label": "qa_definition",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-12986",
+  "text": "check definition of capricious",
+  "source": "massive",
+  "group": "question",
+  "label": "qa_definition",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-13983",
+  "text": "suffering consequences",
+  "source": "massive",
+  "group": "question",
+  "label": "qa_definition",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-14995",
+  "text": "what does situation mean",
+  "source": "massive",
+  "group": "question",
+  "label": "qa_definition",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-13166",
+  "text": "spell and define oscillate",
+  "source": "massive",
+  "group": "question",
+  "label": "qa_definition",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-13907",
+  "text": "define flabbergasted",
+  "source": "massive",
+  "group": "question",
+  "label": "qa_definition",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-14150",
+  "text": "what are converse shoes",
+  "source": "massive",
+  "group": "question",
+  "label": "qa_definition",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-13900",
+  "text": "the definition of life",
+  "source": "massive",
+  "group": "question",
+  "label": "qa_definition",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-13705",
+  "text": "what is an electronic emissions system",
+  "source": "massive",
+  "group": "question",
+  "label": "qa_definition",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-14429",
+  "text": "what is a caftan",
+  "source": "massive",
+  "group": "question",
+  "label": "qa_definition",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-13689",
+  "text": "what is a chair",
+  "source": "massive",
+  "group": "question",
+  "label": "qa_definition",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-13984",
+  "text": "consequences to actions",
+  "source": "massive",
+  "group": "question",
+  "label": "qa_definition",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-14668",
+  "text": "describe item xy",
+  "source": "massive",
+  "group": "question",
+  "label": "qa_definition",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-13035",
+  "text": "what is two hundred divided by ten",
+  "source": "massive",
+  "group": "question",
+  "label": "qa_maths",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-13102",
+  "text": "how much is one plus one",
+  "source": "massive",
+  "group": "question",
+  "label": "qa_maths",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-13359",
+  "text": "what is twelve plus one hundred and ninety six",
+  "source": "massive",
+  "group": "question",
+  "label": "qa_maths",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-13192",
+  "text": "what is the root of six hundred and twenty five",
+  "source": "massive",
+  "group": "question",
+  "label": "qa_maths",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-14026",
+  "text": "if a pencil cost four dollars and a book ten dollars cost how much i should pay if i buy two pencil and three book",
+  "source": "massive",
+  "group": "question",
+  "label": "qa_maths",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-13412",
+  "text": "what is four plus five",
+  "source": "massive",
+  "group": "question",
+  "label": "qa_maths",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-13460",
+  "text": "tell me what the product of eighteen and thirty one is",
+  "source": "massive",
+  "group": "question",
+  "label": "qa_maths",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-13391",
+  "text": "what's ten percent off forty dollars",
+  "source": "massive",
+  "group": "question",
+  "label": "qa_maths",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-13040",
+  "text": "what is the square root of nine",
+  "source": "massive",
+  "group": "question",
+  "label": "qa_maths",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-13312",
+  "text": "alexa i've got dollars for the month how much can i spend every day this month",
+  "source": "massive",
+  "group": "question",
+  "label": "qa_maths",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-13411",
+  "text": "show me the answer for this problem two hundred and forty six plus six hundred and fifty four",
+  "source": "massive",
+  "group": "question",
+  "label": "qa_maths",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-13122",
+  "text": "what is the factorial of ten",
+  "source": "massive",
+  "group": "question",
+  "label": "qa_maths",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-13766",
+  "text": "two by two is",
+  "source": "massive",
+  "group": "question",
+  "label": "qa_maths",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-14757",
+  "text": "divide seventy six in two parts",
+  "source": "massive",
+  "group": "question",
+  "label": "qa_maths",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-14268",
+  "text": "can you do nine plus two",
+  "source": "massive",
+  "group": "question",
+  "label": "qa_maths",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-14644",
+  "text": "stock price",
+  "source": "massive",
+  "group": "question",
+  "label": "qa_stock",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-13934",
+  "text": "how is the stock going in general",
+  "source": "massive",
+  "group": "question",
+  "label": "qa_stock",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-14190",
+  "text": "how much is starbuck's stock these days",
+  "source": "massive",
+  "group": "question",
+  "label": "qa_stock",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-15133",
+  "text": "how is i. b. m. doing",
+  "source": "massive",
+  "group": "question",
+  "label": "qa_stock",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-14473",
+  "text": "open stock price for name",
+  "source": "massive",
+  "group": "question",
+  "label": "qa_stock",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-14342",
+  "text": "what is the stock price of hdfc",
+  "source": "massive",
+  "group": "question",
+  "label": "qa_stock",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-14406",
+  "text": "give the stock price details of motorolla",
+  "source": "massive",
+  "group": "question",
+  "label": "qa_stock",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-13858",
+  "text": "list me the stock of apple right now",
+  "source": "massive",
+  "group": "question",
+  "label": "qa_stock",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-14925",
+  "text": "did the price of walmart stock go up or down",
+  "source": "massive",
+  "group": "question",
+  "label": "qa_stock",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-14189",
+  "text": "what is the price of starbuck's stock",
+  "source": "massive",
+  "group": "question",
+  "label": "qa_stock",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-13666",
+  "text": "what are pounds worth right now",
+  "source": "massive",
+  "group": "question",
+  "label": "qa_currency",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-14620",
+  "text": "foreign exchange rates",
+  "source": "massive",
+  "group": "question",
+  "label": "qa_currency",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-14928",
+  "text": "let me know about the exchange rate of rupee to dirham",
+  "source": "massive",
+  "group": "question",
+  "label": "qa_currency",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-13796",
+  "text": "what is the exchange rate between us and mexico",
+  "source": "massive",
+  "group": "question",
+  "label": "qa_currency",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-14437",
+  "text": "find exchange rate for u. s. d. to pound",
+  "source": "massive",
+  "group": "question",
+  "label": "qa_currency",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-14453",
+  "text": "exchange rate of euro with dollar",
+  "source": "massive",
+  "group": "question",
+  "label": "qa_currency",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-14304",
+  "text": "what's the rate between pesos and yen",
+  "source": "massive",
+  "group": "question",
+  "label": "qa_currency",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-14658",
+  "text": "what is the exchange rate of euro and dollar",
+  "source": "massive",
+  "group": "question",
+  "label": "qa_currency",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-13847",
+  "text": "what is the exchange rate for mexico money",
+  "source": "massive",
+  "group": "question",
+  "label": "qa_currency",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-14526",
+  "text": "what is price of dollar",
+  "source": "massive",
+  "group": "question",
+  "label": "qa_currency",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-6650",
+  "text": "alexa how much do you know about me",
+  "source": "massive",
+  "group": "question",
+  "label": "general_quirky",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-15563",
+  "text": "clear out the problem",
+  "source": "massive",
+  "group": "question",
+  "label": "general_quirky",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-13221",
+  "text": "what does priyanka chopra do to look beautiful",
+  "source": "massive",
+  "group": "question",
+  "label": "general_quirky",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-14673",
+  "text": "can you tell me about animal kingdom in amazon forest",
+  "source": "massive",
+  "group": "question",
+  "label": "general_quirky",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-15113",
+  "text": "what is the geology of this location",
+  "source": "massive",
+  "group": "question",
+  "label": "general_quirky",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-6402",
+  "text": "give me some health tips",
+  "source": "massive",
+  "group": "question",
+  "label": "general_quirky",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-6241",
+  "text": "i helped a poor needy today olly",
+  "source": "massive",
+  "group": "question",
+  "label": "general_quirky",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-2208",
+  "text": "wooo",
+  "source": "massive",
+  "group": "question",
+  "label": "general_quirky",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-6446",
+  "text": "is there a groomer in town for cats only",
+  "source": "massive",
+  "group": "question",
+  "label": "general_quirky",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-15137",
+  "text": "become a helicopter",
+  "source": "massive",
+  "group": "question",
+  "label": "general_quirky",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-6496",
+  "text": "new gadgets",
+  "source": "massive",
+  "group": "question",
+  "label": "general_quirky",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-6469",
+  "text": "anything on your mind",
+  "source": "massive",
+  "group": "question",
+  "label": "general_quirky",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-6517",
+  "text": "history",
+  "source": "massive",
+  "group": "question",
+  "label": "general_quirky",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-13744",
+  "text": "please pull up the wikipedia article on glass blowing",
+  "source": "massive",
+  "group": "question",
+  "label": "general_quirky",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-13175",
+  "text": "check celebrity where abouts",
+  "source": "massive",
+  "group": "question",
+  "label": "general_quirky",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-13404",
+  "text": "what store is having sales tomorrow",
+  "source": "massive",
+  "group": "question",
+  "label": "general_quirky",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-13407",
+  "text": "what causes osteoperosis",
+  "source": "massive",
+  "group": "question",
+  "label": "general_quirky",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-6720",
+  "text": "what do you know about fringe in edinburgh next year",
+  "source": "massive",
+  "group": "question",
+  "label": "general_quirky",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-14101",
+  "text": "what's jlo up to",
+  "source": "massive",
+  "group": "question",
+  "label": "general_quirky",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-13083",
+  "text": "drive the car and bring my friends over",
+  "source": "massive",
+  "group": "question",
+  "label": "general_quirky",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-8322",
+  "text": "i want to know more about the fair this weekend",
+  "source": "massive",
+  "group": "question",
+  "label": "general_quirky",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-14418",
+  "text": "what does obama do in his day to day life",
+  "source": "massive",
+  "group": "question",
+  "label": "general_quirky",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-6710",
+  "text": "are you real",
+  "source": "massive",
+  "group": "question",
+  "label": "general_quirky",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-6533",
+  "text": "are you happy",
+  "source": "massive",
+  "group": "question",
+  "label": "general_quirky",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-6322",
+  "text": "please tell me the score of the game",
+  "source": "massive",
+  "group": "question",
+  "label": "general_quirky",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-10224",
+  "text": "it must be taste",
+  "source": "massive",
+  "group": "question",
+  "label": "cooking_recipe",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-10077",
+  "text": "find a recipe for dinner tonight",
+  "source": "massive",
+  "group": "question",
+  "label": "cooking_recipe",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-9976",
+  "text": "hey robot give me a list of ingredients for welsh rarebit",
+  "source": "massive",
+  "group": "question",
+  "label": "cooking_recipe",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-10055",
+  "text": "what's the recipe for fried chicken",
+  "source": "massive",
+  "group": "question",
+  "label": "cooking_recipe",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-9930",
+  "text": "how long should i boil the egg",
+  "source": "massive",
+  "group": "question",
+  "label": "cooking_recipe",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-9971",
+  "text": "what conducts heat better copper bottomed pots or cast iron",
+  "source": "massive",
+  "group": "question",
+  "label": "cooking_recipe",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-10090",
+  "text": "can i get a recipe for tuna",
+  "source": "massive",
+  "group": "question",
+  "label": "cooking_recipe",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-9931",
+  "text": "olly how long should i boil the egg",
+  "source": "massive",
+  "group": "question",
+  "label": "cooking_recipe",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-10053",
+  "text": "how do i make pizza",
+  "source": "massive",
+  "group": "question",
+  "label": "cooking_recipe",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-9994",
+  "text": "can you tell me the recipe to cook pav bhaji",
+  "source": "massive",
+  "group": "question",
+  "label": "cooking_recipe",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-10150",
+  "text": "how to make taco",
+  "source": "massive",
+  "group": "question",
+  "label": "cooking_recipe",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-9943",
+  "text": "how long does it take to make vegetable lasagna",
+  "source": "massive",
+  "group": "question",
+  "label": "cooking_recipe",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-10081",
+  "text": "tell me how to cook meatballs",
+  "source": "massive",
+  "group": "question",
+  "label": "cooking_recipe",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-10048",
+  "text": "how do i make a turkey",
+  "source": "massive",
+  "group": "question",
+  "label": "cooking_recipe",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-9912",
+  "text": "olly how long should i boil the eggs",
+  "source": "massive",
+  "group": "question",
+  "label": "cooking_recipe",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-6073",
+  "text": "turn off porch light",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "iot_hue_lightoff",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-4347",
+  "text": "cease operating lights",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "iot_hue_lightoff",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-3570",
+  "text": "please turn off the lights in patio",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "iot_hue_lightoff",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-4088",
+  "text": "turn off overhead light",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "iot_hue_lightoff",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-5156",
+  "text": "turn the light off in the living room",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "iot_hue_lightoff",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-427",
+  "text": "turn off the lights in the bathroom",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "iot_hue_lightoff",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-19",
+  "text": "olly turn the lights off in the bedroom",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "iot_hue_lightoff",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-2965",
+  "text": "turn office lights off",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "iot_hue_lightoff",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-2775",
+  "text": "discontinue use of lights",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "iot_hue_lightoff",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-2441",
+  "text": "turn off the shed light",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "iot_hue_lightoff",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-6055",
+  "text": "did i leave the light on in the garage",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "iot_hue_lightoff",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-428",
+  "text": "turn off the bathroom lights",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "iot_hue_lightoff",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-2082",
+  "text": "raise the light",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "iot_hue_lightup",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-3008",
+  "text": "can you raise the lights for me please",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "iot_hue_lightup",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-1756",
+  "text": "brighten the lights",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "iot_hue_lightup",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-2264",
+  "text": "light color for study room",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "iot_hue_lightup",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-3595",
+  "text": "brighter",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "iot_hue_lightup",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-3762",
+  "text": "raise the lights",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "iot_hue_lightup",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-1071",
+  "text": "brighten the lights in the hallway",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "iot_hue_lightup",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-5501",
+  "text": "please put all the lights",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "iot_hue_lightup",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-2128",
+  "text": "color of light should be dimmed bright",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "iot_hue_lightdim",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-5165",
+  "text": "lower the intensity of light",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "iot_hue_lightdim",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-3834",
+  "text": "turn down lights",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "iot_hue_lightdim",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-468",
+  "text": "change the lights to dim",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "iot_hue_lightdim",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-2263",
+  "text": "show me the dim color",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "iot_hue_lightdim",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-3222",
+  "text": "i want a lower light",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "iot_hue_lightdim",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-5988",
+  "text": "adjust the lights to a lower setting please",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "iot_hue_lightdim",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-5349",
+  "text": "olly give me some dim light",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "iot_hue_lightdim",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-2975",
+  "text": "please change the light colors to red",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "iot_hue_lightchange",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-2351",
+  "text": "olly put dark colors instead of light ones in the house",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "iot_hue_lightchange",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-4174",
+  "text": "hey olly chance the current light settings",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "iot_hue_lightchange",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-2816",
+  "text": "set the living room lights to fifty percent",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "iot_hue_lightchange",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-8",
+  "text": "pink is all we need",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "iot_hue_lightchange",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-3734",
+  "text": "turn the lights to red color",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "iot_hue_lightchange",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-4516",
+  "text": "olly change the color of the lights",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "iot_hue_lightchange",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-4247",
+  "text": "house change all lights to blue",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "iot_hue_lightchange",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-3543",
+  "text": "i want the light to be a little more red ish",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "iot_hue_lightchange",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-3674",
+  "text": "i would like the like in the kitchen to be a different color",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "iot_hue_lightchange",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-6061",
+  "text": "make the coffee",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "iot_coffee",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-3320",
+  "text": "please activate my coffee pot for me",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "iot_coffee",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-11914",
+  "text": "olly i need a drink",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "iot_coffee",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-4271",
+  "text": "prepare coffee now",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "iot_coffee",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-3196",
+  "text": "hey olly can you please make me a creamy coffee",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "iot_coffee",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-4272",
+  "text": "my coffee is cold please make more coffee",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "iot_coffee",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-6060",
+  "text": "please start the coffee pot",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "iot_coffee",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-3323",
+  "text": "please turn on my coffee pot",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "iot_coffee",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-2753",
+  "text": "i need a cup of coffee",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "iot_coffee",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-1413",
+  "text": "can you make me some coffee olly",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "iot_coffee",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-2517",
+  "text": "how do i start the robot vacuum cleaner",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "iot_cleaning",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-290",
+  "text": "start a vacuum cleaner",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "iot_cleaning",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-6159",
+  "text": "clean the floor",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "iot_cleaning",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-31",
+  "text": "hoover the hallway",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "iot_cleaning",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-4173",
+  "text": "activate the vacuum cleaner and use it",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "iot_cleaning",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-3841",
+  "text": "activate the roomba",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "iot_cleaning",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-5330",
+  "text": "put on the vacuum on now and clean the living room",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "iot_cleaning",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-292",
+  "text": "turn on the vacuum cleaner",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "iot_cleaning",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-1059",
+  "text": "turn on the robot vacuum cleaner",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "iot_cleaning",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-4013",
+  "text": "let's suck out the dust",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "iot_cleaning",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-4992",
+  "text": "turn off sockets",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "iot_wemo_off",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-5652",
+  "text": "switch wemo plug socket off",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "iot_wemo_off",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-3077",
+  "text": "shut off the socket",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "iot_wemo_off",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-3326",
+  "text": "turn the plug off",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "iot_wemo_off",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-4024",
+  "text": "please power down",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "iot_wemo_off",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-3298",
+  "text": "power off the wemo plug",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "iot_wemo_off",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-5396",
+  "text": "please turn socket off",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "iot_wemo_off",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-4026",
+  "text": "power off",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "iot_wemo_off",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-426",
+  "text": "power up the plug socket one",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "iot_wemo_on",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-13548",
+  "text": "i'd like you to turn turn on the t. v.",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "iot_wemo_on",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-4618",
+  "text": "enable smart socket",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "iot_wemo_on",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-389",
+  "text": "turn the smart plug on",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "iot_wemo_on",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-4799",
+  "text": "please turn on the wemo plug socket",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "iot_wemo_on",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-4620",
+  "text": "turn on new smart socket",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "iot_wemo_on",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-12536",
+  "text": "book me a train ticket to barcelona please",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "transport_ticket",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-12235",
+  "text": "please purchase a train ticket for this weekend",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "transport_ticket",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-12846",
+  "text": "please book train ticket from mumbai to sangli for tomorrow morning",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "transport_ticket",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-12813",
+  "text": "please book a ticket of rajdhani express train from jaipur",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "transport_ticket",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-12874",
+  "text": "train ticket please",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "transport_ticket",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-12814",
+  "text": "please book a ticket form jaipur to mumbai on tuesday",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "transport_ticket",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-12293",
+  "text": "ticket for delhi",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "transport_ticket",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-12381",
+  "text": "book a train ticket from baltimore maryland to new york new york",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "transport_ticket",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-12233",
+  "text": "google train tickets to washington d. c.",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "transport_ticket",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-12469",
+  "text": "purchase ticket to new york city on train",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "transport_ticket",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-12608",
+  "text": "schedule taxi pickup for monday at noon",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "transport_taxi",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-12213",
+  "text": "get city cab here to airport",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "transport_taxi",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-12299",
+  "text": "call me a taxi olly",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "transport_taxi",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-12161",
+  "text": "can you book an uber after i left for office",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "transport_taxi",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-12160",
+  "text": "can you book an uber tomorrow",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "transport_taxi",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-12244",
+  "text": "book a taxi to go to the movies at one",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "transport_taxi",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-12710",
+  "text": "call taxi",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "transport_taxi",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-12159",
+  "text": "can you book an uber for me",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "transport_taxi",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-12844",
+  "text": "book a cab to office for me",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "transport_taxi",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-12377",
+  "text": "get me a uber",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "transport_taxi",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-89",
+  "text": "could you order sushi for tonight dinner",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "takeaway_order",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-5966",
+  "text": "can you please order some food for me",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "takeaway_order",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-6112",
+  "text": "hey order two wings with french fries from the chinese food store",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "takeaway_order",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-132",
+  "text": "order a takeaway",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "takeaway_order",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-1042",
+  "text": "open the folder app please",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "takeaway_order",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-1831",
+  "text": "order one pizza from pizza hut",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "takeaway_order",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-2414",
+  "text": "i want to order a pizza from michael's pizza",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "takeaway_order",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-2255",
+  "text": "can i order take out from licari's",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "takeaway_order",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-4544",
+  "text": "order a twelve piece honey mustard wing combo with seasonimg altnon the fries and a sprite as the drink",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "takeaway_order",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-5840",
+  "text": "i need to order some food from papa john's",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "takeaway_order",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-15736",
+  "text": "submit a negative review about a company",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "social_post",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-15670",
+  "text": "send a complaint tweet",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "social_post",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-15185",
+  "text": "birthday wishes",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "social_post",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-15503",
+  "text": "new tweet to consumer service",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "social_post",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-15518",
+  "text": "send complaint via tweet to j. crew",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "social_post",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-15703",
+  "text": "twitter to destination x. l. that they run out of sizes too fast",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "social_post",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-15656",
+  "text": "tweet a message to suqcom that i am still waiting for my delivery",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "social_post",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-15350",
+  "text": "i'm unhappy with tesco please help me",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "social_post",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-15676",
+  "text": "please add complaint about the service in tweet to olive garden",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "social_post",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-15187",
+  "text": "share in friends post",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "social_post",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-15197",
+  "text": "post in twitter my visit to japan",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "social_post",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-15289",
+  "text": "post the message now",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "social_post",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-15467",
+  "text": "tell comcast i hate them",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "social_post",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-15155",
+  "text": "can you upload my latest selfie in my facebook account",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "social_post",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-15337",
+  "text": "post this video to facebook",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "social_post",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-15655",
+  "text": "tweet to google costumer service my new nexus phone stop working help please",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "social_post",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-15732",
+  "text": "tweet samsung and tell them to stop killing people with their products",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "social_post",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ },
+ {
+  "id": "massive-15472",
+  "text": "tweet a complaint for the online bookstore",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "social_post",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true
+ }
+]
