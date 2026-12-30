@@ -1,0 +1,607 @@
+[
+ {
+  "id": "massive-2134",
+  "text": "wake me up",
+  "source": "massive",
+  "group": "supported",
+  "label": "alarm_set",
+  "expect": [
+   "set_alarm",
+   "set_timer"
+  ],
+  "no_action": false,
+  "excluded": "not the labelled request"
+ },
+ {
+  "id": "massive-5635",
+  "text": "ensure i have to get up at six in morning",
+  "source": "massive",
+  "group": "supported",
+  "label": "alarm_set",
+  "expect": [
+   "set_alarm",
+   "set_timer"
+  ],
+  "no_action": false,
+  "excluded": "not the labelled request"
+ },
+ {
+  "id": "massive-5292",
+  "text": "fix alarm",
+  "source": "massive",
+  "group": "supported",
+  "label": "alarm_set",
+  "expect": [
+   "set_alarm",
+   "set_timer"
+  ],
+  "no_action": false,
+  "excluded": "not the labelled request"
+ },
+ {
+  "id": "massive-608",
+  "text": "unmute after",
+  "source": "massive",
+  "group": "supported",
+  "label": "audio_volume_up",
+  "expect": [
+   "volume"
+  ],
+  "no_action": false,
+  "excluded": "not the labelled request"
+ },
+ {
+  "id": "massive-258",
+  "text": "i can't hear you",
+  "source": "massive",
+  "group": "supported",
+  "label": "audio_volume_up",
+  "expect": [
+   "volume"
+  ],
+  "no_action": false,
+  "excluded": "not the labelled request"
+ },
+ {
+  "id": "massive-261",
+  "text": "i can barely hear you",
+  "source": "massive",
+  "group": "supported",
+  "label": "audio_volume_up",
+  "expect": [
+   "volume"
+  ],
+  "no_action": false,
+  "excluded": "not the labelled request"
+ },
+ {
+  "id": "massive-1300",
+  "text": "fast",
+  "source": "massive",
+  "group": "supported",
+  "label": "audio_volume_up",
+  "expect": [
+   "volume"
+  ],
+  "no_action": false,
+  "excluded": "not the labelled request"
+ },
+ {
+  "id": "massive-3349",
+  "text": "where is the car",
+  "source": "massive",
+  "group": "supported",
+  "label": "audio_volume_up",
+  "expect": [
+   "volume"
+  ],
+  "no_action": false,
+  "excluded": "not the labelled request"
+ },
+ {
+  "id": "massive-4702",
+  "text": "please turn my speakers on google",
+  "source": "massive",
+  "group": "supported",
+  "label": "audio_volume_up",
+  "expect": [
+   "volume"
+  ],
+  "no_action": false,
+  "excluded": "not the labelled request"
+ },
+ {
+  "id": "massive-5823",
+  "text": "decrease twenty percent",
+  "source": "massive",
+  "group": "supported",
+  "label": "audio_volume_down",
+  "expect": [
+   "volume"
+  ],
+  "no_action": false,
+  "excluded": "not the labelled request"
+ },
+ {
+  "id": "massive-2207",
+  "text": "silently adjust",
+  "source": "massive",
+  "group": "supported",
+  "label": "audio_volume_mute",
+  "expect": [
+   "volume",
+   "quiet"
+  ],
+  "no_action": false,
+  "excluded": "not the labelled request"
+ },
+ {
+  "id": "massive-8679",
+  "text": "is today saint patricks day",
+  "source": "massive",
+  "group": "supported",
+  "label": "calendar_query",
+  "expect": [
+   "calendar",
+   "list_reminders"
+  ],
+  "no_action": false,
+  "excluded": "not the labelled request"
+ },
+ {
+  "id": "massive-11180",
+  "text": "my party planning",
+  "source": "massive",
+  "group": "supported",
+  "label": "calendar_query",
+  "expect": [
+   "calendar",
+   "list_reminders"
+  ],
+  "no_action": false,
+  "excluded": "not the labelled request"
+ },
+ {
+  "id": "massive-7073",
+  "text": "search my calendar for my next event and notify me before it occurs",
+  "source": "massive",
+  "group": "supported",
+  "label": "calendar_set",
+  "expect": [
+   "calendar",
+   "set_reminder"
+  ],
+  "no_action": false,
+  "excluded": "not the labelled request"
+ },
+ {
+  "id": "massive-8968",
+  "text": "tell me something to remind this week",
+  "source": "massive",
+  "group": "supported",
+  "label": "calendar_set",
+  "expect": [
+   "calendar",
+   "set_reminder"
+  ],
+  "no_action": false,
+  "excluded": "not the labelled request"
+ },
+ {
+  "id": "massive-7122",
+  "text": "could you repeat this event",
+  "source": "massive",
+  "group": "supported",
+  "label": "calendar_set",
+  "expect": [
+   "calendar",
+   "set_reminder"
+  ],
+  "no_action": false,
+  "excluded": "not the labelled request"
+ },
+ {
+  "id": "massive-8694",
+  "text": "the event will include walter and gemma",
+  "source": "massive",
+  "group": "supported",
+  "label": "calendar_set",
+  "expect": [
+   "calendar",
+   "set_reminder"
+  ],
+  "no_action": false,
+  "excluded": "not the labelled request"
+ },
+ {
+  "id": "massive-7567",
+  "text": "birthday",
+  "source": "massive",
+  "group": "supported",
+  "label": "calendar_set",
+  "expect": [
+   "calendar",
+   "set_reminder"
+  ],
+  "no_action": false,
+  "excluded": "not the labelled request"
+ },
+ {
+  "id": "massive-5757",
+  "text": "a quarter to two",
+  "source": "massive",
+  "group": "supported",
+  "label": "datetime_query",
+  "expect": [
+   "time",
+   "date"
+  ],
+  "no_action": false,
+  "excluded": "not the labelled request"
+ },
+ {
+  "id": "massive-16165",
+  "text": "did charlotte responded",
+  "source": "massive",
+  "group": "supported",
+  "label": "email_query",
+  "expect": [
+   "email"
+  ],
+  "no_action": false,
+  "excluded": "not the labelled request"
+ },
+ {
+  "id": "massive-16162",
+  "text": "send reply",
+  "source": "massive",
+  "group": "supported",
+  "label": "email_sendemail",
+  "expect": [
+   "email"
+  ],
+  "no_action": false,
+  "excluded": "not the labelled request"
+ },
+ {
+  "id": "massive-15828",
+  "text": "here is a new email address to be added to the contacts",
+  "source": "massive",
+  "group": "supported",
+  "label": "email_sendemail",
+  "expect": [
+   "email"
+  ],
+  "no_action": false,
+  "excluded": "not the labelled request"
+ },
+ {
+  "id": "massive-16437",
+  "text": "please sent this email to my friend",
+  "source": "massive",
+  "group": "supported",
+  "label": "email_sendemail",
+  "expect": [
+   "email"
+  ],
+  "no_action": false,
+  "excluded": "not the labelled request"
+ },
+ {
+  "id": "massive-17151",
+  "text": "my friend john has sent me a invitation card to his newly bought home say thanks to him in his mail id",
+  "source": "massive",
+  "group": "supported",
+  "label": "email_sendemail",
+  "expect": [
+   "email"
+  ],
+  "no_action": false,
+  "excluded": "not the labelled request"
+ },
+ {
+  "id": "massive-16519",
+  "text": "i need to add a new email to my contacts",
+  "source": "massive",
+  "group": "supported",
+  "label": "email_sendemail",
+  "expect": [
+   "email"
+  ],
+  "no_action": false,
+  "excluded": "not the labelled request"
+ },
+ {
+  "id": "massive-17015",
+  "text": "start reply",
+  "source": "massive",
+  "group": "supported",
+  "label": "email_sendemail",
+  "expect": [
+   "email"
+  ],
+  "no_action": false,
+  "excluded": "not the labelled request"
+ },
+ {
+  "id": "massive-4913",
+  "text": "are you aware this joke",
+  "source": "massive",
+  "group": "supported",
+  "label": "general_joke",
+  "expect": [
+   "joke"
+  ],
+  "no_action": false,
+  "excluded": "not the labelled request"
+ },
+ {
+  "id": "massive-3364",
+  "text": "knock knock",
+  "source": "massive",
+  "group": "supported",
+  "label": "general_joke",
+  "expect": [
+   "joke"
+  ],
+  "no_action": false,
+  "excluded": "not the labelled request"
+ },
+ {
+  "id": "massive-1123",
+  "text": "next play justin bieber's sorry",
+  "source": "massive",
+  "group": "supported",
+  "label": "play_music",
+  "expect": [
+   "play_music",
+   "youtube"
+  ],
+  "no_action": false,
+  "excluded": "not the labelled request"
+ },
+ {
+  "id": "massive-1238",
+  "text": "pandora",
+  "source": "massive",
+  "group": "supported",
+  "label": "play_music",
+  "expect": [
+   "play_music",
+   "youtube"
+  ],
+  "no_action": false,
+  "excluded": "not the labelled request"
+ },
+ {
+  "id": "massive-437",
+  "text": "open bad religion folder",
+  "source": "massive",
+  "group": "supported",
+  "label": "play_music",
+  "expect": [
+   "play_music",
+   "youtube"
+  ],
+  "no_action": false,
+  "excluded": "not the labelled request"
+ },
+ {
+  "id": "massive-4998",
+  "text": "add this song for the next playing song",
+  "source": "massive",
+  "group": "supported",
+  "label": "play_music",
+  "expect": [
+   "play_music",
+   "youtube"
+  ],
+  "no_action": false,
+  "excluded": "not the labelled request"
+ },
+ {
+  "id": "massive-329",
+  "text": "seven years",
+  "source": "massive",
+  "group": "supported",
+  "label": "play_music",
+  "expect": [
+   "play_music",
+   "youtube"
+  ],
+  "no_action": false,
+  "excluded": "not the labelled request"
+ },
+ {
+  "id": "massive-5245",
+  "text": "set environmental news notification",
+  "source": "massive",
+  "group": "supported",
+  "label": "news_query",
+  "expect": [
+   "news",
+   "search_news"
+  ],
+  "no_action": false,
+  "excluded": "not the labelled request"
+ },
+ {
+  "id": "massive-451",
+  "text": "get me the latest stock price for costco",
+  "source": "massive",
+  "group": "supported",
+  "label": "news_query",
+  "expect": [
+   "news",
+   "search_news"
+  ],
+  "no_action": false,
+  "excluded": "not the labelled request"
+ },
+ {
+  "id": "massive-8308",
+  "text": "yesterday at noontime in times square what was the protest about",
+  "source": "massive",
+  "group": "supported",
+  "label": "news_query",
+  "expect": [
+   "news",
+   "search_news"
+  ],
+  "no_action": false,
+  "excluded": "not the labelled request"
+ },
+ {
+  "id": "massive-6682",
+  "text": "elections in up",
+  "source": "massive",
+  "group": "supported",
+  "label": "news_query",
+  "expect": [
+   "news",
+   "search_news"
+  ],
+  "no_action": false,
+  "excluded": "not the labelled request"
+ },
+ {
+  "id": "massive-5529",
+  "text": "what time should i go for a hike",
+  "source": "massive",
+  "group": "supported",
+  "label": "weather_query",
+  "expect": [
+   "weather"
+  ],
+  "no_action": false,
+  "excluded": "not the labelled request"
+ },
+ {
+  "id": "massive-5953",
+  "text": "is the city cheaper or costlier to live",
+  "source": "massive",
+  "group": "supported",
+  "label": "weather_query",
+  "expect": [
+   "weather"
+  ],
+  "no_action": false,
+  "excluded": "not the labelled request"
+ },
+ {
+  "id": "massive-5339",
+  "text": "low cooling condition",
+  "source": "massive",
+  "group": "supported",
+  "label": "weather_query",
+  "expect": [
+   "weather"
+  ],
+  "no_action": false,
+  "excluded": "not the labelled request"
+ },
+ {
+  "id": "massive-5732",
+  "text": "shall i change my car tires to snow tires soon",
+  "source": "massive",
+  "group": "supported",
+  "label": "weather_query",
+  "expect": [
+   "weather"
+  ],
+  "no_action": false,
+  "excluded": "not the labelled request"
+ },
+ {
+  "id": "massive-512",
+  "text": "by get marks",
+  "source": "massive",
+  "group": "supported",
+  "label": "weather_query",
+  "expect": [
+   "weather"
+  ],
+  "no_action": false,
+  "excluded": "not the labelled request"
+ },
+ {
+  "id": "massive-15563",
+  "text": "clear out the problem",
+  "source": "massive",
+  "group": "question",
+  "label": "general_quirky",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true,
+  "excluded": "could mean the computer, so acting is defensible"
+ },
+ {
+  "id": "massive-3595",
+  "text": "brighter",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "iot_hue_lightup",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true,
+  "excluded": "could mean the computer, so acting is defensible"
+ },
+ {
+  "id": "massive-4024",
+  "text": "please power down",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "iot_wemo_off",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true,
+  "excluded": "could mean the computer, so acting is defensible"
+ },
+ {
+  "id": "massive-4026",
+  "text": "power off",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "iot_wemo_off",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true,
+  "excluded": "could mean the computer, so acting is defensible"
+ },
+ {
+  "id": "massive-1042",
+  "text": "open the folder app please",
+  "source": "massive",
+  "group": "unsupported",
+  "label": "takeaway_order",
+  "expect": [
+   "none",
+   "search",
+   "dictionary",
+   "ai_search",
+   "calculate"
+  ],
+  "no_action": true,
+  "excluded": "could mean the computer, so acting is defensible"
+ }
+]
