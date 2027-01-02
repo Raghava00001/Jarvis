@@ -69,7 +69,19 @@ def merge_brain_and_rules(brain_intent: str, brain_entities: dict, command: str)
     return intent, entities
 
 
+def gated(intent: str, entities: dict, command: str):
+    """The last check before a feature runs: a sentence that only mentions an action
+    ("lock the screen, wait, no don't") is conversation (core/action_gate.py)."""
+    from jarvis.core.action_gate import decide
+    return ('conversation', {}) if decide(command, intent) == "none" else (intent, entities)
+
+
 def choose_intent(command: str, brain=None):
+    """(intent, entities) for a command, after the action gate."""
+    return gated(*_pick_intent(command, brain), command)
+
+
+def _pick_intent(command: str, brain=None):
     """(intent, entities) for a command: the brain when it is confident, checked
     against the keyword rules; the keyword rules alone otherwise."""
     from jarvis.core.intent_classifier import classify_intent

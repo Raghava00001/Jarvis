@@ -291,6 +291,8 @@ class TransportMixin:
         # Typing in the HUD is always deliberate: open the wake-word window
         if wake and hasattr(le, 'wake'):
             le.wake("typed in HUD")
+        if wake:
+            le._typed_in = text   # the action gate checks typed requests too
 
         # Push into the live session's event loop
         async def _inject():

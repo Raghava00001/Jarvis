@@ -224,10 +224,17 @@ class CommandsMixin:
     def _local_command(self, cmd: str, command: str, title: str):
         """Commands handled here before the router: explicit keyword matches the
         ML classifier gets wrong, and features with no router handler."""
+        # These steps match single words ("bluetooth" ... "off"), so "don't turn off
+        # bluetooth" turned it off: the ones that change something are skipped when
+        # the sentence isn't a request. The router and the AI still answer it.
+        from jarvis.core.action_gate import cue
+        skip = {'_cmd_bluetooth', '_cmd_open_app', '_cmd_habit', '_cmd_task'} if cue(cmd) else ()
         for step in (self._cmd_bluetooth, self._cmd_story, self._cmd_chat_history,
                      self._cmd_switch_window, self._cmd_reminder, self._cmd_open_app,
                      self._cmd_habit, self._cmd_task, self._cmd_wellness,
                      self._cmd_email, self._cmd_pdf):
+            if step.__name__ in skip:
+                continue
             reply = step(cmd, command, title)
             if reply is not None:
                 return reply
@@ -315,6 +322,9 @@ class CommandsMixin:
         if 'list' in cmd or 'show' in cmd or 'my' in cmd:
             result = self.reminder_manager.read_reminders()
             return result if result else f"No upcoming reminders, {title}."
+        from jarvis.core.action_gate import cue
+        if cue(cmd):
+            return None   # "how do reminders work?", "don't remind me ...": not a request
         if self.reminder_manager.set_reminder_from_command(cmd):
             return f"Reminder set, {title}."
         return f"I couldn't parse that reminder. Try: 'remind me to X in 30 minutes', {title}."

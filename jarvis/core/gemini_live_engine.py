@@ -884,6 +884,8 @@ class GeminiLiveEngine:
             sub_action = str(args.get("action") or "").lower().replace(" ", "_")
             if is_blocked(name, sub_action):
                 result = blocked_message(sub_action if is_blocked(sub_action) else name)
+            elif (objection := self._not_requested(name)):
+                result = objection
             else:
                 result = tool(args, context, result) if tool else f"Tool {name} is not implemented yet."
             record(name, str(args), "voice", str(result))
@@ -921,6 +923,18 @@ class GeminiLiveEngine:
             name=name,
             response={"result": result}
         )
+
+    def _not_requested(self, name: str):
+        """Gemini sometimes calls a tool for a sentence that only mentions it ("Kevin
+        shut down the computer"). If the user's words this turn don't read as a
+        request, tell Gemini to ask first; the user's "yes" is then a new turn."""
+        from jarvis.core.action_gate import cue, decide
+        heard = getattr(self, "_raw_in", "") or getattr(self, "_typed_in", "")
+        if decide(heard, name) != "none":
+            return None
+        _log.info(f"[GATE] {name} not run: {cue(heard)}")
+        return ("NOT RUN: what the user said doesn't sound like a request to do this now. "
+                "If you think they want it, ask them to confirm, and call the tool again only after they say yes.")
 
     def _tools(self):
         """Gemini tool name -> method(args, context, result) -> result.
@@ -1814,7 +1828,7 @@ class GeminiLiveEngine:
                 out_buf.clear()
             self._turn_suppressed = False
             self._turn_addressed = False
-            self._raw_in = ""
+            self._raw_in = self._typed_in = ""
 
     async def _on_tool_call(self, tool_call):
         """Run Gemini's tool calls off the event loop (the wake-word gate blocks

@@ -32,8 +32,8 @@ _QUESTION_RE = re.compile(
 
 
 def _asks_or_declines(cmd: str) -> bool:
-    from jarvis.core.negation import is_not_a_request
-    return bool(_QUESTION_RE.search(cmd)) or is_not_a_request(cmd)
+    from jarvis.core.action_gate import cue
+    return bool(_QUESTION_RE.search(cmd)) or cue(cmd) is not None
 
 
 def try_fast_path(server, text: str):
